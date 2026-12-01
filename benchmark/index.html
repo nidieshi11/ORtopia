@@ -27,46 +27,4 @@
   <nav aria-label="主导航"><a href="../dataset/?lang=zh">Dataset</a> <a href="../simulation/?lang=zh">Simulation</a> <a href="./?lang=zh" aria-current="page">Benchmark</a></nav>
   <a class="language-link" href="../en/benchmark/" hreflang="en" lang="en">English</a>
 </div></header>
-<main class="wrap" id="content">
-  <div class="hero">
-    <h1>Benchmark</h1>
-    <p>同一道运筹题有两种考法：给定数据，能否求出接近参考目标的可行解？只给题面，能否写出等价的数学模型？</p>
-    <nav class="jump" aria-label="页内导航"><a href="#results">模型表现</a> <a href="#evaluate">测评自己的模型或 Agent</a></nav>
-  </div>
-  <section id="results" aria-labelledby="performance"><h2 id="performance">模型表现</h2>
-    <h3 id="solve">实例求解</h3>
-    <p id="score-metric">每个规模各 226 题，每题固定一个实例，两种方法使用相同实例。表中仅计入决策已确认可行、且与同实例参考目标的绝对相对差距严格小于 1% 的题数。</p>
-    <div class="table-wrap"><table class="scores" aria-labelledby="solve" aria-describedby="score-metric">
-      <thead><tr><th scope="col">方法</th><th scope="col">大实例</th><th scope="col">中实例</th><th scope="col">小实例</th></tr></thead>
-      <tbody><tr><th scope="row">Codex + GPT-6.2-sol<small>Agent 式</small></th><td>52</td><td>12</td><td>9</td></tr>
-      <tr><th scope="row">GPT-6.2-sol<small>问答式 · 直接调用</small></th><td>12</td><td>57</td><td>121</td></tr></tbody>
-    </table></div>
-    <p class="note">数据截至 2026 年 12 月 1 日，含历史专项复核及原代码离线补交。同一项只计一次。历史批次的复核覆盖不同，且部分早期直调未附模板，所以这些数字是已确认的下限。</p>
-    <h3 id="modeling">数学建模</h3>
-    <p>Codex + GPT-6.2-sol 在 226 题上提交数学模型。整模等价要求在题目允许的输入上，可行决策能双向对应，并保持目标值。每题判一次，规模不参与计分。</p>
-    <div class="table-wrap"><table class="scores" aria-labelledby="modeling"><thead><tr><th scope="col">提交范围</th><th scope="col">整模等价</th><th scope="col">有反例</th><th scope="col">未提交</th></tr></thead><tbody>
-      <tr><th scope="row">原始实验<small>226 题</small></th><td>61</td><td>149</td><td>16</td></tr>
-      <tr><th scope="row">计入后续补交<small>同一组 226 题</small></th><td>65</td><td>161</td><td>0</td></tr>
-    </tbody></table></div>
-    <h3 id="difficulty">和其他数据集相比，难在哪里？</h3>
-    <div class="table-wrap"><table class="comparison" aria-labelledby="difficulty"><thead><tr><th scope="col">数据集</th><th scope="col">题目与检验方式</th></tr></thead><tbody>
-      <tr><th scope="row">NL4Opt</th><td>1,101 道线性规划文字题，竞赛分别考查实体识别和从文本生成形式化表示。主要难点是把文字中的变量、系数和约束对应起来。 <a href="https://proceedings.mlr.press/v220/ramamonjison23a.html">竞赛论文</a></td></tr>
-      <tr><th scope="row">IndustryOR</th><td>100 道工业优化题，包含线性、整数、混合整数和非线性等类型，作者按易、中、难分级。题型和作者难度分级提供了观察工业建模难点的两个维度。 <a href="https://huggingface.co/datasets/ybb123/IndustryOR">作者数据卡</a></td></tr>
-      <tr><th scope="row">ORtopia</th><td>本次在 226 道论文题上考查两种能力：跨实例成立的数学建模，以及在指定规模上给出完整决策、通过约束核验并接近参考目标。这里的大、中、小指同一题的实例规模。 <a href="../dataset/?lang=zh">浏览题目</a></td></tr>
-    </tbody></table></div>
-    <p class="note">目前没有 GPT-6.2-sol 在这三个数据集上按同一设置测得的分数，表中比较的是任务要求。</p>
-  </section>
-  <section id="evaluate" aria-labelledby="guide"><h2 id="guide">测评自己的模型或 Agent</h2>
-    <p>以下命令在有访问权限的 ORtopia-bench 仓库根目录运行。以 P0012 手术与恢复室排程的小实例 I001 为例。 <a href="https://github.com/nidieshi11/ORtopia-bench">评测仓库（需授权）</a></p>
-    <ol>
-      <li><strong>固定题目和实例。</strong> 导出带符号题面、原始实例数据（含题目要求的附件）和空白解模板。问答式把这三项作为输入，Agent 只挂载导出目录，参考解和评测器留在宿主机。
-        <pre><code>python tools/export_agent_input.py --problem P0012 --tier small --instance I001 --lang zh --out ../P0012-input</code></pre></li>
-      <li><strong>提交一次求解的决策。</strong> 两种方法用同一实例及预算。复用当前求解流程时，首次求解后最多修复五次。复制模板，保留题号和格式版本，将实例原始字节的 SHA-256 填入 instance_sha256，将完整决策填入 decisions，移除顶层 template 标记，保存为 my_solution.json。</li>
-      <li><strong>在宿主机独立核验。</strong> 把候选解保存在导出目录后，用同一实例运行题目对应的检查器。P0012 的命令如下。其他题的检查器入口及依赖见提交指南。
-        <pre><code>python tools/check_feasibility.py --problem P0012 --instance-file ../P0012-input/instance.json --solution ../P0012-input/my_solution.json --output ../P0012-report.json</code></pre>
-        逐规模报告目标总数，以及可行且 |GAP| < 1% 的数量。GAP 使用同实例参考目标；参考值为零时单列并说明判定规则。保留未提交和未核验记录。
-        <a href="https://github.com/nidieshi11/ORtopia-bench/blob/main/docs/SUBMISSIONS.md">提交与核验指南</a></li>
-      <li><strong>单独评测数学建模。</strong> 给出题面，让模型写明输入、决策变量、可行条件与目标。冻结提交后，在所有允许的输入上证明可行决策与目标双向保持，或给出一个反例；证据不足时保留待核验状态。</li>
-    </ol>
-  </section>
-</main></body></html>
+<main class="wrap" id="content"></main></body></html>
