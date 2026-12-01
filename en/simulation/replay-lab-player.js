@@ -4,7 +4,7 @@ const labs=window.ORTOPIA_LABS=Object.create(null);
 function el(name,cls,txt){const node=document.createElement(name);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;}
 function link(url,txt){const node=el('a','',txt);node.href=url;return node;}
 const collectionTitle=batch=>batch==='remaining'?'Extended simulation collection':batch==='world20'?'Continuous simulations':'Original simulation collection';
-function list(host,cases,batch='lab20'){
+function list(host,cases,batch,simulationList){
  const main=el('article','wrap replay-page sim-directory batch-index');
  const nav=el('div','replay-breadcrumb');nav.append(link('index.html','Simulations'));main.append(nav);
  const entriesForBatch=Object.entries(labs).filter(([,lab])=>(lab.batch||'lab20')===batch);
@@ -14,12 +14,13 @@ function list(host,cases,batch='lab20'){
  for(const [id,lab] of entriesForBatch){
   const p=cases.get(id);if(!p)continue;
   if(!byScene.has(p.sceneName))byScene.set(p.sceneName,[]);
-  byScene.get(p.sceneName).push([p,lab]);
+  byScene.get(p.sceneName).push({...p,title:lab.title});
  }
  for(const [name,entries] of byScene){
-  const section=el('section'),items=el('ul','sim-list');section.append(el('h2','',name),items);
-  entries.sort(([a],[b])=>a.id.localeCompare(b.id));
-  for(const [p,lab] of entries){const li=el('li'),a=link('replay.html#'+p.id,'');a.append(el('small','',p.id),el('span','',lab.title));li.append(a);items.append(li);}
+  const section=el('section');
+  section.append(el('h2','',name));
+  entries.sort((a,b)=>a.id.localeCompare(b.id));
+  section.insertAdjacentHTML('beforeend',simulationList(entries));
   main.append(section);
  }
  host.replaceChildren(main);document.title=title+' · ORtopia';scrollTo(0,0);

@@ -151,12 +151,15 @@ function sceneCounts(scene){
  return `${scene.items.length} 个实例 · ${scene.topics.length} 个子类`;
 }
 function simulationList(problems){
- const links=problems.map(p=>`<li><a href="replay.html#${p.id}">
-   <small>${p.id}</small>
-   <span class="sim-info"><span class="sim-name">${esc(p.title)}</span><span class="sim-topic">${esc(p.topicLabel)}</span></span>
-   <i aria-hidden="true">→</i>
+ const cards=problems.map(p=>`<li><a href="replay.html#${p.id}">
+   <img class="sim-thumbnail" src="assets/replays/thumbnails/${p.id}.webp" width="640" height="320" loading="lazy" decoding="async" alt="">
+   <span class="sim-info">
+    <span class="sim-card-meta"><small>${p.id}</small><i aria-hidden="true">→</i></span>
+    <span class="sim-name">${esc(p.title)}</span>
+    <span class="sim-topic">${esc(p.topicLabel)}</span>
+   </span>
   </a></li>`).join('');
- return `<ul class="sim-list">${links}</ul>`;
+ return `<ul class="sim-list">${cards}</ul>`;
 }
 function directory(key,encodedTopic){
  const group=sceneGroups.get(key);
@@ -197,7 +200,7 @@ async function openPage(){
  directoryHeading.replaceChildren();
  const token=++renderToken;window.ORTOPIA_FIELD_PLAYER.close();stop();leaveTheater();data=null;elapsed=0;finished=false;svgRoots=[];cssTracks=[];
  let route=location.hash.slice(1);
- if(['lab20','world20','remaining'].includes(route)){window.ORTOPIA_LAB_PLAYER.list(host,cases,route);return;}
+ if(['lab20','world20','remaining'].includes(route)){window.ORTOPIA_LAB_PLAYER.list(host,cases,route,simulationList);return;}
  if(route.startsWith('scene/')){
   const [,key,encodedTopic]=route.split('/');
   if(!sceneGroups.has(key))history.replaceState(null,'',location.pathname+location.search);
