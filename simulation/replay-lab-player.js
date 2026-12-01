@@ -43,7 +43,8 @@ function mount(host,p,pack,step){
  q('.atlas-proof code').textContent='实例 '+pack.instance+' · 解 '+pack.solution+' · '+pack.variables.toLocaleString()+' 个决策变量 · '+(pack.lower?'至少 ':'')+pack.constraints.toLocaleString()+' 条约束';
  const baseline=[{at:0,choice:0}];
  let history=baseline.slice(),mode=0,f=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,last=0,raf=0;
- let viewIndex=0,chapterSelect,chapterMode;
+ // Multi-camera scenes register their follow view first and their panorama second.
+ let viewIndex=lab.views?.length>1?1:0,chapterSelect,chapterMode;
  if(lab.views){
   article.classList.add('district-world');
   q('h1').textContent=lab.title;
@@ -51,7 +52,7 @@ function mount(host,p,pack,step){
   heading.querySelector('h2').remove();
   const cameras=el('div','lab-views');cameras.setAttribute('role','group');cameras.setAttribute('aria-label','观察视角');
   for(const [i,label] of lab.views.entries()){
-   const button=el('button','',label);button.type='button';button.setAttribute('aria-pressed',String(i===0));
+   const button=el('button','',label);button.type='button';button.setAttribute('aria-pressed',String(i===viewIndex));
    on(button,'click',()=>{
     viewIndex=i;
     Array.from(cameras.children).forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));

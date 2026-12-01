@@ -6,7 +6,7 @@ const cfg={
  P0442:['混合车流跟驰','两组车辆如何共享前车速度预测',['归档预测','历史路测 · 8 秒','首车试加速 +0.5'],'受控车 1 间距偏差','厘米','在线解只有一个 0.25 秒预测步。首车试加速方案将网联车 1 的控制指令固定为 +0.5 m/s²，其他决策按原目标重新求解。两组均含一辆网联车和一辆人工车；历史片段取自同实例的离线数据。先导车和人工车按样本速度积分，网联车按跟驰间距定位。单步慢放分解观测、共享预测和执行指令。'],
  P0476:['公交站间速度规划','对照时刻表行驶，抵达终点停车',['驶过信号灯','途中调速','进站停车'],'相对时刻表的位置偏差','米','三个片段取自同一条 10,021 步预测轨迹，每步 2 秒。蓝色虚线标记计划位置。该实例时域内未进入红灯区间。'],
  P0477:['信号干道节能跟车','同一前车预测下，比较加速度指令',['归档减速指令','试用加速度上界'],'本车相对初速变化','米/秒','本次预测约 2.64 秒。前车按预测位置均值显示，信号按输入阶段切换。红灯时额外检查停车间距；两种指令的全时域目标按本实例的松弛模型计算，成本单位为模型目标值。'],
- P0479:['混合车队安全跟驰','在 432 辆自动车中切换观察位置',['队尾与人工车','车队前端','车队中段'],'相邻车辆的最小安全余量','米','在同一段 6 秒预测内切换车队位置。队尾的人工车使用位置均值和方差，安全距离加入实例指定的单侧概率裕量。'],
+P0479:['混合车队安全跟驰','432 辆自动车的队首、中段与队尾',['场景全景','队尾与人工车','车队前端','车队中段'],'相邻车辆的最小安全余量','米','全景同步展示同一段 6 秒预测中的三组归档样本。每个区段按各自的行驶范围绘制。队尾的人工车使用位置均值和方差，安全距离加入实例指定的单侧概率裕量。'],
  P0480:['云端车队区间控制','观察两步指令如何改变首个间距预测',['归档指令','首步不干预','首步最大输入'],'首个间距预测相对目标的偏差','模型单位','本实例记录间距和速度偏差，没有绝对车速与行驶里程。以先导车为参照压缩显示间距偏差。步间补间用于慢放；两个对照在各自可达区间内选取最接近目标的状态，三种方案均经实例检查器验证。滑杆对照在输入限值内调整第一步指令，第二步输入为零，按实例的可达区间重新计算跟踪成本和控制成本。其余车辆状态偏差均为零。'],
  P0482:['联网车队反馈纠偏','微小初始扰动会被消除还是积累',['启用反馈','关闭反馈对照'],'实际位置相对标称轨迹的偏差','厘米','跟随车每 0.3 秒根据位置与速度误差更新控制。前 6 秒慢放，随后压缩至第 925 步终点。对照方案沿用相同初态并关闭误差反馈。']
 };
@@ -58,11 +58,25 @@ function episode(id,d,mode,view){
   };
  }
  if(id==='P0479'){
-  const tail=mode===0,seg=d.groups[[2,0,1][mode]],labels=tail?[430,431,432]:mode===1?[1,2,3,4]:[215,216,217,218];return f=>{
-   const u=f*(seg.length-1),pos=mix(seg,u),hv=mix(d.human,u),t=u*d.dt,margin=d.z*Math.sqrt(Math.max(0,hv[1]));
-   const cars=pos.map((x,j)=>car('AV '+labels[j],x,green));if(tail)cars.push(car('人工车',hv[0],amber));
-   const last=cars.length-1,gaps=cars.slice(1).map((v,j)=>cars[j].x-v.x),required=d.safe+(tail?margin:0),min=Math.min(...gaps.map((g,j)=>g-d.safe-(tail&&j===last-1?margin:0)));
-   return {t,unit:'秒',plot:min,camera:(cars[0].x+cars[last].x)/2,scale:5.3,cars,zone:[cars[last].x,cars[last].x+required],ruler:[last,last-1,'实际 '+fmt(gaps.at(-1))+' m'],metrics:[['观察车辆',tail?'队尾 3 AV + 1 HV':labels[0]+' – '+labels.at(-1)],['要求间距',fmt(required,3)+' m'],['最小安全余量',fmt(min,3)+' m'],[tail?'人工车位置标准差':'领车参考速度',tail?fmt(Math.sqrt(hv[1]),4)+' m':fmt(d.reference[Math.min(d.reference.length-1,Math.floor(u))],3)+' m/s']]};
+  const section=group=>{
+   const tail=group===2,seg=d.groups[group],labels=[[1,2,3,4],[215,216,217,218],[430,431,432]][group];
+   const positions=seg.flat();
+   if(tail)positions.push(...d.human.map(row=>row[0]));
+   const bounds=[Math.min(...positions),Math.max(...positions)];
+   return f=>{
+    const u=f*(seg.length-1),pos=mix(seg,u),hv=mix(d.human,u),t=u*d.dt,margin=d.z*Math.sqrt(Math.max(0,hv[1]));
+    const cars=pos.map((x,j)=>car('AV '+labels[j],x,green));if(tail)cars.push(car('人工车',hv[0],amber));
+    const last=cars.length-1,gaps=cars.slice(1).map((v,j)=>cars[j].x-v.x),required=d.safe+(tail?margin:0),min=Math.min(...gaps.map((g,j)=>g-d.safe-(tail&&j===last-1?margin:0)));
+    return {bounds,t,unit:'秒',plot:min,camera:(cars[0].x+cars[last].x)/2,scale:5.3,cars,zone:[cars[last].x,cars[last].x+required],ruler:[last,last-1,'实际 '+fmt(gaps.at(-1))+' m'],metrics:[['观察车辆',tail?'队尾 3 AV + 1 HV':labels[0]+' – '+labels.at(-1)],['要求间距',fmt(required,3)+' m'],['最小安全余量',fmt(min,3)+' m'],[tail?'人工车位置标准差':'领车参考速度',tail?fmt(Math.sqrt(hv[1]),4)+' m':fmt(d.reference[Math.min(d.reference.length-1,Math.floor(u))],3)+' m/s']]};
+   };
+  };
+  if(mode>0)return section([2,0,1][mode-1]);
+  const slices=[0,1,2].map(section),names=["队首","中段","队尾"];
+  return f=>{
+   const sections=slices.map(read=>read(f));
+   const metrics=sections.map((s,i)=>[names[i]+' · 安全余量',fmt(s.plot,3)+' m']);
+   metrics.push(['展示车辆',sections.reduce((n,s)=>n+s.cars.length,0)]);
+   return {t:sections[0].t,unit:'秒',plot:Math.min(...sections.map(s=>s.plot)),sections,names,metrics};
   };
  }
  if(id==='P0480')return f=>{
@@ -186,7 +200,29 @@ function surface(canvas){
    tag(r[6][j]?'轮转配时':'拥挤优先',x,307,r[6][j]?'#495f75':'#526e50');
   }
  }
- return {draw(s,d,bg){c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(s.network)network(s,d);else road(s,bg);}};
+ function platoon(s,bg){
+  const width=Math.min(W,Math.max(320,canvas.clientWidth)),h=H/s.sections.length;
+  c.setTransform(canvas.width/width,0,0,canvas.height/H,0,0);
+  s.sections.forEach((section,i)=>{
+   const top=i*h,lane=top+72,[start,end]=section.bounds;
+   const scale=(width-76)/(end-start),sx=x=>38+(x-start)*scale;
+   box(0,top,width,h,'#dbe3d6');
+   if(bg.naturalWidth){
+    const cropH=Math.min(bg.naturalHeight,bg.naturalWidth*52/width);
+    c.drawImage(bg,0,(bg.naturalHeight-cropH)*.65,bg.naturalWidth,cropH,0,top,width,52);
+   }
+   box(0,top+51,width,40,'#57696a');box(0,top+89,width,4,'#c9c7ac');
+   for(let x=0;x<width;x+=58)box(x,top+82,25,2,'#d7dccb');
+   tag(s.names[i],38,top+20);
+   for(const v of section.cars){
+    const x=sx(v.x),size=Math.min(.95,width/690);
+    c.save();c.translate(x,lane);c.scale(size,size);drawCar(0,0,v,v.x*.65);c.restore();
+    txt(v.label,x,top+107,'#183a35',width<520?11:13);
+   }
+   line(0,top+h-1,width,top+h-1,'#a8b6a9');
+  });
+ }
+ return {draw(s,d,bg){c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(s.sections)platoon(s,bg);else if(s.network)network(s,d);else road(s,bg);}};
 }
 function chart(canvas,values,f){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);
@@ -206,7 +242,7 @@ function mount(host,p,pack,step){
  <details class="atlas-proof"><summary>实例与回放口径</summary><p></p><code></code></details></article>`;
  const q=sel=>host.querySelector(sel),map=q('.road-map'),trend=q('.road-series canvas'),renderer=surface(map);
  const renderers={P0442:window.ORTOPIA_MIXED,P0476:window.ORTOPIA_CORRIDORS,P0477:window.ORTOPIA_CORRIDORS,P0480:window.ORTOPIA_FLEET,P0482:window.ORTOPIA_FLEET};
- const scene=renderers[p.id],view={images:{},mode:0,focus:0,trial:null,switches:new Map()};
+ const scene=renderers[p.id],view={images:{},mode:0,panorama:true,focus:0,trial:null,switches:new Map()};
  const ctl=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ctl.signal});
  q('.problem-ref').href='index.html#scene/'+p.sceneId;q('.problem-ref').textContent=p.sceneName;q('h1').textContent=p.title;
  q('.atlas-title small').textContent=p.sceneName+' · '+p.id+' · '+pack.sample;q('.road-type').textContent=type;q('h2').textContent=title;
@@ -243,6 +279,10 @@ function mount(host,p,pack,step){
   if(p.id==='P0477')q('.road-cost').textContent='全时域目标值 '+fmt(view.cost,2)+'　·　比归档方案增加 '+fmt(view.cost-d.costs[0],2);
   values=Array.from({length:161},(_,k)=>at(k/160).plot);run();}
  function choose(j){mode=j;view.mode=j;
+  if(p.id==='P0479'){
+   map.style.minHeight=j===0?'280px':'';
+   q('.road-series span').textContent=j===0?'样本最小安全余量 (m)':metric+'（'+unit+'）';
+  }
   view.switches.clear();
   if(q('.road-intervene output'))q('.road-intervene output').textContent='';
   if(p.id==='P0480'){
@@ -275,9 +315,14 @@ function mount(host,p,pack,step){
  }
  if(p.id==='P0442'){
   const label=document.createElement('label');label.className='road-adjust';
-  label.innerHTML='<span>跟驰镜头</span><select aria-label="选择观察车辆"><option>网联车 1</option><option>网联车 2</option></select>';
+  label.innerHTML='<span>场景视角</span><select aria-label="场景视角"><option value="panorama">场景全景</option><option value="0">跟随网联车 1</option><option value="1">跟随网联车 2</option></select>';
   q('.road-options').after(label);
-  on(label.lastChild,'change',e=>{view.focus=e.target.selectedIndex;q('.road-series span').textContent='受控车 '+(view.focus+1)+' 间距偏差（厘米）';refresh();});
+  on(label.lastChild,'change',e=>{
+   view.panorama=e.target.value==='panorama';
+   view.focus=view.panorama?0:Number(e.target.value);
+   q('.road-series span').textContent='受控车 '+(view.focus+1)+' 间距偏差（厘米）';
+   refresh();
+  });
  }
  if(p.id==='P0480'){
   const label=document.createElement('label');label.className='road-adjust';
@@ -295,7 +340,9 @@ function mount(host,p,pack,step){
  on(q('.scrub'),'input',e=>{playing=false;f=+e.target.value/1000;run();});on(q('.rate'),'change',e=>rate=+e.target.value);
  function resize(){for(const c of [map,trend]){const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
   c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));}draw();}
- choose(clamp((step||1)-1,0,modes.length-1));resize();const ro=new ResizeObserver(resize);ro.observe(map);ro.observe(trend);
+ // Explicit platoon links /1–/3 keep their original rear, front and middle views.
+ const initialMode=p.id==='P0479'?(step||0):(step||1)-1;
+ choose(clamp(initialMode,0,modes.length-1));resize();const ro=new ResizeObserver(resize);ro.observe(map);ro.observe(trend);
  on(bg,'load',()=>{view.images[p.id]=bg;draw();});
  if(p.id==='P0476')bg.src='assets/replays/road-P0476.webp';else if(p.id==='P0479')bg.src='assets/replays/road-streetscape.webp';
  if(scene?.controls)scene.controls(map,p.id,d,draw,ctl.signal);

@@ -6,7 +6,7 @@ const cfg={
  P0442:['Car-following in mixed traffic','How two groups of vehicles share the speed prediction of the vehicle in front',['Archive forecast','Historical road test · 8 seconds','First car test acceleration +0.5'],'Controlled car 1 spacing deviation','cm','The online solution has only a 0.25 second prediction step. The first vehicle test acceleration plan fixes the control command of connected vehicle 1 at +0.5 m/s², and other decisions are resolved according to the original goals. Both groups include a connected vehicle and a manual vehicle; the historical fragments are taken from the offline data of the same instance. The leading vehicle and manual vehicle are integrated according to the sample speed, and the connected vehicle is positioned according to the following distance. Slowly decompose observations, share predictions, and execute instructions in a single step.'],
  P0476:['Bus speed planning between stops','Drive according to the timetable and park at the end',['drive through traffic lights','Speed adjustment on the way','pit stop'],'Position deviation relative to timetable','meters','Three clips are taken from the same 10,021-step predicted trajectory, with each step being 2 seconds. The blue dashed line marks the planned location. This instance did not enter the red light interval in the time domain.'],
  P0477:['Eco-driving along a signalized arterial','Under the same prediction of the vehicle ahead, compare acceleration commands',['Archive deceleration instructions','Trial acceleration upper bound'],'Change from initial speed','meters/second','This prediction is about 2.64 seconds. The vehicle in front is displayed according to the average predicted position, and the signal is switched according to the input stage. The parking distance is additionally checked when the light is red; the full-time domain targets of the two instructions are calculated according to the relaxed model of this example, and the cost unit is the model target value.'],
- P0479:['Safe following in mixed platoons','Switch viewing positions among 432 autonomous vehicles',['The tail of the team and the manual car','fleet front end','middle section of convoy'],'Minimum safety margin for adjacent vehicles','meters','Switch fleet positions within the same 6-second forecast. The artificial car at the end of the team uses the position mean and variance, and the safety distance is added to the one-sided probability margin specified by the instance.'],
+P0479:['Safe following in mixed platoons','Front, middle and rear of the 432-AV platoon',['Panorama of the scene','Rear and human-driven car','Front of platoon','Middle of platoon'],'Minimum safety margin for adjacent vehicles','meters','The panorama shows three archived samples at the same time in a six-second forecast. Each strip has its own distance scale. The artificial car at the end of the team uses the position mean and variance, and the safety distance is added to the one-sided probability margin specified by the instance.'],
  P0480:['Cloud-based platoon spacing control','Observe how the two-step instruction changes the first pitch prediction',['Archiving instructions','No intervention in the first step','Maximum input in first step'],'First predicted gap error','model unit','This example records the distance and speed deviation, without absolute vehicle speed and mileage. Using the leading vehicle as a reference, the display spacing deviation is compressed. Inter-step tweening is used for slow playback; the two controls select the state closest to the target within their respective reachable intervals. All three solutions have been verified by the instance checker. The slider control adjusts the first step instruction within the input limit, the second step input is zero, and the tracking cost and control cost are recalculated according to the reachable interval of the instance. The remaining vehicle state deviations are all zero.'],
  P0482:['Feedback control for a connected platoon','Will small initial perturbations be eliminated or accumulated?',['Enable feedback','Disable feedback'],'Deviation of actual position from nominal trajectory','cm','The following vehicle updates its control based on position and speed errors every 0.3 seconds. The first 6 seconds are slowed down, then compressed to the end of step 925. The control scheme uses the same initial state and turns off error feedback.']
 };
@@ -58,11 +58,25 @@ function episode(id,d,mode,view){
   };
  }
  if(id==='P0479'){
-  const tail=mode===0,seg=d.groups[[2,0,1][mode]],labels=tail?[430,431,432]:mode===1?[1,2,3,4]:[215,216,217,218];return f=>{
-   const u=f*(seg.length-1),pos=mix(seg,u),hv=mix(d.human,u),t=u*d.dt,margin=d.z*Math.sqrt(Math.max(0,hv[1]));
-   const cars=pos.map((x,j)=>car('AV '+labels[j],x,green));if(tail)cars.push(car('Manual car',hv[0],amber));
-   const last=cars.length-1,gaps=cars.slice(1).map((v,j)=>cars[j].x-v.x),required=d.safe+(tail?margin:0),min=Math.min(...gaps.map((g,j)=>g-d.safe-(tail&&j===last-1?margin:0)));
-   return {t,unit:'s',plot:min,camera:(cars[0].x+cars[last].x)/2,scale:5.3,cars,zone:[cars[last].x,cars[last].x+required],ruler:[last,last-1,'actual '+fmt(gaps.at(-1))+' m'],metrics:[['Observe vehicles',tail?'Rear: 3 AVs + 1 HV':labels[0]+' – '+labels.at(-1)],['Required spacing',fmt(required,3)+' m'],['minimum safety margin',fmt(min,3)+' m'],[tail?'Human-driven vehicle position SD':'Leading reference speed',tail?fmt(Math.sqrt(hv[1]),4)+' m':fmt(d.reference[Math.min(d.reference.length-1,Math.floor(u))],3)+' m/s']]};
+  const section=group=>{
+   const tail=group===2,seg=d.groups[group],labels=[[1,2,3,4],[215,216,217,218],[430,431,432]][group];
+   const positions=seg.flat();
+   if(tail)positions.push(...d.human.map(row=>row[0]));
+   const bounds=[Math.min(...positions),Math.max(...positions)];
+   return f=>{
+    const u=f*(seg.length-1),pos=mix(seg,u),hv=mix(d.human,u),t=u*d.dt,margin=d.z*Math.sqrt(Math.max(0,hv[1]));
+    const cars=pos.map((x,j)=>car('AV '+labels[j],x,green));if(tail)cars.push(car('Manual car',hv[0],amber));
+    const last=cars.length-1,gaps=cars.slice(1).map((v,j)=>cars[j].x-v.x),required=d.safe+(tail?margin:0),min=Math.min(...gaps.map((g,j)=>g-d.safe-(tail&&j===last-1?margin:0)));
+    return {bounds,t,unit:'s',plot:min,camera:(cars[0].x+cars[last].x)/2,scale:5.3,cars,zone:[cars[last].x,cars[last].x+required],ruler:[last,last-1,'actual '+fmt(gaps.at(-1))+' m'],metrics:[['Observe vehicles',tail?'Rear: 3 AVs + 1 HV':labels[0]+' – '+labels.at(-1)],['Required spacing',fmt(required,3)+' m'],['minimum safety margin',fmt(min,3)+' m'],[tail?'Human-driven vehicle position SD':'Leading reference speed',tail?fmt(Math.sqrt(hv[1]),4)+' m':fmt(d.reference[Math.min(d.reference.length-1,Math.floor(u))],3)+' m/s']]};
+   };
+  };
+  if(mode>0)return section([2,0,1][mode-1]);
+  const slices=[0,1,2].map(section),names=["Front","Middle","Rear"];
+  return f=>{
+   const sections=slices.map(read=>read(f));
+   const metrics=sections.map((s,i)=>[names[i]+' · margin',fmt(s.plot,3)+' m']);
+   metrics.push(['Vehicles shown',sections.reduce((n,s)=>n+s.cars.length,0)]);
+   return {t:sections[0].t,unit:'s',plot:Math.min(...sections.map(s=>s.plot)),sections,names,metrics};
   };
  }
  if(id==='P0480')return f=>{
@@ -186,7 +200,29 @@ function surface(canvas){
    tag(r[6][j]?'rotation timing':'Crowded priority',x,307,r[6][j]?'#495f75':'#526e50');
   }
  }
- return {draw(s,d,bg){c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(s.network)network(s,d);else road(s,bg);}};
+ function platoon(s,bg){
+  const width=Math.min(W,Math.max(320,canvas.clientWidth)),h=H/s.sections.length;
+  c.setTransform(canvas.width/width,0,0,canvas.height/H,0,0);
+  s.sections.forEach((section,i)=>{
+   const top=i*h,lane=top+72,[start,end]=section.bounds;
+   const scale=(width-76)/(end-start),sx=x=>38+(x-start)*scale;
+   box(0,top,width,h,'#dbe3d6');
+   if(bg.naturalWidth){
+    const cropH=Math.min(bg.naturalHeight,bg.naturalWidth*52/width);
+    c.drawImage(bg,0,(bg.naturalHeight-cropH)*.65,bg.naturalWidth,cropH,0,top,width,52);
+   }
+   box(0,top+51,width,40,'#57696a');box(0,top+89,width,4,'#c9c7ac');
+   for(let x=0;x<width;x+=58)box(x,top+82,25,2,'#d7dccb');
+   tag(s.names[i],38,top+20);
+   for(const v of section.cars){
+    const x=sx(v.x),size=Math.min(.95,width/690);
+    c.save();c.translate(x,lane);c.scale(size,size);drawCar(0,0,v,v.x*.65);c.restore();
+    txt(v.label,x,top+107,'#183a35',width<520?11:13);
+   }
+   line(0,top+h-1,width,top+h-1,'#a8b6a9');
+  });
+ }
+ return {draw(s,d,bg){c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(s.sections)platoon(s,bg);else if(s.network)network(s,d);else road(s,bg);}};
 }
 function chart(canvas,values,f){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);
@@ -206,7 +242,7 @@ function mount(host,p,pack,step){
  <details class="atlas-proof"><summary>Examples and playback caliber</summary><p></p><code></code></details></article>`;
  const q=sel=>host.querySelector(sel),map=q('.road-map'),trend=q('.road-series canvas'),renderer=surface(map);
  const renderers={P0442:window.ORTOPIA_MIXED,P0476:window.ORTOPIA_CORRIDORS,P0477:window.ORTOPIA_CORRIDORS,P0480:window.ORTOPIA_FLEET,P0482:window.ORTOPIA_FLEET};
- const scene=renderers[p.id],view={images:{},mode:0,focus:0,trial:null,switches:new Map()};
+ const scene=renderers[p.id],view={images:{},mode:0,panorama:true,focus:0,trial:null,switches:new Map()};
  const ctl=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ctl.signal});
  q('.problem-ref').href='index.html#scene/'+p.sceneId;q('.problem-ref').textContent=p.sceneName;q('h1').textContent=p.title;
  q('.atlas-title small').textContent=p.sceneName+' · '+p.id+' · '+pack.sample;q('.road-type').textContent=type;q('h2').textContent=title;
@@ -243,6 +279,10 @@ function mount(host,p,pack,step){
   if(p.id==='P0477')q('.road-cost').textContent='Full time domain target value '+fmt(view.cost,2)+'　· Increased compared to archiving plan '+fmt(view.cost-d.costs[0],2);
   values=Array.from({length:161},(_,k)=>at(k/160).plot);run();}
  function choose(j){mode=j;view.mode=j;
+  if(p.id==='P0479'){
+   map.style.minHeight=j===0?'280px':'';
+   q('.road-series span').textContent=j===0?'Minimum observed margin (m)':metric+' ('+unit+')';
+  }
   view.switches.clear();
   if(q('.road-intervene output'))q('.road-intervene output').textContent='';
   if(p.id==='P0480'){
@@ -275,9 +315,14 @@ function mount(host,p,pack,step){
  }
  if(p.id==='P0442'){
   const label=document.createElement('label');label.className='road-adjust';
-  label.innerHTML='<span>Follow camera</span><select aria-label="Select vehicle to observe"><option>Connected car 1</option><option>Connected car 2</option></select>';
+  label.innerHTML='<span>Camera</span><select aria-label="Camera view"><option value="panorama">Panorama of the scene</option><option value="0">Follow connected car 1</option><option value="1">Follow connected car 2</option></select>';
   q('.road-options').after(label);
-  on(label.lastChild,'change',e=>{view.focus=e.target.selectedIndex;q('.road-series span').textContent='controlled car '+(view.focus+1)+' Spacing deviation (cm)';refresh();});
+  on(label.lastChild,'change',e=>{
+   view.panorama=e.target.value==='panorama';
+   view.focus=view.panorama?0:Number(e.target.value);
+   q('.road-series span').textContent='Controlled car '+(view.focus+1)+' spacing deviation (cm)';
+   refresh();
+  });
  }
  if(p.id==='P0480'){
   const label=document.createElement('label');label.className='road-adjust';
@@ -295,7 +340,9 @@ function mount(host,p,pack,step){
  on(q('.scrub'),'input',e=>{playing=false;f=+e.target.value/1000;run();});on(q('.rate'),'change',e=>rate=+e.target.value);
  function resize(){for(const c of [map,trend]){const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
   c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));}draw();}
- choose(clamp((step||1)-1,0,modes.length-1));resize();const ro=new ResizeObserver(resize);ro.observe(map);ro.observe(trend);
+ // Explicit platoon links /1–/3 keep their original rear, front and middle views.
+ const initialMode=p.id==='P0479'?(step||0):(step||1)-1;
+ choose(clamp(initialMode,0,modes.length-1));resize();const ro=new ResizeObserver(resize);ro.observe(map);ro.observe(trend);
  on(bg,'load',()=>{view.images[p.id]=bg;draw();});
  if(p.id==='P0476')bg.src='assets/replays/road-P0476.webp';else if(p.id==='P0479')bg.src='assets/replays/road-streetscape.webp';
  if(scene?.controls)scene.controls(map,p.id,d,draw,ctl.signal);

@@ -151,15 +151,18 @@ function draw(canvas,id,s,d,context={}){
     const start=records[j][k][column],end=lerp(start,records[j+1][k][column],alpha);
     return d.base*s.t+d.dt*(sum+alpha*(start+end)*.5);
   }
-  const y=177,zoom=8.15,travel=distance(0,0),h1=-2*d.base-records[0][0][3]+distance(0,2);
+  const y=177,travel=distance(0,0),h1=-2*d.base-records[0][0][3]+distance(0,2);
   const h2=-4*d.base-records[0][0][3]-records[0][1][3]+distance(1,2);
   const points=[travel,travel-d.base-values[0][3],h1,h1-d.base-values[1][3],h2];
-  // Hold the camera for the short online prediction and track long road tests.
-  const shift=mode===1?Math.min(travel*.7,4):travel;
-  const xs=points.map(x=>W/2+(x-travel+2*d.base+shift)*zoom);
-  const selected=1+2*focus, colors=[lead,cav,human,cav,human], names=['Pilot car','Netlink 1','Manual 1','Internet connection 2','Artificial 2'];
+  const panorama=context.panorama!==false;
+  const left=Math.min(...points),right=Math.max(...points),selected=1+2*focus;
+  const center=panorama?(left+right)/2:points[selected];
+  const zoom=panorama?Math.min(8.15,(W-96)/Math.max(1,right-left)):11;
+  const screenX=x=>W/2+(x-center)*zoom;
+  const xs=points.map(screenX);
+  const colors=[lead,cav,human,cav,human], names=['Pilot car','Netlink 1','Manual 1','Internet connection 2','Artificial 2'];
   c.save();c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
-  road(c,(travel-shift)*zoom,y,s.t);
+  road(c,(center+2*d.base)*zoom,y,s.t);
   const phase=mode===1?0:Math.min(2,Math.floor(index*3));
   if(mode!==1){
     const titles=['Observe the speed of your own vehicle and the vehicle ahead','Two sets of synchronization speed predictions','Send the acceleration of this step'];
@@ -172,7 +175,7 @@ function draw(canvas,id,s,d,context={}){
       -3*d.base-records[0][0][3]-records[0][1][3],-4*d.base-records[0][0][3]-records[0][1][3]];
     c.strokeStyle='#e1e6da99';c.lineWidth=1;c.setLineDash([3,3]);
     for(const x of origins){
-      const sx=W/2+(x+2*d.base)*zoom;
+      const sx=screenX(x);
       c.beginPath();c.roundRect(sx-18,y-7.5,36,15,6);c.stroke();
     }
     c.setLineDash([]);
@@ -204,7 +207,7 @@ function draw(canvas,id,s,d,context={}){
     label(c,signed(a1,4)+' m/s²',px,y+51,fill,13,650,'center');
   }
   for(let k=0;k<xs.length;k++){
-    const x=xs[k],selectedCar=k===selected,chipY=y-43;
+    const x=xs[k],selectedCar=!panorama&&k===selected,chipY=y-43;
     line(c,x,chipY+15,x,y-12,selectedCar?'#dcf5ac':'#efeddd',1);
     capsule(c,x-23,chipY-3,46,20,7,selectedCar?'#cbe8a9':'#213332df');
     label(c,names[k],x,chipY+12,selectedCar?'#274c38':'#fffdf3',13,600,'center');

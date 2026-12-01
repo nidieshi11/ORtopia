@@ -216,7 +216,7 @@ async function openPage(){
   if(window.ORTOPIA_FIELD_PLAYER.supports(id)){
    const pack=await loadDataset(id,'field-scenes','ORTOPIA_FIELD_CASES');
    if(token!==renderToken)return;
-   window.ORTOPIA_FIELD_PLAYER.mount(host,problem,pack,Number(match[2]||1));
+   window.ORTOPIA_FIELD_PLAYER.mount(host,problem,pack,match[2]?Number(match[2]):undefined);
    showDetailTopic(problem);
    return;
   }
