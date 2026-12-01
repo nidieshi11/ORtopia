@@ -3,7 +3,7 @@
   const root = new URL('.', document.currentScript.src);
   const page = location.pathname.slice(root.pathname.length);
   const path = page.replace(/^en\//, '');
-  if (!/^(dataset|simulation)\/(?:index\.html|replay\.html)?$/.test(path)) return;
+  if (!/^(dataset|simulation|benchmark)\/(?:index\.html|replay\.html)?$/.test(path)) return;
   const current = page.startsWith('en/') ? 'en' : 'zh';
   const topics = {
     "车辆路径与取送调度": "Vehicle Routing and Pickup and Delivery",
@@ -88,7 +88,7 @@
       if (!link || link.matches('.language-link,[download]') || link.getAttribute('href').startsWith('#')) return;
       const url = new URL(link.href);
       if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return;
-      if (!/^(dataset|simulation)\/(?:index\.html|replay\.html)?$/.test(url.pathname.slice(root.pathname.length))) return;
+      if (!/^(dataset|simulation|benchmark)\/(?:index\.html|replay\.html)?$/.test(url.pathname.slice(root.pathname.length))) return;
       url.searchParams.set('lang','zh');
       link.href = url.href;
     }

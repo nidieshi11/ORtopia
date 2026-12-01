@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
+  <title>Benchmark · ORtopia</title>
+  <script>
+    // Preserve Dataset and Simulation bookmarks from the previous site.
+    if (/^#(?:(?:\/problem\/)?P\d{4}(?:\/[1-9]\d*)?|scene\/.+|remaining|world20|lab20)$/.test(location.hash)) {
+      location.replace('../simulation/' + location.search + location.hash);
+    } else if (/^#\/(?:domains|library|domain\/[^/]+(?:\/[^/]+)?|case\/P\d{4})$/.test(location.hash)) {
+      location.replace('../dataset/' + location.search + location.hash);
+    }
+  </script>
+  <script src="../../language.js?v=3"></script><script src="../../theme/appearance.js?v=2"></script>
+  <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
+  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css">
+<link rel="stylesheet" href="../../theme/analytics.css">
+<script defer src="../../analytics-consent.js"></script>
+<script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"><img src="../../ortopia-logo.png" alt=""></i>ORtopia</a>
+  <nav aria-label="Main navigation"><a href="../dataset/">Dataset</a> <a href="../simulation/">Simulation</a> <a href="./" aria-current="page">Benchmark</a></nav>
+  <a class="language-link" href="../../benchmark/?lang=zh" hreflang="zh" lang="zh">中文</a>
+</div></header>
+<main class="wrap" id="content">
+  <div class="hero">
+    <h1>Benchmark</h1>
+    <p>Can a model produce a feasible decision close to the reference objective for a given instance? Can it formulate the underlying optimization problem from its statement?</p>
+    <nav class="jump" aria-label="On this page"><a href="#results">Model performance</a> <a href="#evaluate">Evaluate your model or agent</a></nav>
+  </div>
+  <section id="results" aria-labelledby="performance"><h2 id="performance">Model performance</h2>
+    <h3 id="solve">Instance solving</h3>
+    <p id="score-metric">Each size has 226 target problems. Both methods use the same selected instance per problem and size. Counts include only verified feasible decisions with an absolute relative gap strictly below 1% against the reference objective for that instance.</p>
+    <div class="table-wrap"><table class="scores" aria-labelledby="solve" aria-describedby="score-metric">
+      <thead><tr><th scope="col">Method</th><th scope="col">Large</th><th scope="col">Medium</th><th scope="col">Small</th></tr></thead>
+      <tbody><tr><th scope="row">Codex + GPT-6.2-sol<small>Agentic</small></th><td>52</td><td>12</td><td>9</td></tr>
+      <tr><th scope="row">GPT-6.2-sol<small>Q&A · direct call</small></th><td>12</td><td>57</td><td>121</td></tr></tbody>
+    </table></div>
+    <p class="note">As of 1 December 2026. Counts include archived reviews and submissions recovered by replaying existing code. Each result counts once. Review coverage varied, and some earlier direct runs omitted the template. The counts are confirmed lower bounds.</p>
+    <h3 id="modeling">Mathematical formulation</h3>
+    <p>Codex + GPT-6.2-sol was evaluated on 226 formulation tasks. Equivalence requires a two-way correspondence between feasible decisions that preserves the objective on the allowed inputs. Each problem receives one verdict across all instance sizes.</p>
+    <div class="table-wrap"><table class="scores" aria-labelledby="modeling"><thead><tr><th scope="col">Submissions included</th><th scope="col">Equivalent</th><th scope="col">Counterexample</th><th scope="col">No submission</th></tr></thead><tbody>
+      <tr><th scope="row">Original runs<small>226 problems</small></th><td>61</td><td>149</td><td>16</td></tr>
+      <tr><th scope="row">Including later submissions<small>Same 226 problems</small></th><td>65</td><td>161</td><td>0</td></tr>
+    </tbody></table></div>
+    <h3 id="difficulty">How do the evaluation demands compare?</h3>
+    <div class="table-wrap"><table class="comparison" aria-labelledby="difficulty"><thead><tr><th scope="col">Dataset</th><th scope="col">Task and evaluation demands</th></tr></thead><tbody>
+      <tr><th scope="row">NL4Opt</th><td>1,101 linear-programming word problems. Its competition evaluates entity recognition and formulation generation. The challenge is grounding variables, coefficients and constraints in the text. <a href="https://proceedings.mlr.press/v220/ramamonjison23a.html">Competition paper</a></td></tr>
+      <tr><th scope="row">IndustryOR</th><td>100 industrial optimization problems across linear, integer, mixed-integer, nonlinear and other types. The authors label difficulty as easy, medium or hard by problem, providing a second axis beyond model class. <a href="https://huggingface.co/datasets/ybb123/IndustryOR">Dataset card</a></td></tr>
+      <tr><th scope="row">ORtopia</th><td>This evaluation covers 226 paper-based problems. It tests formulation across admissible inputs and the ability to produce complete decisions that satisfy the constraints and approach a reference objective at a specified size. Large, medium and small describe instances of the same problem. <a href="../dataset/">Browse the dataset</a></td></tr>
+    </tbody></table></div>
+    <p class="note">A common-protocol GPT-6.2-sol score is unavailable across these three datasets. The comparison describes what each evaluation requires.</p>
+  </section>
+  <section id="evaluate" aria-labelledby="guide"><h2 id="guide">Evaluate your model or agent</h2>
+    <p>Run these commands from an authorized checkout of ORtopia-bench. The example uses small instance I001 of P0012, surgery and recovery-room scheduling. <a href="https://github.com/nidieshi11/ORtopia-bench">Evaluation repository (access required)</a></p>
+    <ol>
+      <li><strong>Fix the problem and instance.</strong> Export the symbolic statement, the original instance data with any required sidecar, and the blank solution template. Supply these inputs to the direct model or mount the export directory for the agent. Keep references and graders on the host.
+        <pre><code>python tools/export_agent_input.py --problem P0012 --tier small --instance I001 --lang en --out ../P0012-input</code></pre></li>
+      <li><strong>Submit the decisions for one solve.</strong> Use identical inputs and budgets for both methods. To follow the current solving protocol, allow one initial solve and at most five repairs. Copy the template, retain its problem ID and schema version, set instance_sha256 to the SHA-256 of the original instance bytes, fill decisions, remove the top-level template marker and save my_solution.json.</li>
+      <li><strong>Verify on the host.</strong> Save the candidate in the export directory, then run the problem’s checker against that same instance. Below is the P0012 command. The submission guide lists other checker entry points and dependencies.
+        <pre><code>python tools/check_feasibility.py --problem P0012 --instance-file ../P0012-input/instance.json --solution ../P0012-input/my_solution.json --output ../P0012-report.json</code></pre>
+        For each size, report the target count and the count verified feasible with |GAP| < 1%. Use the same-instance reference objective. Document zero-reference handling separately and retain missing or unverified outcomes.
+        <a href="https://github.com/nidieshi11/ORtopia-bench/blob/main/docs/SUBMISSIONS.en.md">Submission and checking guide</a></li>
+      <li><strong>Evaluate formulation separately.</strong> Give the statement and request inputs, decision variables, feasibility conditions and objective. Freeze the formulation, then prove a two-way, objective-preserving correspondence on the admissible inputs or exhibit a counterexample. Mark unresolved cases as unverified.</li>
+    </ol>
+  </section>
+</main></body></html>
