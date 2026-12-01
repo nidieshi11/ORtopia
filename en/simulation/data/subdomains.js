@@ -17,7 +17,8 @@ window.ORTOPIA_SUBDOMAINS = {
       "ids": [
         "P0024", "P0029", "P0030", "P0036", "P0063", "P0174", "P0183",
         "P0184", "P0414", "P0456", "P0457", "P0471", "P0474", "P0475",
-        "P0488", "P0489", "P0490", "P0492", "P0497"
+        "P0488", "P0489", "P0490", "P0492", "P0497", "P0501", "P0514",
+        "P0519", "P0521", "P0523"
       ]
     }
   ],
@@ -29,7 +30,8 @@ window.ORTOPIA_SUBDOMAINS = {
         "P0015", "P0019", "P0027", "P0047", "P0052", "P0055", "P0068",
         "P0081", "P0110", "P0111", "P0112", "P0114", "P0123", "P0124",
         "P0148", "P0152", "P0159", "P0173", "P0270", "P0274", "P0348",
-        "P0451", "P0481", "P0483", "P0484", "P0495"
+        "P0451", "P0481", "P0483", "P0484", "P0495", "P0500", "P0502",
+        "P0503"
       ]
     },
     {
@@ -72,13 +74,13 @@ window.ORTOPIA_SCENE_TOPICS = {
       "label": "Procurement, Replenishment and Inventory Routing",
       "ids": [
         "P0024", "P0030", "P0036", "P0183", "P0457", "P0488", "P0489",
-        "P0490", "P0492", "P0497"
+        "P0490", "P0492", "P0497", "P0501", "P0514", "P0519", "P0523"
       ]
     },
     {
       "label": "Warehouse Operations and Facility Design",
       "ids": [
-        "P0029", "P0063", "P0174", "P0184", "P0414"
+        "P0029", "P0063", "P0174", "P0184", "P0414", "P0521"
       ]
     },
     {
@@ -107,14 +109,15 @@ window.ORTOPIA_SCENE_TOPICS = {
       "label": "Transit Networks and Timetabling",
       "ids": [
         "P0027", "P0052", "P0110", "P0114", "P0123", "P0124", "P0148",
-        "P0159", "P0173", "P0274", "P0348", "P0481"
+        "P0159", "P0173", "P0274", "P0348", "P0481", "P0502", "P0503"
       ]
     },
     {
       "label": "On-Demand Mobility and Fleet Allocation",
       "ids": [
         "P0015", "P0019", "P0047", "P0055", "P0068", "P0081", "P0111",
-        "P0112", "P0152", "P0270", "P0451", "P0483", "P0484", "P0495"
+        "P0112", "P0152", "P0270", "P0451", "P0483", "P0484", "P0495",
+        "P0500"
       ]
     }
   ],
@@ -194,7 +197,7 @@ window.ORTOPIA_SCENE_TOPICS = {
     {
       "label": "Energy Infrastructure Investment and Maintenance",
       "ids": [
-        "P0034", "P0165", "P0214", "P0436", "P0493"
+        "P0034", "P0165", "P0214", "P0436", "P0493", "P0520"
       ]
     },
     {
@@ -209,7 +212,8 @@ window.ORTOPIA_SCENE_TOPICS = {
       "label": "Pricing and Revenue Management",
       "ids": [
         "P0115", "P0445", "P0448", "P0465", "P0466", "P0485", "P0486",
-        "P0487", "P0491", "P0496", "P0498", "P0499"
+        "P0487", "P0491", "P0496", "P0498", "P0499", "P0509", "P0515",
+        "P0516", "P0517", "P0518", "P0522"
       ]
     },
     {
@@ -221,7 +225,8 @@ window.ORTOPIA_SCENE_TOPICS = {
     {
       "label": "Financial Trading and Contract Incentives",
       "ids": [
-        "P0074", "P0169", "P0440", "P0441", "P0455", "P0472", "P0473"
+        "P0074", "P0169", "P0440", "P0441", "P0455", "P0472", "P0473",
+        "P0508", "P0510", "P0511", "P0512", "P0513"
       ]
     }
   ],
@@ -290,7 +295,8 @@ window.ORTOPIA_SCENE_TOPICS = {
     {
       "label": "Online Matching, Admission and Queues",
       "ids": [
-        "P0059", "P0458", "P0467", "P0468"
+        "P0059", "P0458", "P0467", "P0468", "P0504", "P0505", "P0506",
+        "P0507"
       ]
     }
   ]

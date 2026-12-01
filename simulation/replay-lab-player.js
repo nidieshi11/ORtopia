@@ -100,7 +100,7 @@ function mount(host,p,pack,step){
    const [label,value]=m;const [dt,dd,compare]=card.children;
    if(dt.textContent!==String(label))dt.textContent=label;
    if(dd.textContent!==String(value))dd.textContent=value;
-   const reference=ref.metrics.find(v=>v[0]===label)?.[1],text=reference!=null&&String(value)!==String(reference)?'归档同刻 '+reference:'';
+   const reference=lab.compareAtProgress===false?null:ref.metrics.find(v=>v[0]===label)?.[1],text=reference!=null&&String(value)!==String(reference)?'归档同刻 '+reference:'';
    if(compare.textContent!==text)compare.textContent=text;
   }
  }
