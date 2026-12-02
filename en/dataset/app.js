@@ -349,8 +349,10 @@ function detailPage(id){
    panel('Scenario diagram','image',p.scene?zoomBtn('scene'):'',picBox('scene',sceneUrl(p),p.title+' scenario diagram'))+
    panel('Mathematical model','math',mp.length?zoomBtn('math'):'','<div class="panel-math">'+math+'</div>')+
    panel('Problem description','text',switcher,'<div class="descpanel" id="description-text"></div>')+'</div>'+
+   '<section class="paper-reference lean-check" id="lean-check"></section>'+
    '<div class="case-nav"><a href="'+param(route('domain',p.domainId))+'">Back to '+esc(p.domain)+'</a></div>'+paperReference(p)+'</div>';
  main.querySelectorAll('img[data-model-src]').forEach(loadModelImage);
+ window.ORTOPIA_LEAN.mount(p.id,E('lean-check'));
  descriptionMode('symbolic');
 }
 function miss(){currentProblem=null;main.innerHTML='<div class="wrap page"><h1>Entry not found</h1><a class="route-link" href="#/">Back to Dataset</a></div>'}
