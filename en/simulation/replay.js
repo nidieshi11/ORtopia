@@ -29,7 +29,11 @@ const tint=['#e7f0e9','#fbebde','#e7f0f4','#eee8f2','#f6efdb','#e0ecf4','#f7e7e8
 const promises=new Map();
 const decisionUI=window.ORTOPIA_DECISIONS;
 const updatedPreviews = new Set(['P0509', 'P0512', 'P0513', 'P0515', 'P0516', 'P0517', 'P0518', 'P0522']);
-const thumbnailVersion = id => updatedPreviews.has(id) ? '?v=pricing8' : '';
+const inventoryPreviews = new Set(['P0514', 'P0519', 'P0523']);
+function thumbnailVersion(id) {
+ if (inventoryPreviews.has(id)) return '?v=inventory3';
+ return updatedPreviews.has(id) ? '?v=pricing8' : '';
+}
 const labs={
  P0058:{scripts:['replay-field-common.js','replay-field-P0058.js'],api:'ORTOPIA_FIELD_P0058',link:'Deploy cloud servers',name:'Cloud data center',description:'Change the data center buildout and server orders to compare deliveries and costs across demand scenarios.'},
  P0068:{scripts:['replay-field-common.js','replay-field-P0068.js'],api:'ORTOPIA_FIELD_P0068',link:'Plan a rebalancing route',name:'Bike-sharing operations',description:'Change the station order to see the truck route, pickups, drop-offs and remaining bikes.'},
