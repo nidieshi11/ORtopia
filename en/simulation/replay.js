@@ -28,6 +28,8 @@ const tones=['#276859','#a85630','#4a778c','#715b8a','#8c712f','#316887','#965a6
 const tint=['#e7f0e9','#fbebde','#e7f0f4','#eee8f2','#f6efdb','#e0ecf4','#f7e7e8','#edf0e3'];
 const promises=new Map();
 const decisionUI=window.ORTOPIA_DECISIONS;
+const updatedPreviews = new Set(['P0509', 'P0512', 'P0513', 'P0515', 'P0516', 'P0517', 'P0518', 'P0522']);
+const thumbnailVersion = id => updatedPreviews.has(id) ? '?v=pricing8' : '';
 const labs={
  P0058:{scripts:['replay-field-common.js','replay-field-P0058.js'],api:'ORTOPIA_FIELD_P0058',link:'Deploy cloud servers',name:'Cloud data center',description:'Change the data center buildout and server orders to compare deliveries and costs across demand scenarios.'},
  P0068:{scripts:['replay-field-common.js','replay-field-P0068.js'],api:'ORTOPIA_FIELD_P0068',link:'Plan a rebalancing route',name:'Bike-sharing operations',description:'Change the station order to see the truck route, pickups, drop-offs and remaining bikes.'},
@@ -152,7 +154,7 @@ function sceneCounts(scene){
 }
 function simulationList(problems){
  const cards=problems.map(p=>`<li><a href="replay.html#${p.id}">
-   <img class="sim-thumbnail" src="assets/replays/thumbnails/${p.id}.webp" width="640" height="320" loading="lazy" decoding="async" alt="">
+   <img class="sim-thumbnail" src="assets/replays/thumbnails/${p.id}.webp${thumbnailVersion(p.id)}" width="640" height="320" loading="lazy" decoding="async" alt="">
    <span class="sim-info">
     <span class="sim-card-meta"><small>${p.id}</small><i aria-hidden="true">→</i></span>
     <span class="sim-name">${esc(p.title)}</span>

@@ -181,6 +181,8 @@ function renderer(id){
 }
 for(let n=500;n<=523;n++){
  const id='P'+String(n).padStart(4,'0');
- Object.defineProperty(window.ORTOPIA_LABS,id,{get:()=>renderer(id)});
+ if (!Object.hasOwn(window.ORTOPIA_LABS, id)) {
+  Object.defineProperty(window.ORTOPIA_LABS, id, {get: () => renderer(id)});
+ }
 }
 })();

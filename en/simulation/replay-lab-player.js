@@ -32,11 +32,13 @@ function mount(host,p,pack,step){
  <header class="atlas-title"><div><small class="lab-meta"></small><h1></h1></div></header>
  <section class="atlas-stage"><div class="atlas-stage-head"><h2></h2><output class="lab-clock"></output><button class="lab-expand">Expand view</button></div>
  <div class="atlas-window"><canvas class="lab-canvas"></canvas></div>
+ <p class="lab-caption" hidden></p>
  <div class="lab-decisions"><p></p><div class="lab-choices" aria-label="Choose a plan"></div></div>
  <div class="atlas-control"><button class="lab-play"></button><input class="lab-scrub" type="range" min="0" max="1000" aria-label="Simulation progress"><select class="lab-speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select><button class="lab-reset">Reset to reference plan</button></div></section>
  <dl class="lab-metrics"></dl><details class="atlas-proof"><summary>Instance and experiment scope</summary><p></p><code></code></details></article>`;
  const q=sel=>host.querySelector(sel),stage=q('.atlas-stage'),map=q('.lab-canvas'),btn=q('.lab-play'),scrub=q('.lab-scrub'),group=q('.lab-choices'),dl=q('.lab-metrics');
  const heading=q('.atlas-stage-head'),clock=q('.lab-clock'),article=q('article');
+ const caption=q('.lab-caption');
  const breadcrumb=q('.replay-breadcrumb');
  breadcrumb.append(link('index.html#scene/'+p.sceneId,p.sceneName));
  if(pack.sample==='paper-demo'||p.id==='P0524')breadcrumb.append(' / ',link('../dataset/index.html#/case/'+p.id,'Paper and model'));
@@ -94,6 +96,10 @@ function mount(host,p,pack,step){
  function paint(){
   const choice=selected(),s=lab.frame(data,choice,f,history),ref=(!choice&&(!lab.live||history.every(h=>!h.choice)))?s:lab.frame(data,0,f,baseline);
   lab.draw(map,s,data,choice,f,viewIndex);
+  if (caption.textContent !== (s.caption || '')) {
+   caption.textContent = s.caption || '';
+   caption.hidden = !s.caption;
+  }
   if(chapterSelect && chapterMode!==choice){
    chapterMode=choice;
    chapterSelect.replaceChildren(new Option('Jump to event',''));
