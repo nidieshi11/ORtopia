@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4001"]={"id":"S4001","sample":"paper-demo","provenance":"illustrative","title":"Ordering fresh bread before demand arrives","events":[],"lab":{"key":"IV-01","history":[5,6,6,7,7,8,9,10,10,11,12,14],"underage":5,"overage":2,"arrivals":[1,2,1,2,2,1,1,2]}};

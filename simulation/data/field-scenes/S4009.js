@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4009"]={"id":"S4009","sample":"paper-demo","provenance":"illustrative","title":"切换水路下的双罐安全配置","events":[],"lab":{"key":"IV-09","caps":[7,4],"totalMax":7,"prices":[2,1],"matrices":[[[0,1],[1,0]],[[0.6,0.2],[0.15,0.55]]],"sequence":[0,1,0,1,1,0,1,0]}};

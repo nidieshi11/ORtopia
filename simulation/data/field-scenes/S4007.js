@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4007"]={"id":"S4007","sample":"paper-demo","provenance":"illustrative","title":"双泵站的隐故障诊断与维修","events":[],"lab":{"key":"IV-07","priorA":0.4,"accuracy":0.9,"inspectionCost":1,"repairCost":[4,5],"unsuccessfulCost":6,"hiddenFault":0,"reportedFault":0}};

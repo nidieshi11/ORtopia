@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4002"]={"id":"S4002","sample":"paper-demo","provenance":"illustrative","title":"单手术间的预约与交接","events":[],"lab":{"key":"IV-02","observations":[[3,4,2],[5,2,3],[4,4,4],[2,3,2],[4,2,4],[3,3,2]],"idle":1,"overrun":3,"maxSlot":15,"replaySample":2}};

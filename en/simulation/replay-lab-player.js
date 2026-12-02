@@ -39,11 +39,18 @@ function mount(host,p,pack,step){
  const heading=q('.atlas-stage-head'),clock=q('.lab-clock'),article=q('article');
  const breadcrumb=q('.replay-breadcrumb');
  breadcrumb.append(link('index.html#scene/'+p.sceneId,p.sceneName));
+ if(pack.sample==='paper-demo'||p.id==='P0524')breadcrumb.append(' / ',link('../dataset/index.html#/case/'+p.id,'Paper and model'));
  if(lab.batch!==null)breadcrumb.append(' / ',link('replay.html#'+(lab.batch||'lab20'),collectionTitle(lab.batch)));
  q('article').dataset.problem=p.id;q('.lab-meta').textContent=p.id+' · '+pack.sample;q('h1').textContent=p.title;q('h2').textContent=lab.title;
  q('.lab-decisions p').textContent=lab.action;map.setAttribute('aria-label',lab.title);
  q('.atlas-proof p').textContent=lab.scope;
+ if(pack.sample==='paper-demo'){
+  q('.lab-meta').textContent=p.id+' · Illustrative paper model';
+  q('.lab-reset').textContent='Reset comparison';
+  q('.atlas-proof code').remove();
+ }else{
  q('.atlas-proof code').textContent='Instance '+pack.instance+' · Solution '+pack.solution+' · '+pack.variables.toLocaleString()+' decision variables · '+(pack.lower?'at least ':'')+pack.constraints.toLocaleString()+' constraints';
+ }
  const baseline=[{at:0,choice:0}];
  let history=baseline.slice(),mode=0,f=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,last=0,raf=0;
  // Multi-camera scenes register their follow view first and their panorama second.

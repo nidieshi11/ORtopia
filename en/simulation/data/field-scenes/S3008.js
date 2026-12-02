@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S3008"]={"id":"S3008","sample":"paper-demo","title":"Distorted Optimal Transport","events":[],"lab":{"number":8,"caseId":"III-08","inputs":{"bins":8,"distortionKnot":0.5},"doi":"10.1287/moor.2024.0591","provenance":"constructed demonstration"}};

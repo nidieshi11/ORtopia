@@ -39,11 +39,18 @@ function mount(host,p,pack,step){
  const heading=q('.atlas-stage-head'),clock=q('.lab-clock'),article=q('article');
  const breadcrumb=q('.replay-breadcrumb');
  breadcrumb.append(link('index.html#scene/'+p.sceneId,p.sceneName));
+ if(pack.sample==='paper-demo'||p.id==='P0524')breadcrumb.append(' / ',link('../dataset/index.html#/case/'+p.id,'论文与数学模型'));
  if(lab.batch!==null)breadcrumb.append(' / ',link('replay.html#'+(lab.batch||'lab20'),collectionTitle(lab.batch)));
  q('article').dataset.problem=p.id;q('.lab-meta').textContent=p.id+' · '+pack.sample;q('h1').textContent=p.title;q('h2').textContent=lab.title;
  q('.lab-decisions p').textContent=lab.action;map.setAttribute('aria-label',lab.title);
  q('.atlas-proof p').textContent=lab.scope;
+ if(pack.sample==='paper-demo'){
+  q('.lab-meta').textContent=p.id+' · 论文模型演示';
+  q('.lab-reset').textContent='重置方案比较';
+  q('.atlas-proof code').remove();
+ }else{
  q('.atlas-proof code').textContent='实例 '+pack.instance+' · 解 '+pack.solution+' · '+pack.variables.toLocaleString()+' 个决策变量 · '+(pack.lower?'至少 ':'')+pack.constraints.toLocaleString()+' 条约束';
+ }
  const baseline=[{at:0,choice:0}];
  let history=baseline.slice(),mode=0,f=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,last=0,raf=0;
  // Multi-camera scenes register their follow view first and their panorama second.
@@ -102,7 +109,7 @@ function mount(host,p,pack,step){
    const [label,value]=m;const [dt,dd,compare]=card.children;
    if(dt.textContent!==String(label))dt.textContent=label;
    if(dd.textContent!==String(value))dd.textContent=value;
-   const reference=lab.compareAtProgress===false?null:ref.metrics.find(v=>v[0]===label)?.[1],text=reference!=null&&String(value)!==String(reference)?'归档同刻 '+reference:'';
+   const reference=lab.compareAtProgress===false?null:ref.metrics.find(v=>v[0]===label)?.[1],text=reference!=null&&String(value)!==String(reference)?(pack.sample==='paper-demo'?'方案一同刻 ':'归档同刻 ')+reference:'';
    if(compare.textContent!==text)compare.textContent=text;
   }
  }

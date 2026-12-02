@@ -170,13 +170,18 @@ function libraryPage(){
   '<p class="muted">'+journalCount+' journals · '+probs.length+' papers</p></div><div id="shelves"></div></div>';
  shelves();
 }
+function paperFileLink(p){
+ if(p.pdf)return '<a href="'+param('../../dataset/'+p.pdf)+'" download="'+esc(p.pdfName||s(p.paperTitle)+'.pdf')+'">Download PDF</a>';
+ if(!p.doiUrl)return '';
+ return '<a href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">Publisher</a>';
+}
 function shelves(){
  const container=E('shelves');if(!container)return;
  let groups=[...seriesList]; if(probs.some(p=>!groupOf(p).some(k=>seriesNames[k])))groups.push(['other','Other journals']);
  const selectBy=k=>probs.filter(p=>k==='other'?!groupOf(p).some(v=>seriesNames[v]):groupOf(p).includes(k));
  const filtered=selectBy(series), journals=new Map;
  for(const p of filtered){const name=p.journal||p.journalShort||'Other journals';if(!journals.has(name))journals.set(name,[]);journals.get(name).push(p)}
- container.innerHTML='<div class="tabs" role="group" aria-label="Journal groups">'+groups.map(([k,n])=>'<button type="button" data-series="'+k+'" aria-pressed="'+(series===k)+'" class="'+(series===k?'active':'')+'">'+esc(n)+' <em>'+selectBy(k).length+'</em></button>').join('')+'</div><div class="journals">'+[...journals.entries()].sort(([a],[b])=>sortNames(a,b)).map(([name,rows])=>'<details class="journal"><summary>'+ico('book')+'<span>'+esc(name)+'</span><span class="pill">'+rows.length+'</span><span class="chev"></span></summary>'+rows.sort((a,b)=>Number(b.year)-Number(a.year)||sortNames(a.paperTitle,b.paperTitle)).map(p=>'<div class="paper-row">'+domainIcon(p.domainId,p.domain)+'<div><a class="paper-title" href="'+param(detail(p))+'">'+esc(p.paperTitle)+'</a><div class="paper-info">'+esc([p.year,p.id,p.title].filter(Boolean).join(' · '))+'</div></div><div class="paper-actions"><a href="'+param(detail(p))+'">Problem details</a><a href="'+param('../../dataset/'+p.pdf)+'" download="'+esc(p.pdfName||s(p.paperTitle)+'.pdf')+'">Download PDF</a></div></div>').join('')+'</details>').join('')+(journals.size?'':'<div class="empty">No papers in this group.</div>')+'</div>';
+ container.innerHTML='<div class="tabs" role="group" aria-label="Journal groups">'+groups.map(([k,n])=>'<button type="button" data-series="'+k+'" aria-pressed="'+(series===k)+'" class="'+(series===k?'active':'')+'">'+esc(n)+' <em>'+selectBy(k).length+'</em></button>').join('')+'</div><div class="journals">'+[...journals.entries()].sort(([a],[b])=>sortNames(a,b)).map(([name,rows])=>'<details class="journal"><summary>'+ico('book')+'<span>'+esc(name)+'</span><span class="pill">'+rows.length+'</span><span class="chev"></span></summary>'+rows.sort((a,b)=>Number(b.year)-Number(a.year)||sortNames(a.paperTitle,b.paperTitle)).map(p=>'<div class="paper-row">'+domainIcon(p.domainId,p.domain)+'<div><a class="paper-title" href="'+param(detail(p))+'">'+esc(p.paperTitle)+'</a><div class="paper-info">'+esc([p.year,p.id,p.title].filter(Boolean).join(' · '))+'</div></div><div class="paper-actions"><a href="'+param(detail(p))+'">Problem details</a>'+paperFileLink(p)+'</div></div>').join('')+'</details>').join('')+(journals.size?'':'<div class="empty">No papers in this group.</div>')+'</div>';
  container.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>{series=b.dataset.series;shelves();container.querySelector('[data-series="'+series+'"]').focus({preventScroll:true})});
 }
 function domainPage(id,topicLabel){

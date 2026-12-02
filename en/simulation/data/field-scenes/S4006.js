@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4006"]={"id":"S4006","sample":"paper-demo","provenance":"illustrative","title":"Two dock crews dispatch on private signals","events":[],"lab":{"key":"IV-06","priorNorth":0.5,"accuracy":[0.84,0.72],"rewardByCorrect":[0,3,10],"episodes":[[0,0,0],[1,0,1],[0,0,1],[1,1,1],[1,1,0],[0,0,0]]}};

@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S3009"]={"id":"S3009","sample":"paper-demo","title":"投资组合最坏VaR","events":[],"lab":{"number":9,"caseId":"III-09","inputs":{"mu":0,"sigma":1,"alpha":0.1,"budgets":[0.055,0.018],"steps":28},"doi":"10.1287/moor.2022.1275","provenance":"constructed demonstration"}};

@@ -1,0 +1,1 @@
+window.ORTOPIA_FIELD_CASES["S4008"]={"id":"S4008","sample":"paper-demo","provenance":"illustrative","title":"Cold-chain delivery under hidden thermal risk","events":[],"lab":{"key":"IV-08","hotProbability":0.2,"signalAccuracy":0.8,"discount":0.9,"dispatchFee":2,"directCost":[2,30],"chilledCost":[5,6],"tailPerStep":0.1,"replayHot":true,"replayAlarm":false}};

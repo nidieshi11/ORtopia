@@ -200,6 +200,13 @@ async function openPage(){
  directoryHeading.replaceChildren();
  const token=++renderToken;window.ORTOPIA_FIELD_PLAYER.close();stop();leaveTheater();data=null;elapsed=0;finished=false;svgRoots=[];cssTracks=[];
  let route=location.hash.slice(1);
+ if(route==='papers20'){
+  const batchIds=['S3001', 'S3002', 'S3003', 'S3004', 'S3005', 'S3006', 'S3007', 'S3008', 'S3009', 'S3010', 'S4001', 'S4002', 'S4003', 'P0524', 'S4005', 'S4006', 'S4007', 'S4008', 'S4009', 'S4010'];
+  const batch=batchIds.map(id=>cases.get(id)).filter(Boolean);
+  document.title='本批 20 个仿真 · ORtopia';
+  host.innerHTML='<div class="wrap replay-page sim-directory topic-directory"><div class="replay-breadcrumb"><a href="index.html">实例仿真</a></div><header class="replay-heading"><h1>本批 20 个仿真</h1></header>'+simulationList(batch)+'</div>';
+  window.scrollTo(0,0);return;
+ }
  if(['lab20','world20','remaining'].includes(route)){window.ORTOPIA_LAB_PLAYER.list(host,cases,route,simulationList);return;}
  if(route.startsWith('scene/')){
   const [,key,encodedTopic]=route.split('/');
@@ -210,7 +217,7 @@ async function openPage(){
  else if(route.startsWith('/')||route==='content')route='';
  if(!route){directory();return;}
  // An optional one-based step lets a shared scene open directly at its action.
- const match=/^(P\d{4})(?:\/([1-9]\d*))?$/.exec(route);
+ const match=/^([PS]\d{4})(?:\/([1-9]\d*))?$/.exec(route);
  const id=match?.[1];
  if(!id||!ids.includes(id)){host.innerHTML='<div class="wrap load">此题暂未提供实例仿真。 '+rootLink+'</div>';return;}
  host.innerHTML='<div class="wrap load">正在读取 '+id+' 的实例解…</div>';
