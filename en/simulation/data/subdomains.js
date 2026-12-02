@@ -228,6 +228,10 @@ window.ORTOPIA_SCENE_TOPICS = {
         "P0074", "P0169", "P0440", "P0441", "P0455", "P0472", "P0473",
         "P0508", "P0510", "P0511", "P0512", "P0513"
       ]
+    },
+    {
+      "label": "Service Operations and Staffing",
+      "ids": ["P0524"]
     }
   ],
   "09_healthcare": [

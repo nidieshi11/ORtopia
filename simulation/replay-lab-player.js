@@ -37,7 +37,9 @@ function mount(host,p,pack,step){
  <dl class="lab-metrics"></dl><details class="atlas-proof"><summary>实例与试算范围</summary><p></p><code></code></details></article>`;
  const q=sel=>host.querySelector(sel),stage=q('.atlas-stage'),map=q('.lab-canvas'),btn=q('.lab-play'),scrub=q('.lab-scrub'),group=q('.lab-choices'),dl=q('.lab-metrics');
  const heading=q('.atlas-stage-head'),clock=q('.lab-clock'),article=q('article');
- q('.replay-breadcrumb').append(link('index.html#scene/'+p.sceneId,p.sceneName),' / ',link('replay.html#'+(lab.batch||'lab20'),collectionTitle(lab.batch)));
+ const breadcrumb=q('.replay-breadcrumb');
+ breadcrumb.append(link('index.html#scene/'+p.sceneId,p.sceneName));
+ if(lab.batch!==null)breadcrumb.append(' / ',link('replay.html#'+(lab.batch||'lab20'),collectionTitle(lab.batch)));
  q('article').dataset.problem=p.id;q('.lab-meta').textContent=p.id+' · '+pack.sample;q('h1').textContent=p.title;q('h2').textContent=lab.title;
  q('.lab-decisions p').textContent=lab.action;map.setAttribute('aria-label',lab.title);
  q('.atlas-proof p').textContent=lab.scope;
