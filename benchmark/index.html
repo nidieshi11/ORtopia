@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
-  <title>数学建模 · Benchmark · ORtopia</title>
+  <title>Benchmark · ORtopia</title>
   <script>
     // Preserve Dataset and Simulation bookmarks from the previous site.
     if (/^#(?:(?:\/problem\/)?P\d{4}(?:\/[1-9]\d*)?|scene\/.+|remaining|world20|lab20)$/.test(location.hash)) {
@@ -30,12 +30,32 @@
 </div></header>
 <main class="wrap" id="content">
   <header class="hero">
-    <h1>数学建模</h1>
-    <p>四组直调与两组 Agent 分别对同一批 226 道运筹优化题进行数学建模。每组每题计一份最终模型。</p>
-    <p class="snapshot">评测快照 · <time datetime="2026-12-03">2026-12-03</time></p>
+    <h1>Benchmark</h1>
+    <nav class="jump" aria-label="本页目录"><a href="#solving">数据集求解结果</a> <a href="#scores-title">数学建模结果</a> <a href="#problems">逐题结果</a></nav>
   </header>
+  <section id="solving" aria-labelledby="solve-title">
+    <h2 id="solve-title">数据集求解结果</h2>
+    <p>达标比例为求解结果中 Gap 小于 1% 的占比。EasyLP 至 ReSocratic 取各数据集在所比较方法中的最高值。</p>
+    <div class="table-wrap">
+      <table class="scores" aria-labelledby="solve-title">
+        <thead><tr><th scope="col">数据集</th><th scope="col">达标比例 (Gap &lt; 1%)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EasyLP</th><td>95.1%</td></tr>
+          <tr><th scope="row">ComplexLP</th><td>71.6%</td></tr>
+          <tr><th scope="row">ComplexOR</th><td>73.3%</td></tr>
+          <tr><th scope="row">NL4Opt</th><td>99.1%</td></tr>
+          <tr><th scope="row">NL4LP</th><td>93.2%</td></tr>
+          <tr><th scope="row">ReSocratic</th><td>82.5%</td></tr>
+          <tr><th scope="row">FrontierOR</th><td>70.6%</td></tr>
+          <tr><th scope="row">ORtopia<small>DeepSeek</small></th><td>52.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">数学建模结果</h2>
+    <p>四组直调与两组 Agent 分别对同一批 226 道运筹优化题进行数学建模。每组每题计一份最终模型。</p>
+    <p class="snapshot">评测快照 · <time datetime="2026-12-03">2026-12-03</time></p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
       <table class="scores"><thead><tr><th scope="col">模型与运行方式</th><th scope="col">已证有效</th><th scope="col" title="统计未获全域有效证明的全部提交">已证无效</th></tr></thead>
 <tbody>
