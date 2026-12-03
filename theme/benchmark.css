@@ -86,3 +86,72 @@ code { font: .9em/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywher
   .case-results thead th[rowspan] { background: var(--tint); }
   .case-results tbody th { width: min(36vw, 16rem); }
 }
+
+
+/* Modeling results share a 0–100% scale across direct calls and agents. */
+.model-scores { table-layout: fixed; }
+.model-scores .model-col { width: 34%; }
+.model-scores .rate-col { width: 40%; }
+.model-scores .count-col { width: 13%; }
+.model-scores .model-identity {
+  display: flex;
+  align-items: center;
+  gap: .78rem;
+}
+.model-scores .model-logo {
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  padding: .45rem;
+  border: 1px solid #d6cfc4;
+  border-radius: .6rem;
+  background: #fffdf9;
+  object-fit: contain;
+}
+.model-scores .model-label { min-width: 0; overflow-wrap: anywhere; }
+.model-scores .model-label small { margin-top: .14rem; line-height: 1.3; }
+.model-scores .model-mode { white-space: nowrap; }
+.model-scores thead th.rate-heading { text-align: start; }
+.model-scores .rate-cell {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+.model-scores .rate-track {
+  flex: 1;
+  height: .55rem;
+  background: var(--tint);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.model-scores .rate-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.model-scores .rate-value {
+  min-width: 5.4ch;
+  text-align: end;
+  font: 650 1.05rem/1.25 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 42rem) {
+  .model-scores .model-col { width: 43%; }
+  .model-scores .rate-col { width: 25%; }
+  .model-scores .count-col { width: 16%; }
+  .model-scores th:first-child { min-width: 0; }
+  .model-scores thead th { overflow-wrap: anywhere; }
+  .model-scores .model-identity { gap: .4rem; }
+  .model-scores .model-logo { width: 1.72rem; height: 1.72rem; padding: .25rem; border-radius: .4rem; }
+  .model-scores .model-label { line-height: 1.35; }
+  .model-scores .model-label small { font-size: .75rem; }
+  .model-scores .rate-cell { flex-direction: column-reverse; align-items: stretch; gap: .35rem; }
+  .model-scores .rate-value { min-width: 0; text-align: start; font-size: .93rem; }
+  .model-scores .rate-track { flex: none; height: .38rem; }
+}
+@media (forced-colors: active) {
+  .model-scores .rate-track { outline: 1px solid CanvasText; }
+  .model-scores .rate-fill { forced-color-adjust: none; background: Highlight; }
+}
