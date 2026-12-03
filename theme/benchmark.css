@@ -155,3 +155,142 @@ code { font: .9em/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywher
   .model-scores .rate-track { outline: 1px solid CanvasText; }
   .model-scores .rate-fill { forced-color-adjust: none; background: Highlight; }
 }
+
+/* Dataset solving rates use one common scale across the figure. */
+.solve-chart {
+  --bar-color: #7496b5;
+  --plot-height: clamp(12rem, 22vw, 16rem);
+  --axis-width: 2.9rem;
+  --headroom: 2rem;
+  margin: 1.4rem 0 0;
+  padding: clamp(.9rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
+.solve-chart figcaption { color: var(--ink); font-weight: 650; }
+.solve-chart-frame {
+  position: relative;
+  margin-top: .65rem;
+  padding: var(--headroom) 0 0 var(--axis-width);
+}
+.solve-chart-axis {
+  position: absolute;
+  inset: var(--headroom) 0 auto var(--axis-width);
+  height: var(--plot-height);
+  pointer-events: none;
+}
+.solve-chart-tick {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--tick);
+  border-top: 1px dashed var(--line);
+}
+.solve-chart-tick:first-child { border-top-style: solid; }
+.solve-chart-tick span {
+  position: absolute;
+  right: calc(100% + .55rem);
+  transform: translateY(-50%);
+  font: 500 .74rem/1 var(--sans);
+  color: var(--muted);
+}
+.solve-chart-data {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.solve-chart-data > li {
+  display: grid;
+  grid-template-rows: var(--plot-height) auto;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.solve-chart-name {
+  grid-row: 2;
+  margin-top: .65rem;
+  color: var(--ink);
+  font-size: clamp(.75rem, 1.2vw, .94rem);
+  font-weight: 580;
+  line-height: 1.35;
+}
+.solve-chart-measure { position: relative; grid-row: 1; }
+.solve-chart-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(58%, 4.2rem);
+  height: var(--rate);
+  transform: translateX(-50%);
+  background: var(--bar-color);
+  border-radius: .3rem .3rem 0 0;
+}
+.solve-chart-logo {
+  display: block;
+  margin: .48rem auto 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: .23rem;
+  border-radius: 50%;
+  background: #fffdf9;
+}
+.solve-chart-value {
+  position: absolute;
+  left: 50%;
+  bottom: var(--rate);
+  margin-bottom: .28rem;
+  padding-inline: .12rem;
+  background: var(--surface);
+  transform: translateX(-50%);
+  color: var(--ink);
+  font: 650 clamp(.9rem, 1.6vw, 1.18rem)/1.2 var(--sans);
+  white-space: nowrap;
+}
+.solve-chart-home .solve-chart-bar { background: var(--accent); }
+.solve-chart-home .solve-chart-name, .solve-chart-home .solve-chart-value {
+  color: var(--accent);
+  font-weight: 750;
+}
+@media (max-width: 46rem) {
+  .solve-chart { padding: .9rem .8rem 1.05rem; }
+  .solve-chart-frame { margin-top: 1rem; padding: 0; }
+  .solve-chart-axis { display: none; }
+  .solve-chart-data { grid-template-columns: 1fr; gap: .6rem; }
+  .solve-chart-data > li {
+    grid-template: 1.55rem / 5.25rem minmax(0, 1fr);
+    gap: .5rem;
+    align-items: center;
+    text-align: start;
+  }
+  .solve-chart-name { grid-area: 1 / 1; margin: 0; font-size: .81rem; }
+  .solve-chart-measure {
+    grid-area: 1 / 2;
+    height: 1.55rem;
+    margin-right: 3.45rem;
+    background: var(--tint);
+    border-radius: 0 .25rem .25rem 0;
+  }
+  .solve-chart-bar {
+    left: 0;
+    width: var(--rate);
+    height: 100%;
+    transform: none;
+    border-radius: 0 .25rem .25rem 0;
+  }
+  .solve-chart-logo { width: 1.2rem; height: 1.2rem; margin: .175rem .2rem 0 auto; padding: .14rem; }
+  .solve-chart-value {
+    top: 50%; right: -3.45rem; bottom: auto; left: auto;
+    margin: 0;
+    transform: translateY(-50%);
+    font-size: .85rem;
+  }
+}
+@media (forced-colors: active) {
+  .solve-chart-bar { forced-color-adjust: none; background: Highlight; }
+  .solve-chart-logo { forced-color-adjust: none; }
+}
