@@ -4,13 +4,11 @@ a { color: var(--accent); text-underline-offset: .22em; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
 .mast { border-bottom: 1px solid var(--line); }
-.mast-inner, .mast nav { display: flex; align-items: center; gap: clamp(.75rem, 2.3vw, 2rem); }
+.mast-inner { display: flex; align-items: center; gap: clamp(.75rem, 2.3vw, 2rem); }
 .mast-inner { min-height: 4.5rem; }
 .mast a { color: var(--ink); text-decoration: none; }
-.mast nav a[aria-current], .mast a:hover { color: var(--accent); text-decoration: underline; }
+.mast a:hover { color: var(--accent); text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: .55rem; font: 600 1.5rem var(--latin-display); }
-.mast nav { margin-inline: auto; }
-.mast .language-link { margin: 0; }
 .skip { position: absolute; top: -5rem; left: 1rem; z-index: 1; padding: .5rem; background: var(--surface); }
 .skip:focus { top: .5rem; }
 .hero { padding-block: clamp(2rem, 5vw, 4rem) 1.8rem; }
@@ -38,8 +36,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65rem 0; padding:
 code { font: .9em/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 @media (max-width: 42rem) {
  .mast-inner { flex-wrap: wrap; gap: .2rem .75rem; padding-block: .5rem; }
- .mast nav { width: 100%; order: 2; margin: 0; }
- .mast .brand { margin-right: auto; }
  .wrap { width: calc(100% - 2rem); }
  th, td { padding: .65rem .4rem; }
 }
