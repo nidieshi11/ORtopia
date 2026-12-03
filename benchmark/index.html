@@ -15,7 +15,7 @@
   </script>
   <script src="../language.js?v=3"></script><script src="../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../theme/common.css?v=4">
-  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=header-3">
+  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=layout-4">
 <link rel="stylesheet" href="../theme/analytics.css">
 <script defer src="../analytics-consent.js"></script>
 <script defer src="../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
@@ -71,7 +71,7 @@
   </section>
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h2 id="eval-title">实验方法与本地运行</h2>
-<div class="eval-methods"><article><h3>数学建模实验</h3><p>对同一组 226 道题，分别收集模型直调和 Agent 生成的数学重构。逐题检查候选模型能否在题面允许的输入上保持可行性、最优值以及最优解的可达性，并能否从任一候选最优解恢复原题的最优业务决策。编码和解码都不能先求出原题的最优解。</p><p>复核结合证明、适用时的 Lean 核验以及反例。下方示例枚举同一实例的两种排程表述，演示如何比较可行决策和成本。单个实例的结果不能证明对所有输入都成立。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p><p>上方八个数据集的汇总使用 DeepSeek。下方示例使用穷举求解，无需调用模型 API。单个示例只能演示评分流程，不能推算 ORtopia 的 52.6%。</p></article></div>
+<div class="eval-methods"><article><h3>数学建模实验</h3><p>我们用同一组 226 道题，分别测试模型直调和 Agent 两种方式。每道题只给一份自然语言题面，描述业务场景、要做的决策和必须遵守的规则。题面不提供数学符号、公式或参考模型。</p><p>模型需要自行定义参数和决策变量，把业务目标写成目标函数，把业务规则写成约束。评测允许不同的数学表述，检查它们是否保留原问题的可行性和最优值，以及能否从任一最优解得到原问题的最优业务决策。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
 <div class="eval-download"><h3>在自己的电脑上跑一个示例</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 手术室与恢复室排程。镜像仅附这个实例及其参考目标值。安装并启动 Docker 后，在终端复制运行下面两条命令，运行阶段可以断网。</p>
