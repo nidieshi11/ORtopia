@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="../theme/analytics.css">
 <script defer src="../analytics-consent.js"></script>
 <script defer src="../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<script defer="" src="../benchmark/modeling.js"></script>
-<link rel="stylesheet" href="../benchmark/local-eval.css?v=1"><script defer src="../benchmark/local-eval.js?v=1"></script>
+<script defer="" src="../benchmark/modeling.js?v=page-2"></script>
+<link rel="stylesheet" href="../benchmark/local-eval.css?v=2"><script defer src="../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -54,7 +54,7 @@
   </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">数学建模结果</h2>
-    <p>四组直调与两组 Agent 分别对同一批 226 道运筹优化题进行数学建模。每组每题计一份最终模型。</p>
+    <p>各组使用相同的题面。下表按最终提交的数学模型统计评测结果。</p>
     <p class="snapshot">评测快照 · <time datetime="2026-12-03">2026-12-03</time></p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
       <table class="scores"><thead><tr><th scope="col">模型与运行方式</th><th scope="col">已证有效</th><th scope="col" title="统计未获全域有效证明的全部提交">已证无效</th></tr></thead>
@@ -71,7 +71,7 @@
   </section>
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h2 id="eval-title">实验方法与本地运行</h2>
-<div class="eval-methods"><article><h3>数学建模实验</h3><p>我们用同一组 226 道题，分别测试模型直调和 Agent 两种方式。每道题只给一份自然语言题面，描述业务场景、要做的决策和必须遵守的规则。题面不提供数学符号、公式或参考模型。</p><p>模型需要自行定义参数和决策变量，把业务目标写成目标函数，把业务规则写成约束。评测允许不同的数学表述，检查它们是否保留原问题的可行性和最优值，以及能否从任一最优解得到原问题的最优业务决策。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
+<div class="eval-methods"><article><h3>数学建模实验</h3><p>我们把同一份自然语言题面分别交给直调模型和 Agent。题面只描述业务场景、要做的决策和必须遵守的规则，不提供数学符号、公式或参考模型。</p><p>模型需要自行定义参数和决策变量，把业务目标写成目标函数，把业务规则写成约束。评测允许不同的数学表述，检查它们是否保留原问题的可行性和最优值，以及能否从任一最优解得到原问题的最优业务决策。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
 <div class="eval-download"><h3>在自己的电脑上跑一个示例</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 手术室与恢复室排程。镜像仅附这个实例及其参考目标值。安装并启动 Docker 后，在终端复制运行下面两条命令，运行阶段可以断网。</p>

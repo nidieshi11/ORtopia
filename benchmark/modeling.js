@@ -21,7 +21,7 @@
     });
     const last = Math.min(first + pageSize, matched);
     range.textContent = matched
-      ? (english ? `${first + 1}–${last} of ${matched} problems` : `第 ${first + 1}–${last} 题，共 ${matched} 题`)
+      ? (english ? `Page ${page + 1}` : `第 ${page + 1} 页`)
       : (english ? 'No matching problems.' : '没有匹配的题目。');
     prev.disabled = page === 0;
     next.disabled = last >= matched;

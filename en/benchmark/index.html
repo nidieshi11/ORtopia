@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<script defer="" src="../../benchmark/modeling.js"></script>
-<link rel="stylesheet" href="../../benchmark/local-eval.css?v=1"><script defer src="../../benchmark/local-eval.js?v=1"></script>
+<script defer="" src="../../benchmark/modeling.js?v=page-2"></script>
+<link rel="stylesheet" href="../../benchmark/local-eval.css?v=2"><script defer src="../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -54,7 +54,7 @@
   </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">Modeling results</h2>
-    <p>Four direct-call models and two agents each formulated the same 226 operations research problems. Each run counts one final formulation per problem.</p>
+    <p>All groups receive the same problem statements. The table reports the assessment of their final formulations.</p>
     <p class="snapshot">Evaluation snapshot · <time datetime="2026-12-03">2026-12-03</time></p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
       <table class="scores"><thead><tr><th scope="col">Model and run mode</th><th scope="col">Verified valid</th><th scope="col" title="All submissions without a full-scope validity proof">Verified invalid</th></tr></thead>
@@ -71,7 +71,7 @@
   </section>
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h2 id="eval-title">Methods and local evaluation</h2>
-<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>We test direct model calls and agents on the same 226 problems. Each prompt gives only a plain-language description of the business setting, the decision to be made and the rules it must follow. It contains no mathematical notation, formulas or reference formulation.</p><p>The model defines its own parameters and decision variables, writes an objective function and translates the business rules into constraints. Different formulations are allowed. We check whether they preserve feasibility and the optimal value, and whether every optimal solution yields an optimal decision for the original problem.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
+<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>Direct models and agents receive the same plain-language problem statement. It describes the setting, the decisions and the rules they must follow, without giving mathematical notation, formulas or a reference formulation.</p><p>The model defines its own parameters and decision variables, writes an objective function and translates the business rules into constraints. Different formulations are allowed. We check whether they preserve feasibility and the optimal value, and whether every optimal solution yields an optimal decision for the original problem.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
 <div class="eval-download"><h3>Run one example on your computer</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>
