@@ -20,6 +20,7 @@
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
 <script defer="" src="../../benchmark/modeling.js"></script>
+<link rel="stylesheet" href="../../benchmark/local-eval.css?v=1"><script defer src="../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -30,7 +31,7 @@
 <main class="wrap" id="content">
   <header class="hero">
     <h1>Benchmark</h1>
-    <nav class="jump" aria-label="On this page"><a href="#solving">Solving results by dataset</a> <a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#solving">Solving results by dataset</a> <a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a> <a href="#local-evaluation">Methods and local evaluation</a></nav>
   </header>
   <section id="solving" aria-labelledby="solve-title">
     <h2 id="solve-title">Solving results by dataset</h2>
@@ -68,6 +69,18 @@
 </table>
     </div>
   </section>
+  <section id="local-evaluation" aria-labelledby="eval-title">
+<h2 id="eval-title">Methods and local evaluation</h2>
+<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>For the same 226 problems, direct model calls and agents submit mathematical reformulations. Each is assessed across admissible inputs for preservation of feasibility, the optimal value and its attainment. Every candidate optimum must decode to an optimal original decision. Encoding and decoding cannot depend on solving the original problem first.</p><p>Review uses proofs, Lean checks where applicable and counterexamples. The demo enumerates two formulations of one instance and compares the feasible decisions and their costs. This finite check alone cannot prove validity for every input.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p><p>The eight-dataset comparison uses DeepSeek. The demo uses exhaustive search without model API calls. It illustrates the scoring procedure. One example cannot reproduce the dataset-wide 52.6% for ORtopia.</p></article></div>
+<div class="eval-download"><h3>Run one example on your computer</h3>
+<p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
+<p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>
+<p class="eval-label">1. Pull the versioned image</p><div class="eval-command"><pre><code>docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p class="eval-label">2. Run the modeling and solving example</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>Both formulations should produce 252 feasible schedules and agree on each cost. The solved schedule should pass feasibility, have an objective of about 15.786256 and report quality_pass as true.</p>
+<details><summary>Run solving and grading separately</summary><p>The first program emits a schedule. The second reads it from standard input and grades it. You can substitute your own JSON schedule for the same instance.</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details>
+<p class="eval-status">If anonymous registry pulls are unavailable, download the public image archive below.</p><p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">Download offline image and checksums</a><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">Source and submission format</a></p>
+</div></section>
   <section id="problems" aria-labelledby="problem-title">
     <h2 id="problem-title">Results by problem</h2>
     <div class="filter-tools" hidden=""><label for="problem-search">Search by problem ID or title</label><input autocapitalize="none" id="problem-search" placeholder="P0510" type="search"/></div>

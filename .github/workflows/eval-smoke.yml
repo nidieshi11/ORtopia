@@ -1,0 +1,30 @@
+name: Test the public evaluation example
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmark/docker/**'
+      - '.github/workflows/eval-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and exercise the single example without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -t ortopia-eval:test benchmark/docker
+          sandbox=(docker run --rm --network none --read-only --cap-drop ALL)
+          "${sandbox[@]}" ortopia-eval:test demo | tee /tmp/result.json
+          python -c 'import json; r=json.load(open("/tmp/result.json")); assert r["modeling"]["same_schedules_and_costs"] and r["solving"]["quality_pass"] and r["modeling"]["explicit_feasible_schedules"]==252'
+          "${sandbox[@]}" ortopia-eval:test solve | "${sandbox[@]}" -i ortopia-eval:test grade -
+          if echo '{}' | "${sandbox[@]}" -i ortopia-eval:test grade -; then exit 1; fi
+
