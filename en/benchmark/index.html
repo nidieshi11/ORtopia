@@ -37,17 +37,18 @@
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">Modeling results</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
-      <table class="scores"><thead><tr><th scope="col">Model and run mode</th><th scope="col">Verified valid</th><th scope="col">Verified invalid</th><th scope="col">Scope-limited</th><th scope="col">Unresolved</th></tr></thead>
-        <tbody>
-<tr><th scope="row">Claude Opus 5.5<small>Direct call</small></th><td>94</td><td>14</td><td>0</td><td>118</td></tr>
-<tr><th scope="row">GPT-6.2-sol<small>Direct call</small></th><td>68</td><td>0</td><td>0</td><td>158</td></tr>
-<tr><th scope="row">Gemini 4 Neon<small>Direct call</small></th><td>63</td><td>13</td><td>0</td><td>150</td></tr>
-<tr><th scope="row">DeepSeek Flash<small>Direct call</small></th><td>37</td><td>2</td><td>15</td><td>172</td></tr>
-<tr><th scope="row">Claude Code + Opus 5.5<small>Agent</small></th><td>96</td><td>14</td><td>0</td><td>116</td></tr>
-<tr><th scope="row">Codex + GPT-6.2-sol<small>Agent</small></th><td>80</td><td>14</td><td>0</td><td>132</td></tr>
-        </tbody>
-      </table>
+      <table class="scores" aria-describedby="score-note"><thead><tr><th scope="col">Model and run mode</th><th scope="col">Verified valid</th><th scope="col">Verified invalid</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claude Opus 5.5<small>Direct call</small></th><td>94</td><td>132</td></tr>
+<tr><th scope="row">GPT-6.2-sol<small>Direct call</small></th><td>68</td><td>158</td></tr>
+<tr><th scope="row">Gemini 4 Neon<small>Direct call</small></th><td>63</td><td>163</td></tr>
+<tr><th scope="row">DeepSeek Flash<small>Direct call</small></th><td>37</td><td>189</td></tr>
+<tr><th scope="row">Claude Code + Opus 5.5<small>Agent</small></th><td>96</td><td>130</td></tr>
+<tr><th scope="row">Codex + GPT-6.2-sol<small>Agent</small></th><td>80</td><td>146</td></tr>
+</tbody>
+</table>
     </div>
+    <p class="note" id="score-note">For this summary, “Verified invalid” includes verified invalid, scope-limited and unresolved submissions. The per-problem table shows the original verdicts.</p>
     <details class="protocol"><summary>How reconstructions are verified</summary>
       <p>For every input allowed by the problem, a verified reconstruction must preserve feasibility, the optimal value and whether it is attained. Every candidate optimum must map back to an optimal decision for the original problem. The input representation may change. Encoding and decoding must work without first solving the original problem.</p>
       <p>Scope-limited proofs establish validity for a subset of inputs. Unresolved submissions have insufficient evidence for a verdict.</p>
