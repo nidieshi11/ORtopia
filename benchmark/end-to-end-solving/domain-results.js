@@ -3,20 +3,41 @@
   if (!section) return;
   const select = section.querySelector('#solving-domain-size');
   const cards = Array.from(section.querySelectorAll('.domain-chart'));
-  const matrix = section.querySelector('.domain-heatmap tbody');
+  const table = section.querySelector('.domain-heatmap');
+  const matrix = table.tBodies[0];
+  const modelTotals = table.querySelectorAll('.heat-model-count');
+  const scaleChoices = section.querySelector('#domain-rank-scales');
+  const options = Array.from(scaleChoices.querySelectorAll('input'));
   const domains = Array.from(cards[0].querySelectorAll('.domain-bars > li'), row => ({
     counts: JSON.parse(row.dataset.counts),
     label: row.querySelector('.bar-name').textContent,
     link: row.querySelector('a').getAttribute('href')
   }));
+  function sumColumns(rows) {
+    return rows[0].map((_, i) => rows.reduce((sum, row) => sum + row[i], 0));
+  }
+  // Each row contains the domain denominator followed by the four model pass counts.
+  const bySize = {};
+  for (const size of ['large', 'medium', 'small']) {
+    bySize[size] = domains.map(domain => domain.counts[size]);
+  }
+  bySize.all = domains.map((_, i) => sumColumns([bySize.large[i], bySize.medium[i], bySize.small[i]]));
+  const totals = Object.fromEntries(Object.entries(bySize).map(([size, rows]) => [size, sumColumns(rows)]));
+  for (const option of options) {
+    option.closest('label').querySelector('.rank-base').textContent = totals[option.value][0];
+  }
+
   function rateLabel(passed, total) {
     return (Math.round(1000 * passed / total) / 10).toFixed(1) + '%';
   }
 
   function render() {
-    const counts = domains.map(({ counts }) => select.value === 'all'
-      ? counts.large.map((n, i) => n + counts.medium[i] + counts.small[i])
-      : counts[select.value]);
+    const counts = bySize[select.value];
+    const total = totals[select.value];
+    for (const option of options) option.checked = option.value === select.value;
+    modelTotals.forEach((element, m) => {
+      element.textContent = total[m + 1] + ' / ' + total[0];
+    });
     const sorted = [];
     cards.forEach((card, m) => {
       const ranks = domains.map((_, i) => i).sort((a, b) =>
@@ -39,13 +60,19 @@
         const link = cell.querySelector('a');
         link.setAttribute('href', domains[i].link);
         link.title = passed + '/' + total;
+        cell.querySelector('.heat-count').textContent = passed + ' / ' + total;
         cell.querySelector('.heat-domain').textContent = domains[i].label;
         cell.querySelector('.heat-rate').textContent = rateLabel(passed, total);
         cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
       });
     });
   }
-  select.onchange = render;
+  scaleChoices.addEventListener('change', event => {
+    select.value = event.target.value;
+    render();
+  });
+  select.addEventListener('change', render);
+  scaleChoices.hidden = false;
   select.closest('label').hidden = false;
   render();
 })();

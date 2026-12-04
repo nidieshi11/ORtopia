@@ -143,3 +143,54 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
 #solving-domain-size { padding: .4rem .6rem; margin-inline-start: .4rem; border: 1px solid var(--line); border-radius: .35rem; font: inherit; color: var(--ink); background: var(--surface); }
 #solving-domains .domain-heatmap { min-width: 37rem; }
 #solving-domains .model-label small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
+
+#domain-rank-scales {
+  margin: .65rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.rank-scale-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rank-scale-option { position: relative; cursor: pointer; }
+.rank-scale-option > input, #domain-rank-scales legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rank-choice {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  padding: .35rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+.rank-scale-option > input:checked + .rank-choice {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.rank-scale-option > input:focus-visible + .rank-choice {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rank-base { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.rank-count-note { margin: .5rem 0; color: var(--muted); font-size: .86rem; }
+.heat-model-total { display: block; margin-top: .3rem; color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.heat-values { display: inline-flex; align-items: baseline; justify-content: center; gap: .45rem; flex-wrap: wrap; }
+.heat-count { font-size: .8rem; white-space: nowrap; }
+.heat-values, .heat-model-count { font-variant-numeric: tabular-nums; }
+@media (max-width: 32rem) {
+  .rank-scale-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rank-choice { display: flex; justify-content: space-between; }
+}
+@media (forced-colors: active) {
+  .rank-scale-option > input:checked + .rank-choice { outline: 2px solid Highlight; }
+}
