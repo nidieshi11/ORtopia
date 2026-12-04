@@ -75,9 +75,6 @@ code { font: .9em/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywher
   --invalid-ink: #8d3140;
   --invalid-fill: #fae6e7;
   --invalid-line: #d29a9f;
-  --limited-ink: #704e13;
-  --limited-fill: #faedce;
-  --limited-line: #c6a364;
 }
 html[data-theme="ink"] .case-results {
   --valid-ink: #b1ebc9;
@@ -86,9 +83,6 @@ html[data-theme="ink"] .case-results {
   --invalid-ink: #ffc4c8;
   --invalid-fill: #482b30;
   --invalid-line: #97616a;
-  --limited-ink: #f4d59a;
-  --limited-fill: #433924;
-  --limited-line: #8b7648;
 }
 .case-results .verdict {
   display: inline-flex;
@@ -113,12 +107,7 @@ html[data-theme="ink"] .case-results {
   --badge-fill: var(--invalid-fill);
   --badge-line: var(--invalid-line);
 }
-.verdict.partial {
-  --badge-ink: var(--limited-ink);
-  --badge-fill: var(--limited-fill);
-  --badge-line: var(--limited-line);
-}
-.verdict:is(.pass, .fail, .partial)::before {
+.verdict:is(.pass, .fail)::before {
   content: "";
   flex: none;
   width: .82em;
@@ -130,12 +119,6 @@ html[data-theme="ink"] .case-results {
 }
 .verdict.fail::before {
   clip-path: polygon(13% 0, 50% 37%, 87% 0, 100% 13%, 63% 50%, 100% 87%, 87% 100%, 50% 63%, 13% 100%, 0 87%, 37% 50%, 0 13%);
-}
-.verdict.partial::before {
-  box-sizing: border-box;
-  border: .12em solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 @media (forced-colors: active) {
   .case-results .verdict { border-color: CanvasText; }
