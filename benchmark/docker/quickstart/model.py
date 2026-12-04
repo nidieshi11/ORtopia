@@ -32,6 +32,24 @@ Compute the objective from the decisions. Print exactly one JSON object on
 stdout with the keys "solution" (the decisions in the problem's requested format)
 and "objective" (a finite JSON number). Report errors on stderr with a nonzero
 exit status. Do not use a reference solution, external services or other data.
+Derive finite search bounds from the instance. For small discrete problems,
+enumerate bounded candidates, discard infeasible ones, and keep the best feasible
+candidate. For larger problems choose a terminating algorithm appropriate to
+the stated constraints. Ensure that every loop or recursive branch makes
+progress and has a stopping condition. Your program has 120 seconds to finish.
+
+Implement solve(data) to return a pair (decisions, objective). Include your
+full implementation before the following entry point.
+
+import json
+import sys
+
+if __name__ == "__main__":
+    with open(sys.argv[1], encoding="utf-8-sig") as file:
+        data = json.load(file)
+    decisions, objective = solve(data)
+    print(json.dumps({"solution": decisions, "objective": objective}, allow_nan=False))
+
 Return only the complete Python source."""
 
 class NoRedirects(HTTPRedirectHandler):
@@ -100,8 +118,9 @@ def cached_models(host):
     return {m.get('name') for m in entries if isinstance(m, dict)}
 
 
-def local_reply(messages):
-    model = setting('MODEL_NAME', 'Ollama model [qwen2.5:1.5b]: ', 'qwen2.5:1.5b')
+def local_reply(messages, *, solver=False):
+    default_model = 'qwen2.5-coder:3b' if solver else 'qwen2.5:1.5b'
+    model = setting('MODEL_NAME', f'Ollama model [{default_model}]: ', default_model)
     host = base_url(os.getenv('OLLAMA_HOST') or 'http://ollama:11434')
     cached = cached_models(host)
     if model not in cached and model + ':latest' not in cached:
@@ -110,7 +129,10 @@ def local_reply(messages):
         if pulled.get('status') != 'success':
             raise ValueError('Ollama did not confirm that the model download completed.')
     print('Generating the response...')
-    reply = request_json(host + '/api/chat', {'model': model, 'messages': messages, 'stream': False})
+    payload = {'model': model, 'messages': messages, 'stream': False}
+    if solver:
+        payload['options'] = {'temperature': 0}
+    reply = request_json(host + '/api/chat', payload)
     if reply.get('done') is not True or reply.get('done_reason') != 'stop':
         raise ValueError('Ollama did not finish the response. No output was saved.')
     return reply.get('message')
@@ -213,7 +235,7 @@ def main():
         prompt = read_input('statement.txt')
         instructions = INSTRUCTIONS
     messages = [{'role': 'system', 'content': instructions}, {'role': 'user', 'content': prompt}]
-    message = api_reply(messages) if args.api else local_reply(messages)
+    message = api_reply(messages) if args.api else local_reply(messages, solver=args.solver)
     if not isinstance(message, dict) or message.get('refusal') or message.get('tool_calls'):
         raise ValueError('The model did not return a usable response.')
     text = message.get('content')

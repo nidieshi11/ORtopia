@@ -142,13 +142,36 @@ jobs:
           cp benchmark/docker/quickstart/{compose.yaml,model.py,run_solver.py} "$work/"
           cd "$work"
           export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
-          trap 'docker compose down -v' EXIT
+          cleanup_live() {
+            local status=$?
+            if (( status != 0 )) && [[ -s solvers/solver.py ]]; then
+              echo "Generated solver for the synthetic live smoke test:"
+              nl -ba solvers/solver.py | head -c 16000 || true
+            fi
+            docker compose down -v
+          }
+          trap cleanup_live EXIT
           printf '%s\n' 'A workshop must make at least forty chairs. Each chair needs two hours of labor. Choose its production quantity to minimize total labor hours.' > statement.txt
           docker compose run --rm -T -e MODEL_NAME=qwen2.5:1.5b model
           test -s formulation.md
-          printf '%s\n' 'Minimize c*x subject to integer x >= d, where d is a positive integer and c > 0. Read c and d from the instance file. Report the minimizing value of x in the solution and its total cost in the objective.' > problem.txt
-          printf '%s\n' '{"d":5,"c":3}' > instance.json
-          docker compose run --rm -T -e MODEL_NAME=qwen2.5:1.5b model --solver
-          docker compose run --rm -T execute | docker compose run --rm -T save-result
-          python -c 'import json; r=json.load(open("result.json")); assert r["solution"] is not None and r["objective"] == 15, r'
+          printf '%s\n' 'A buyer needs one unit of material. The instance JSON lists a finite set of offers in the "offers" array, each with an "id" and a positive integer "unit_price" in cents. Select exactly one listed offer to minimize the purchase cost. Return the solution as an object with "offer_id" equal to the chosen id, and report its cost in cents as the numeric objective.' > problem.txt
+          printf '%s\n' '{"offers":[{"id":"oak","unit_price":27},{"id":"elm","unit_price":13},{"id":"ash","unit_price":18}]}' > instance.json
+          docker compose run --rm -T model --solver </dev/null
+          solve_and_check() {
+            docker compose run --rm -T execute | docker compose run --rm -T save-result
+            python - "$1" <<'PY'
+          import json
+          import sys
+          with open("instance.json") as f:
+              costs = {offer["id"]: offer["unit_price"] for offer in json.load(f)["offers"]}
+          with open(sys.argv[1]) as f:
+              result = json.load(f)
+          chosen = result["solution"]["offer_id"]
+          assert chosen in costs, ("Infeasible offer choice", chosen)
+          assert result["objective"] == costs[chosen] == min(costs.values()), (result, costs)
+          PY
+          }
+          solve_and_check result.json
+          printf '%s\n' '{"offers":[{"id":"elm","unit_price":42},{"id":"ash","unit_price":36},{"id":"oak","unit_price":31},{"id":"fir","unit_price":21}]}' > instance.json
+          solve_and_check result-2.json
 
