@@ -1,0 +1,24 @@
+name: ortopia-model
+services:
+  ollama:
+    image: ollama/ollama:0.11.10
+    volumes:
+      - models:/root/.ollama
+
+  model:
+    image: python:3.12-alpine
+    depends_on:
+      - ollama
+    working_dir: /work
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    entrypoint: ["python", "-IBu", "/work/model.py"]
+    volumes:
+      - .:/work
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - MODEL_NAME
+      - MODEL_BASE_URL
+      - MODEL_API_KEY
+
+volumes:
+  models:

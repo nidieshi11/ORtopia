@@ -59,10 +59,22 @@
 <div class="eval-download eval-guide" id="docker-guide">
 <h3>Instructions</h3>
 <article id="modeling-test"><h4>1. Mathematical modeling</h4>
+<p>Start Docker Desktop, or Docker Engine with Compose on Linux. If you need to install it, follow the <a href="https://docs.docker.com/compose/install/">Docker installation guide</a>.</p>
 <ol>
-<li>Choose a problem from the <a href="/en/dataset/#/domains">ORtopia dataset</a>. Under the problem description, select <strong>Plain language</strong> and save the statement as a text file.</li>
-<li>Start a Docker container configured to use your chosen model. Mount the folder containing the statement in the container.</li>
-<li>From the container, give the statement to the model. Ask it to define the parameters and decision variables and write the objective function and constraints. Save the resulting formulation in the mounted folder.</li>
+<li><strong>Prepare the working folder</strong><p>Open a terminal and copy the commands for your system. They create <code>ortopia-model</code> in your home folder and download the two files Docker will use. Keep this terminal open for the remaining steps.</p>
+<details><summary>Windows PowerShell</summary><div class="eval-command"><pre><code>New-Item -ItemType Directory -Force -Path "$HOME/ortopia-model" | Out-Null
+Set-Location "$HOME/ortopia-model"
+Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri "https://ortopia.ai/benchmark/docker/quickstart/compose.yaml" -OutFile compose.yaml
+Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri "https://ortopia.ai/benchmark/docker/quickstart/model.py" -OutFile model.py</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details>
+<details><summary>macOS / Linux</summary><div class="eval-command"><pre><code>mkdir -p "$HOME/ortopia-model" &amp;&amp; cd "$HOME/ortopia-model" &amp;&amp;
+curl -fsSLo compose.yaml https://ortopia.ai/benchmark/docker/quickstart/compose.yaml &amp;&amp;
+curl -fsSLo model.py https://ortopia.ai/benchmark/docker/quickstart/model.py &amp;&amp;
+export HOST_UID="$(id -u)" HOST_GID="$(id -g)"</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details></li>
+<li><strong>Download a problem statement</strong><p>Open a problem in the <a href="/en/dataset/#/domains">ORtopia dataset</a>. Under <strong>Problem description</strong>, select <strong>Plain language</strong>, then <strong>Download statement (.txt)</strong>. Move the downloaded file into <code>ortopia-model</code>. Its name must be <code>statement.txt</code>.</p></li>
+<li><strong>Generate the mathematical model</strong><p>Choose one way to run the model.</p>
+<details open><summary>Run a model locally</summary><p>Run the command below. At the model prompt, press Enter for the default or type an Ollama model name. On the first run, Docker downloads the images and the selected model. The default model download is about 1 GB.</p><div class="eval-command"><pre><code>docker compose run --rm model</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details>
+<details><summary>Use an existing model API</summary><p>For a service with a Chat Completions-compatible API, run this command. Enter the base URL from your provider, the model ID, and the API key if required. The key is hidden as you type.</p><div class="eval-command"><pre><code>docker compose run --rm --no-deps model --api</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details></li>
+<li><strong>Read the result</strong><p>When the command finishes, open <code>formulation.md</code> in <code>ortopia-model</code> with a text editor. It contains the parameters, decision variables, objective and constraints. Later runs use numbered filenames, such as <code>formulation-2.md</code>.</p><p>To stop the local model service when you finish, run the following command. The downloaded model will be available next time.</p><div class="eval-command"><pre><code>docker compose down</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></li>
 </ol>
 </article>
 <article id="solving-test"><h4>2. End-to-end solving</h4>

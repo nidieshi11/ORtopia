@@ -241,6 +241,14 @@ function descriptionMode(mode){
  const el=E('description-text'),p=currentProblem;if(!el||!p)return;
  const raw=mode==='symbolic'?(p.description||p.plainDescription):(p.plainDescription||p.summary||p.description);
  el.innerHTML=para(raw||'暂无问题描述。');el.scrollTop=0;
+ if(mode==='plain' && typeof p.plainDescription==='string' && p.plainDescription.trim()){
+   const link=document.createElement('a');
+   link.className='route-link';
+   link.download='statement.txt';
+   link.href='data:text/plain;charset=utf-8,'+encodeURIComponent(p.plainDescription);
+   link.textContent='下载题面 (.txt)';
+   el.prepend(link);
+ }
  document.querySelectorAll('[data-description]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.description===mode)));
  if(mode==='symbolic'&&typeof window.renderMathInElement==='function')window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],throwOnError:false,trust:false,strict:'ignore'});
 }

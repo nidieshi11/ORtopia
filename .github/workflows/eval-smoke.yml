@@ -1,6 +1,11 @@
 name: Test the public evaluation example
 on:
   workflow_dispatch:
+    inputs:
+      run_local_model:
+        description: Also run the modeling quickstart with local model weights
+        type: boolean
+        default: false
   push:
     paths:
       - 'benchmark/docker/**'
@@ -27,4 +32,53 @@ jobs:
           python -c 'import json; r=json.load(open("/tmp/result.json")); assert r["modeling"]["same_schedules_and_costs"] and r["solving"]["quality_pass"] and r["modeling"]["explicit_feasible_schedules"]==252'
           "${sandbox[@]}" ortopia-eval:test solve | "${sandbox[@]}" -i ortopia-eval:test grade -
           if echo '{}' | "${sandbox[@]}" -i ortopia-eval:test grade -; then exit 1; fi
+
+      - name: Run the modeling quickstart with local fixture endpoints
+        shell: bash
+        env:
+          COMPOSE_PROJECT_NAME: ortopia-model-smoke
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cp benchmark/docker/quickstart/{compose.yaml,model.py} "$work/"
+          cd "$work"
+          export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+          model=(docker compose run --rm -T --no-deps)
+          trap 'docker rm -f model-fixture >/dev/null 2>&1 || true; docker compose down -v' EXIT
+          "${model[@]}" --entrypoint python model -V
+          network=$(docker network ls --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" --filter label=com.docker.compose.network=default --format '{{.Name}}')
+          docker run -d --name model-fixture --network "$network" --network-alias mock \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/benchmark/docker/tests/mock_model.py,target=/mock.py,readonly" \
+            python:3.12-alpine python /mock.py
+          timeout 30 bash -c 'until docker exec model-fixture test -f /tmp/ready; do sleep 1; done'
+          printf '%s\n' '用最少的工时满足需求。' > statement.txt
+          api=(-e MODEL_NAME=fixture -e MODEL_BASE_URL=http://mock:8000/v1 -e MODEL_API_KEY=fixture)
+          "${model[@]}" "${api[@]}" model --api
+          test "$(cat formulation.md)" = 'API 数学模型'
+          "${model[@]}" -e MODEL_NAME=fixture -e OLLAMA_HOST=http://mock:8000 model
+          test "$(cat formulation.md)" = 'API 数学模型'
+          test "$(cat formulation-2.md)" = 'Ollama 数学模型'
+          : > statement.txt
+          if "${model[@]}" "${api[@]}" model --api; then
+            echo 'Expected empty input to fail' >&2
+            exit 1
+          fi
+          test ! -e formulation-3.md
+
+      - name: Generate a formulation with a local model
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_local_model && matrix.runner == 'ubuntu-24.04' }}
+        timeout-minutes: 15
+        shell: bash
+        env:
+          COMPOSE_PROJECT_NAME: ortopia-model-live
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cp benchmark/docker/quickstart/{compose.yaml,model.py} "$work/"
+          cd "$work"
+          export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+          trap 'docker compose down -v' EXIT
+          printf '%s\n' 'A workshop must make at least forty chairs. Each chair needs two hours of labor. Choose its production quantity to minimize total labor hours.' > statement.txt
+          docker compose run --rm -T -e MODEL_NAME=qwen2.5:1.5b model
+          test -s formulation.md
 

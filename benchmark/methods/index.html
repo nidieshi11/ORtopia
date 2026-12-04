@@ -59,10 +59,22 @@
 <div class="eval-download eval-guide" id="docker-guide">
 <h3>运行步骤</h3>
 <article id="modeling-test"><h4>一、数学建模</h4>
+<p>先启动 Docker Desktop。Linux 也可以使用带 Compose 的 Docker Engine。首次安装可参考<a href="https://docs.docker.com/compose/install/"> Docker 安装说明</a>。</p>
 <ol>
-<li>从 <a href="/dataset/?lang=zh#/domains">ORtopia 数据集</a>中选择一道题，在“问题描述”中选择<strong>纯文字</strong>，将无符号题面保存为文本文件。</li>
-<li>启动可调用所选大模型的 Docker 容器，将题面所在的文件夹挂载到容器中。</li>
-<li>在容器中将题面交给模型，请它定义参数和决策变量，写出目标函数和约束条件。将生成的数学模型保存到挂载的文件夹中。</li>
+<li><strong>准备工作文件夹</strong><p>打开终端，按系统复制下面一组命令。它会在个人目录下创建 <code>ortopia-model</code> 文件夹，并下载两个运行文件。后续命令都在这个终端中执行。</p>
+<details><summary>Windows PowerShell</summary><div class="eval-command"><pre><code>New-Item -ItemType Directory -Force -Path "$HOME/ortopia-model" | Out-Null
+Set-Location "$HOME/ortopia-model"
+Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri "https://ortopia.ai/benchmark/docker/quickstart/compose.yaml" -OutFile compose.yaml
+Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri "https://ortopia.ai/benchmark/docker/quickstart/model.py" -OutFile model.py</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
+<details><summary>macOS / Linux</summary><div class="eval-command"><pre><code>mkdir -p "$HOME/ortopia-model" &amp;&amp; cd "$HOME/ortopia-model" &amp;&amp;
+curl -fsSLo compose.yaml https://ortopia.ai/benchmark/docker/quickstart/compose.yaml &amp;&amp;
+curl -fsSLo model.py https://ortopia.ai/benchmark/docker/quickstart/model.py &amp;&amp;
+export HOST_UID="$(id -u)" HOST_GID="$(id -g)"</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details></li>
+<li><strong>下载无符号题面</strong><p>在 <a href="/dataset/?lang=zh#/domains">ORtopia 数据集</a>中打开一道题，在<strong>问题描述</strong>下选择<strong>纯文字</strong>，点击<strong>下载题面 (.txt)</strong>。把下载的文件移到刚创建的 <code>ortopia-model</code> 文件夹中，文件名应为 <code>statement.txt</code>。</p></li>
+<li><strong>生成数学模型</strong><p>下面两种运行方式任选一种。</p>
+<details open><summary>在本机运行模型</summary><p>复制下面的命令。终端提示选择模型时，直接按回车使用默认模型，也可以输入其他 Ollama 模型名。首次运行会下载容器镜像和所选模型，默认模型约 1 GB。</p><div class="eval-command"><pre><code>docker compose run --rm model</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
+<details><summary>使用已有的模型 API</summary><p>如果你的模型服务支持 Chat Completions 接口，运行下面的命令。按提示依次输入服务商提供的接口基础地址、模型 ID 和密钥。输入密钥时不会显示字符，免密服务直接按回车。</p><div class="eval-command"><pre><code>docker compose run --rm --no-deps model --api</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details></li>
+<li><strong>查看建模结果</strong><p>命令结束后，用文本编辑器打开 <code>ortopia-model</code> 文件夹中的 <code>formulation.md</code>，即可查看参数、决策变量、目标函数和约束条件。再次运行会另存为 <code>formulation-2.md</code> 等文件。</p><p>使用本地模型时，完成后运行下面的命令来停止服务。已下载的模型可供下次使用。</p><div class="eval-command"><pre><code>docker compose down</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></li>
 </ol>
 </article>
 <article id="solving-test"><h4>二、端到端求解</h4>

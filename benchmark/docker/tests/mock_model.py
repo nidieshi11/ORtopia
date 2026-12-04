@@ -1,0 +1,57 @@
+"""Serve deterministic responses for the Docker modeling quickstart smoke test."""
+
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+
+class ModelFixture(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/api/tags":
+            self.send_error(404)
+            return
+        self.send_json({"models": []})
+
+    def do_POST(self):
+        try:
+            data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            result = self.reply(data)
+        except (AssertionError, KeyError, ValueError) as exc:
+            self.send_error(400, str(exc))
+            return
+        self.send_json(result)
+
+    def send_json(self, result):
+        body = json.dumps(result, ensure_ascii=False).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def reply(self, data):
+        if self.path == "/api/pull":
+            assert data.get("model", data.get("name")) == "fixture", "Unexpected model to pull"
+            assert data["stream"] is False, "Expected non-streaming pull"
+            self.server.pulled = True
+            return {"status": "success"}
+
+        assert data["model"] == "fixture", "Unexpected model"
+        system, statement = data["messages"]
+        assert system["role"] == "system" and system["content"].strip(), "Missing modeling instructions"
+        assert statement["role"] == "user", "Missing user message"
+        assert statement["content"].rstrip("\n") == "用最少的工时满足需求。", "Changed problem statement"
+        if self.path == "/v1/chat/completions":
+            assert self.headers.get("Authorization") == "Bearer fixture", "Missing test credential"
+            return {"choices": [{"message": {"role": "assistant", "content": "API 数学模型"}, "finish_reason": "stop"}]}
+        assert self.path == "/api/chat", "Unexpected endpoint"
+        assert self.server.pulled, "Expected to pull the local model before requesting a formulation"
+        assert data["stream"] is False, "Expected non-streaming chat"
+        return {"message": {"role": "assistant", "content": "Ollama 数学模型"}, "done": True, "done_reason": "stop"}
+
+
+if __name__ == "__main__":
+    server = HTTPServer(("0.0.0.0", 8000), ModelFixture)
+    server.pulled = False
+    Path("/tmp/ready").touch()
+    server.serve_forever()
