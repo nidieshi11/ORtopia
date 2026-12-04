@@ -74,13 +74,18 @@
 <li><strong>Save the submission.</strong> Record the decision variables and their domains, the objective function, and the constraints exactly as the model supplied them.</li>
 <li><strong>Verify the reformulation in Lean.</strong> Formalize the reference and the candidate separately. For every admissible input, check that feasible plans can be mapped in both directions with the same objective value.</li>
 </ol>
-<details><summary>P0012 modeling example: compare two formulations</summary>
-<p>The reference chooses separate start times for surgery and recovery. The other formulation chooses only surgery starts and reconstructs each recovery start by adding the surgery duration.</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>On <code>small/I001</code>, each formulation yields 252 feasible schedules with matching costs. The output includes <code>same_schedules_and_costs: true</code>. This command in image 1.0.0 checks the built-in pair on this instance only.</p>
+<details><summary>Run the P0012 modeling example in Docker</summary>
+<ol>
+<li>Start Docker and load the 1.0.0 image using “Set up Docker for the P0012 examples” above.</li>
+<li>Open a terminal and run the built-in instance check:
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
+<li>Read the JSON output. Check that <code>explicit_feasible_schedules</code> and <code>reduced_feasible_schedules</code> are both <code>252</code>, and that <code>same_schedules_and_costs</code> is <code>true</code>.</li>
+</ol>
 </details>
-<details><summary>P0012 modeling example: check the Lean proof</summary>
-<p>In this example, <code>allowed</code> denotes the remaining scheduling constraints and <code>cost</code> denotes the objective. The proof checks that eliminating the recovery start variable preserves feasible schedules and their costs. Save it as <code>P0012.lean</code>.</p>
+<details><summary>Check the P0012 example proof with Lean</summary>
+<ol>
+<li>Install <a href="https://lean-lang.org/install/">Lean 4</a> outside the Docker image and create a file named <code>P0012.lean</code>.</li>
+<li>Copy the proof below into the file and save it.
 <div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
     (start duration : Patient → Nat)
     (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
@@ -99,9 +104,11 @@
       exact immediate p
     exact reconstruct ▸ And.intro feasible sameCost
   · intro reduced
-    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>Install <a href="https://lean-lang.org/install/">Lean 4</a> outside the image and run the following command in the file’s directory. This proof was checked with Lean 4.8.0. For another candidate, write and check the proof for the formulation it actually submitted.</p>
-<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
+<li>Open a terminal in the directory containing the file and run:
+<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
+<li>Check the exit code immediately afterward. Use <code>$LASTEXITCODE</code> in PowerShell or <code>echo $?</code> in Bash. A value of <code>0</code> means the example proof passed.</li>
+</ol>
 </details>
 </article>
 <article id="solving-test">

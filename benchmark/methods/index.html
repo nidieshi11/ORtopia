@@ -74,13 +74,18 @@
 <li><strong>保存提交。</strong>保存大模型给出的决策变量及其取值范围、目标函数和约束条件，以这份原始模型作为评测对象。</li>
 <li><strong>用 Lean 验证有效重构。</strong>分别形式化参考模型和候选模型。在相同的合法输入下，核验两边的可行方案能否双向转换，并保持目标值。</li>
 </ol>
-<details><summary>P0012 建模示例：比较两种表述</summary>
-<p>参考模型分别设置手术和恢复开始时间。另一种表述只设置手术开始时间，并用「手术开始时间 + 手术时长」还原恢复开始时间。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>在 <code>small/I001</code> 上，两种表述各产生 252 个可行排程，且对应成本相同。输出为 <code>same_schedules_and_costs: true</code>。镜像 1.0.0 的这条命令只对照内置模型和固定实例。</p>
+<details><summary>在 Docker 中运行 P0012 建模示例</summary>
+<ol>
+<li>启动 Docker，按上方「准备 Docker 示例环境（P0012）」中的说明载入 1.0.0 镜像。</li>
+<li>打开终端，运行内置实例检查：
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
+<li>查看输出的 JSON。确认 <code>explicit_feasible_schedules</code> 和 <code>reduced_feasible_schedules</code> 都是 <code>252</code>，且 <code>same_schedules_and_costs</code> 为 <code>true</code>。</li>
+</ol>
 </details>
-<details><summary>P0012 建模示例：运行 Lean 证明</summary>
-<p>针对上例，在 Lean 中保留其余约束 <code>allowed</code> 和目标函数 <code>cost</code>，验证消去恢复开始时间前后可行排程与成本的对应关系。将下列证明保存为 <code>P0012.lean</code>。</p>
+<details><summary>用 Lean 核验 P0012 示例证明</summary>
+<ol>
+<li>在镜像外安装 <a href="https://lean-lang.org/install/">Lean 4</a>，新建文件 <code>P0012.lean</code>。</li>
+<li>复制以下证明代码，粘贴到文件中并保存。
 <div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
     (start duration : Patient → Nat)
     (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
@@ -99,9 +104,11 @@
       exact immediate p
     exact reconstruct ▸ And.intro feasible sameCost
   · intro reduced
-    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>在镜像外安装 <a href="https://lean-lang.org/install/">Lean 4</a>，进入文件所在目录并运行。此证明已用 Lean 4.8.0 核验。评测其他候选模型时，应按候选模型实际提交的公式编写并检查对应证明。</p>
-<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
+<li>在文件所在目录打开终端，执行：
+<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
+<li>检查退出码：PowerShell 中输入 <code>$LASTEXITCODE</code>，Bash 中输入 <code>echo $?</code>。返回 <code>0</code> 表示示例证明通过。</li>
+</ol>
 </details>
 </article>
 <article id="solving-test">
