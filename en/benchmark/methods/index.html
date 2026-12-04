@@ -62,12 +62,28 @@
 <li>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</li>
 <li>Save the decision variables, objective function, and constraints in the resulting formulation.</li>
 <li>To obtain a numerical solution, give the formulation and instance data to the model and ask it to implement the formulation. Run the code to obtain the decision values and the objective value.</li>
-</ol></article>
+</ol>
+<details><summary>Load the P0012 Docker image</summary>
+<p>Start Docker with Linux containers enabled. Download the image archive for your processor and <code>SHA256SUMS.txt</code> from the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>. Verify the archive’s SHA-256 checksum, then run the command for your architecture from the download directory.</p>
+<p>Intel / AMD 64-bit</p>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>Apple silicon / ARM64</p>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+
+
+</details>
+<details><summary>Run solver code for the P0012 formulation in Docker</summary>
+<p>Run this command to display the P0012 instance data. Give the data and your saved mathematical formulation to the model.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>Ask it to implement the formulation in <code>solve.py</code>, read the instance from the first command-line argument, and print the decision values and objective value. For a script using the Python standard library, run this command in PowerShell or Bash from the script’s directory.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+</details>
+</article>
 <article id="solving-test"><h4>2. End-to-end solving</h4>
 <ol>
 <li>Give the model the problem description file with mathematical notation and the numerical instance. Ask it to write solver code directly from those inputs.</li>
 <li>Save and run the solver code to output the solution and objective value for the instance.</li>
-</ol></article>
+</ol>
 <details><summary>Load the P0012 Docker image</summary>
 <p>Start Docker with Linux containers enabled. Download the image archive for your processor and <code>SHA256SUMS.txt</code> from the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>. Verify the archive’s SHA-256 checksum, then run the command for your architecture from the download directory.</p>
 <p>Intel / AMD 64-bit</p>
@@ -85,7 +101,8 @@
 <p>To run generated code, save it as <code>solve.py</code>. Have the script read the instance file from its first argument and print the solution and objective value. For a script that uses only the Python standard library, run the following command from its directory in PowerShell or Bash.</p>
 <div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
 </details>
-<p id="gurobi-license">If your solver uses Gurobi, install Gurobi in the solver container and configure a license valid for container use. A <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS license</a> requires the solver container to reach the Gurobi license service over the internet.</p>
+</article>
+<p id="gurobi-license">If your solver uses Gurobi, install Gurobi in the solver container and configure a license valid for container use.</p>
 </div>
 </section>
 </main></body></html>
