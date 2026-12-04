@@ -194,7 +194,7 @@
     table.tHead.replaceChildren(header);
 
     const body = document.createDocumentFragment();
-    for (const { id, label, passes } of domains) {
+    for (const { id, label, total, passes } of domains) {
       const row = document.createElement('tr');
       row.dataset.domain = id;
       const heading = document.createElement('th');
@@ -211,7 +211,7 @@
         const fill = barPart('count-fill', '');
         fill.style.width = (100 * passed / largest) + '%';
         plot.append(fill);
-        mark.append(plot, barPart('count-value', passed));
+        mark.append(plot, barPart('count-value', passed + '/' + total));
         cell.append(mark);
         row.append(cell);
       }

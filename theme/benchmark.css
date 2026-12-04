@@ -492,14 +492,14 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
 .model-counts-table .category-jump:is(:hover, :focus-visible) { text-decoration-color: var(--accent); }
 .count-mark {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 2ch;
+  grid-template-columns: minmax(0, 1fr) minmax(5ch, max-content);
   align-items: center;
   gap: .4rem;
 }
 .count-plot, .count-fill { display: block; height: .4rem; border-radius: .12rem; }
 .count-plot { background: var(--tint); }
 .count-fill { background: var(--accent); }
-.count-value { color: var(--ink); text-align: end; font-weight: 650; }
+.count-value { color: var(--ink); text-align: end; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (forced-colors: active) {
   .count-plot { outline: 1px solid CanvasText; }
   .count-fill { forced-color-adjust: none; background: Highlight; }
