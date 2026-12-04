@@ -1,0 +1,9 @@
+手术室与恢复室排程（P0012）
+
+为 patients 中每名患者安排一次手术（OR）和一次术后恢复（PACU），使当天总成本最小。fixed_capacities 给定一间手术室 OR_1 和一间恢复室 PACU_1。患者 p 在阶段 s 的持续时长 d[p,s] 取自该患者的 duration_slots[s]。planning_horizon 中的 T 是常规班次结束时刻，K 是最迟完工时刻。
+
+选择每名患者的整数手术开始时刻 x[p]，满足 0 ≤ x[p] ≤ K − d[p,OR] − d[p,PACU]。手术持续进行到 x[p] + d[p,OR]，患者随即进入恢复室，再连续使用 d[p,PACU] 个时段。每个房间同一时刻只能服务一名患者。占用区间为左闭右开区间，上一位患者结束时下一位即可开始。
+
+令 E[s] 为阶段 s 最后一名患者的结束时刻。取 cost_parameters 中的 F[s] = amortized_capacity_cost_per_unit_per_day[s] 和 c[s] = overtime_cost_per_slot[s]。最小化两阶段成本之和 Σ_s (F[s] + c[s] × max(0, E[s] − T))。每个房间的固定成本只计一次。这个小实例可以枚举所有患者的手术开始时刻组合，从可行排程中选取成本最低者。
+
+程序从第一个命令行参数指定的 JSON 文件读取实例。标准输出为一个 JSON 对象。solution 是操作数组，每名患者每个阶段各有一项，字段为 patient_id（患者 id）、stage（OR 或 PACU）、room_id（对应 OR_1 或 PACU_1）和 start_slot（该阶段的整数开始时刻）。objective 是该排程按上述公式算出的数值。

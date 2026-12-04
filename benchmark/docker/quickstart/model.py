@@ -1,10 +1,12 @@
-"""Build a mathematical formulation from statement.txt using Ollama or a compatible API."""
+"""Generate a mathematical formulation or solver source using Ollama or a compatible API."""
 
 import argparse
+import ast
 import getpass
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import time
@@ -19,6 +21,18 @@ Define the sets, parameters, decision variables and their domains. State the
 objective and its direction, and express each business rule as a constraint.
 If the statement leaves a modeling assumption open, identify it explicitly.
 Return the mathematical formulation as Markdown with LaTeX equations."""
+
+SOLVER_INSTRUCTIONS = """Write a standalone Python 3 solver for the optimization
+problem in problem.txt. The supplied instance.json shows the input format.
+Use only the Python standard library. At runtime read the JSON instance from the
+file named by sys.argv[1] (UTF-8, optionally with a BOM). Implement a solving
+algorithm that uses the input data to produce feasible decisions and optimize
+the stated objective. Do not hard-code an answer for the supplied instance.
+Compute the objective from the decisions. Print exactly one JSON object on
+stdout with the keys "solution" (the decisions in the problem's requested format)
+and "objective" (a finite JSON number). Report errors on stderr with a nonzero
+exit status. Do not use a reference solution, external services or other data.
+Return only the complete Python source."""
 
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -95,10 +109,10 @@ def local_reply(messages):
         pulled = request_json(host + '/api/pull', {'model': model, 'stream': False}, timeout=3600)
         if pulled.get('status') != 'success':
             raise ValueError('Ollama did not confirm that the model download completed.')
-    print('Generating the mathematical model...')
+    print('Generating the response...')
     reply = request_json(host + '/api/chat', {'model': model, 'messages': messages, 'stream': False})
     if reply.get('done') is not True or reply.get('done_reason') != 'stop':
-        raise ValueError('Ollama did not finish the formulation. No output was saved.')
+        raise ValueError('Ollama did not finish the response. No output was saved.')
     return reply.get('message')
 
 
@@ -109,24 +123,25 @@ def api_reply(messages):
     if not key and sys.stdin.isatty():
         key = getpass.getpass('API key (hidden; press Enter if unused): ')
     url = base if base.endswith('/chat/completions') else base + '/chat/completions'
-    print('Sending the problem statement to the selected API...')
+    print('Sending the input to the selected API...')
     reply = request_json(url, {'model': model, 'messages': messages, 'stream': False}, key=key)
     choices = reply.get('choices')
     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
         raise ValueError('The API returned no completion.')
     if choices[0].get('finish_reason') != 'stop':
-        raise ValueError('The API did not finish the formulation. No output was saved.')
+        raise ValueError('The API did not finish the response. No output was saved.')
     return choices[0].get('message')
 
 
-def save_formulation(text):
-    with tempfile.NamedTemporaryFile(dir='.', prefix='.ortopia-', delete=False) as tmp:
+def save_output(text, filename):
+    filename.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=filename.parent, prefix='.ortopia-', delete=False) as tmp:
         staged = Path(tmp.name)
     try:
         staged.write_text(text.rstrip() + '\n', encoding='utf-8')
         number = 1
         while True:
-            target = Path('formulation.md' if number == 1 else f'formulation-{number}.md')
+            target = filename if number == 1 else filename.with_stem(f'{filename.stem}-{number}')
             try:
                 with target.open('xb'):
                     pass
@@ -149,24 +164,65 @@ def save_formulation(text):
         staged.unlink(missing_ok=True)
 
 
+def read_input(filename):
+    path = Path(filename)
+    if not path.is_file():
+        raise ValueError(f'Save {filename} as UTF-8 next to compose.yaml.')
+    content = path.read_bytes().decode('utf-8-sig')
+    if not content.strip():
+        raise ValueError(f'{filename} is empty.')
+    return content
+
+
+def solver_source(response):
+    source = response.strip()
+    fences = list(re.finditer(r'(?m)^[ \t]*`{3}([^\n]*)$', source))
+    if fences:
+        if (len(fences) != 2 or fences[0][1].strip().lower() not in ('', 'python', 'python3', 'py')
+                or fences[1][1].strip()):
+            raise ValueError('Expected a single Python code block. No solver was saved.')
+        source = source[fences[0].end():fences[1].start()].strip('\r\n')
+    try:
+        tree = ast.parse(source, filename='solver.py')
+        # Compilation also catches errors such as a return outside a function.
+        # Neither step imports nor executes the submitted program.
+        compile(tree, 'solver.py', 'exec', dont_inherit=True)
+    except (SyntaxError, ValueError, RecursionError) as exc:
+        raise ValueError('The response was not valid Python source. No solver was saved.') from exc
+    if all(isinstance(stmt, ast.Pass) or (isinstance(stmt, ast.Expr) and
+           isinstance(stmt.value, (ast.Constant, ast.Name))) for stmt in tree.body):
+        raise ValueError('The response contained no solver code.')
+    return source
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--api', action='store_true', help='use a chat completions API instead of local Ollama')
+    parser.add_argument('--solver', action='store_true', help='generate solvers/solver.py from problem.txt and instance.json')
     args = parser.parse_args()
-    path = Path('statement.txt')
-    if not path.is_file():
-        raise ValueError('Save your UTF-8 problem description as statement.txt next to compose.yaml.')
-    statement = path.read_text(encoding='utf-8-sig')
-    if not statement.strip():
-        raise ValueError('statement.txt is empty. Paste the problem description, then run again.')
-    messages = [{'role': 'system', 'content': INSTRUCTIONS}, {'role': 'user', 'content': statement}]
+    if args.solver:
+        problem = read_input('problem.txt')
+        instance = read_input('instance.json')
+        try:
+            json.loads(instance)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f'instance.json is invalid JSON at line {exc.lineno}, column {exc.colno}.') from exc
+        prompt = 'problem.txt\n' + problem + '\n\ninstance.json\n' + instance
+        instructions = SOLVER_INSTRUCTIONS
+    else:
+        prompt = read_input('statement.txt')
+        instructions = INSTRUCTIONS
+    messages = [{'role': 'system', 'content': instructions}, {'role': 'user', 'content': prompt}]
     message = api_reply(messages) if args.api else local_reply(messages)
     if not isinstance(message, dict) or message.get('refusal') or message.get('tool_calls'):
-        raise ValueError('The model did not return a mathematical formulation.')
+        raise ValueError('The model did not return a usable response.')
     text = message.get('content')
     if not isinstance(text, str) or not text.strip():
-        raise ValueError('The model returned no formulation text.')
-    print('Saved', save_formulation(text))
+        raise ValueError('The model returned no text.')
+    if args.solver:
+        print('Saved', save_output(solver_source(text), Path('solvers/solver.py')).as_posix())
+    else:
+        print('Saved', save_output(text, Path('formulation.md')))
 
 
 if __name__ == '__main__':

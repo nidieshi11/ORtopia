@@ -242,12 +242,13 @@ function descriptionMode(mode){
  const el=E('description-text'),p=currentProblem;if(!el||!p)return;
  const raw=mode==='symbolic'?(p.description||p.plainDescription):(p.plainDescription||p.summary||p.description);
  el.innerHTML=para(raw||'No description available.');el.scrollTop=0;
- if(mode==='plain' && typeof p.plainDescription==='string' && p.plainDescription.trim()){
+ const statement=mode==='symbolic'?p.description:p.plainDescription;
+ if(typeof statement==='string' && statement.trim()){
    const link=document.createElement('a');
    link.className='route-link';
-   link.download='statement.txt';
-   link.href='data:text/plain;charset=utf-8,'+encodeURIComponent(p.plainDescription);
-   link.textContent='Download statement (.txt)';
+   link.download=mode==='symbolic'?'problem.txt':'statement.txt';
+   link.href='data:text/plain;charset=utf-8,'+encodeURIComponent(statement);
+   link.textContent=mode==='symbolic'?'Download problem (.txt)':'Download statement (.txt)';
    el.prepend(link);
  }
  document.querySelectorAll('[data-description]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.description===mode)));

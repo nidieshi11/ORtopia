@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       run_local_model:
-        description: Also run the modeling quickstart with local model weights
+        description: Also run the modeling and solver quickstarts with local model weights
         type: boolean
         default: false
   push:
@@ -33,14 +33,14 @@ jobs:
           "${sandbox[@]}" ortopia-eval:test solve | "${sandbox[@]}" -i ortopia-eval:test grade -
           if echo '{}' | "${sandbox[@]}" -i ortopia-eval:test grade -; then exit 1; fi
 
-      - name: Run the modeling quickstart with local fixture endpoints
+      - name: Run the modeling and solver quickstarts with local fixture endpoints
         shell: bash
         env:
           COMPOSE_PROJECT_NAME: ortopia-model-smoke
         run: |
           set -euo pipefail
           work=$(mktemp -d)
-          cp benchmark/docker/quickstart/{compose.yaml,model.py} "$work/"
+          cp benchmark/docker/quickstart/{compose.yaml,model.py,run_solver.py} "$work/"
           cd "$work"
           export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
           model=(docker compose run --rm -T --no-deps)
@@ -65,7 +65,72 @@ jobs:
           fi
           test ! -e formulation-3.md
 
-      - name: Generate a formulation with a local model
+          docker compose config --format json | python -c '
+          import json, sys
+          execute = json.load(sys.stdin)["services"]["execute"]
+          assert execute["network_mode"] == "none" and execute["read_only"]
+          assert "ALL" in {cap.upper() for cap in execute["cap_drop"]}
+          mounts = execute["volumes"]
+          assert {v["target"] for v in mounts} == {"/programs", "/input/instance.json", "/tools/run_solver.py"}
+          assert all(v["read_only"] for v in mounts)'
+          printf '%s\n' 'Minimize c*x for integer x >= d, where c > 0 and d is a positive integer.' > problem.txt
+          printf '%s\n' '{"d":5,"c":3}' > instance.json
+          "${model[@]}" "${api[@]}" model --api --solver
+          test -s solvers/solver.py
+          run_solver() {
+            docker compose run --rm -T execute | docker compose run --rm -T save-result
+          }
+          run_solver
+          python -c 'import json; assert json.load(open("result.json")) == {"solution": {"x": 5}, "objective": 15}'
+          printf '%s\n' '{"d":7,"c":4}' > instance.json
+          run_solver
+          python -c 'import json; assert json.load(open("result-2.json")) == {"solution": {"x": 7}, "objective": 28}'
+          printf '%s\n' 'print("{\"solution\": {}, \"objective\": true}")' > solvers/solver-2.py
+          if run_solver; then
+            echo 'Expected a nonnumeric objective to fail' >&2
+            exit 1
+          fi
+          test ! -e result-3.json
+
+      - name: Unpack the downloadable solver kit and grade the public sample
+        shell: bash
+        env:
+          COMPOSE_PROJECT_NAME: ortopia-solver-kit
+        run: |
+          set -euo pipefail
+          public="$GITHUB_WORKSPACE/benchmark/docker"
+          work=$(mktemp -d)
+          cd "$work"
+          trap 'docker compose down -v >/dev/null 2>&1 || true; cd /; rm -rf -- "$work"' EXIT
+          tar -xzf "$public/quickstart/solver-kit-v1.tar.gz"
+          for file in compose.yaml model.py run_solver.py; do cmp "$file" "$public/quickstart/$file"; done
+          for lang in en zh; do cmp "problem-$lang.txt" "$public/quickstart/p0012/problem-$lang.txt"; done
+          cmp instance.json "$public/data/instance.json"
+          cmp sample/evaluate.py "$public/evaluate.py"
+          for file in instance.json reference.json; do cmp "sample/data/$file" "$public/data/$file"; done
+          export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+          python sample/evaluate.py solve > operations.json
+          python sample/evaluate.py grade operations.json > expected-grade.json
+          # The checker must recompute the cost even if the solver reports zero.
+          python -c 'import json; print(json.dumps({"solution":json.load(open("operations.json"))["operations"], "objective":0}))' \
+            | docker compose run --rm -T save-result
+          docker compose run --rm -T check-sample > grade.json
+          python -c '
+          import json, math
+          expected, actual = [json.load(open(path)) for path in ("expected-grade.json", "grade.json")]
+          assert actual["feasible"] is True and actual["quality_pass"] is True, actual
+          assert actual["reported_objective"] == 0 and actual["result_file"] == "result.json", actual
+          assert math.isclose(float(expected["objective"]), float(actual["objective"])) and float(actual["relative_gap"]) == 0, actual'
+          python -c 'import json; result=json.load(open("result.json")); result["solution"][0]["start_slot"] = -1; print(json.dumps(result))' \
+            | docker compose run --rm -T save-result
+          test -s result-2.json
+          if docker compose run --rm -T check-sample > invalid-grade.json; then
+            echo 'Expected the newest infeasible schedule to fail sample grading' >&2
+            exit 1
+          fi
+          python -c 'import json; r=json.load(open("invalid-grade.json")); assert r["result_file"] == "result-2.json" and r["feasible"] is False and r["quality_pass"] is False, r'
+
+      - name: Generate a formulation and execute generated solver code with a local model
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_local_model && matrix.runner == 'ubuntu-24.04' }}
         timeout-minutes: 15
         shell: bash
@@ -74,11 +139,16 @@ jobs:
         run: |
           set -euo pipefail
           work=$(mktemp -d)
-          cp benchmark/docker/quickstart/{compose.yaml,model.py} "$work/"
+          cp benchmark/docker/quickstart/{compose.yaml,model.py,run_solver.py} "$work/"
           cd "$work"
           export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
           trap 'docker compose down -v' EXIT
           printf '%s\n' 'A workshop must make at least forty chairs. Each chair needs two hours of labor. Choose its production quantity to minimize total labor hours.' > statement.txt
           docker compose run --rm -T -e MODEL_NAME=qwen2.5:1.5b model
           test -s formulation.md
+          printf '%s\n' 'Minimize c*x subject to integer x >= d, where d is a positive integer and c > 0. Read c and d from the instance file. Report the minimizing value of x in the solution and its total cost in the objective.' > problem.txt
+          printf '%s\n' '{"d":5,"c":3}' > instance.json
+          docker compose run --rm -T -e MODEL_NAME=qwen2.5:1.5b model --solver
+          docker compose run --rm -T execute | docker compose run --rm -T save-result
+          python -c 'import json; r=json.load(open("result.json")); assert r["solution"] is not None and r["objective"] == 15, r'
 

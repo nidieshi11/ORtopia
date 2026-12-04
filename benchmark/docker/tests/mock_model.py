@@ -5,6 +5,21 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 
+def solver_reply(prompt):
+    description, instance = prompt.split("\n\ninstance.json\n", 1)
+    assert description.strip() == "problem.txt\nMinimize c*x for integer x >= d, where c > 0 and d is a positive integer.", "Changed solver statement"
+    assert json.loads(instance) == {"d": 5, "c": 3}, "Changed solver instance"
+    return """```python
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as file:
+    instance = json.load(file)
+x = instance["d"]
+print(json.dumps({"solution": {"x": x}, "objective": instance["c"] * x}))
+```"""
+
+
 class ModelFixture(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/api/tags":
@@ -40,14 +55,21 @@ class ModelFixture(BaseHTTPRequestHandler):
         system, statement = data["messages"]
         assert system["role"] == "system" and system["content"].strip(), "Missing modeling instructions"
         assert statement["role"] == "user", "Missing user message"
-        assert statement["content"].rstrip("\n") == "用最少的工时满足需求。", "Changed problem statement"
+        prompt = statement["content"]
+        generating_solver = prompt.startswith("problem.txt\n")
+        if generating_solver:
+            assert "Python" in system["content"] and "objective" in system["content"], "Missing solver contract"
+            content = solver_reply(prompt)
+        else:
+            assert prompt.rstrip("\n") == "用最少的工时满足需求。", "Changed problem statement"
+            content = "API 数学模型" if self.path == "/v1/chat/completions" else "Ollama 数学模型"
         if self.path == "/v1/chat/completions":
             assert self.headers.get("Authorization") == "Bearer fixture", "Missing test credential"
-            return {"choices": [{"message": {"role": "assistant", "content": "API 数学模型"}, "finish_reason": "stop"}]}
+            return {"choices": [{"message": {"role": "assistant", "content": content}, "finish_reason": "stop"}]}
         assert self.path == "/api/chat", "Unexpected endpoint"
         assert self.server.pulled, "Expected to pull the local model before requesting a formulation"
         assert data["stream"] is False, "Expected non-streaming chat"
-        return {"message": {"role": "assistant", "content": "Ollama 数学模型"}, "done": True, "done_reason": "stop"}
+        return {"message": {"role": "assistant", "content": content}, "done": True, "done_reason": "stop"}
 
 
 if __name__ == "__main__":

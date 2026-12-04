@@ -20,5 +20,43 @@ services:
       - MODEL_BASE_URL
       - MODEL_API_KEY
 
+  execute:
+    image: python:3.12-alpine
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    cpus: 1
+    mem_limit: 512m
+    pids_limit: 64
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=32m
+    working_dir: /tmp
+    volumes:
+      - ./solvers:/programs:ro
+      - ./instance.json:/input/instance.json:ro
+      - ./run_solver.py:/tools/run_solver.py:ro
+    entrypoint: ["python", "-IB", "/tools/run_solver.py", "execute"]
+
+  save-result:
+    image: python:3.12-alpine
+    network_mode: none
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /work
+    volumes:
+      - .:/work
+    entrypoint: ["python", "-IB", "/work/run_solver.py", "save"]
+
+  check-sample:
+    image: python:3.12-alpine
+    network_mode: none
+    read_only: true
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /work
+    volumes:
+      - .:/work:ro
+    entrypoint: ["python", "-IB", "/work/run_solver.py", "check-sample"]
+
 volumes:
   models:

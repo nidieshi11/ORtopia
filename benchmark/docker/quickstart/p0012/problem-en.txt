@@ -1,0 +1,9 @@
+Operating room and recovery room scheduling (P0012)
+
+Schedule one operation (OR) and one recovery (PACU) for each patient in patients to minimize the total daily cost. fixed_capacities specifies one operating room, OR_1, and one recovery room, PACU_1. For patient p and stage s, the duration d[p,s] is that patient's duration_slots[s]. In planning_horizon, T is the end of the regular shift and K is the latest allowed finish.
+
+Choose an integer operation start x[p] for each patient, with 0 ≤ x[p] ≤ K − d[p,OR] − d[p,PACU]. Surgery continues until x[p] + d[p,OR]. Recovery starts at that same time and continues for d[p,PACU] slots. Each room can serve only one patient at a time. Occupancy intervals include the start and exclude the end, so the next patient may start exactly when the previous one finishes.
+
+Let E[s] be the last finish time in stage s. From cost_parameters, take F[s] = amortized_capacity_cost_per_unit_per_day[s] and c[s] = overtime_cost_per_slot[s]. Minimize the sum over both stages of F[s] + c[s] × max(0, E[s] − T). Count each room's fixed cost once. For this small instance, you can enumerate all combinations of operation start times and select a feasible schedule of minimum cost.
+
+Read the instance JSON from the file given as the first command-line argument. Print one JSON object to standard output. Its solution field is an array with one entry per patient per stage. Each entry has patient_id (the patient's id), stage (OR or PACU), room_id (OR_1 or PACU_1, respectively), and start_slot (the integer start time for that stage). The objective field is the numeric cost of the returned schedule under the formula above.
