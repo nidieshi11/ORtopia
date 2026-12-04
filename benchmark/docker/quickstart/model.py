@@ -22,35 +22,40 @@ objective and its direction, and express each business rule as a constraint.
 If the statement leaves a modeling assumption open, identify it explicitly.
 Return the mathematical formulation as Markdown with LaTeX equations."""
 
-SOLVER_INSTRUCTIONS = """Write a standalone Python 3 solver for the optimization
-problem in problem.txt. The supplied instance.json shows the input format.
-Use only the Python standard library. At runtime read the JSON instance from the
-file named by sys.argv[1] (UTF-8, optionally with a BOM). Implement a solving
-algorithm that uses the input data to produce feasible decisions and optimize
-the stated objective. Do not hard-code an answer for the supplied instance.
-Compute the objective from the decisions. Print exactly one JSON object on
-stdout with the keys "solution" (the decisions in the problem's requested format)
-and "objective" (a finite JSON number). Report errors on stderr with a nonzero
-exit status. Do not use a reference solution, external services or other data.
-Derive finite search bounds from the instance. For small discrete problems,
-enumerate bounded candidates, discard infeasible ones, and keep the best feasible
-candidate. For larger problems choose a terminating algorithm appropriate to
-the stated constraints. Ensure that every loop or recursive branch makes
-progress and has a stopping condition. Your program has 120 seconds to finish.
+SOLVER_INSTRUCTIONS = """Write Python 3 code defining solve(instance). The argument
+is the parsed JSON instance for the optimization problem in problem.txt.
+Return a dictionary: {"solution": decisions, "objective": objective_value}.
+Use the decision format requested by the problem; compute the finite numeric
+objective from those decisions. Implement the actual optimization with Python's
+standard library. Derive finite search bounds from the input, test feasibility,
+and ensure every loop terminates. The solver has 120 seconds. Do not hard-code
+the supplied instance, a solution, or a reference value. Provide only imports,
+helpers and the complete solve(instance) function. The runner handles all file
+and JSON I/O: do not read files, print, or add a command-line entry point."""
 
-Implement solve(data) to return a pair (decisions, objective). Include your
-full implementation before the following entry point.
+SOLVER_DRIVER = '''if __name__ == "__main__":
+    import json
+    import math
+    import sys
 
-import json
-import sys
-
-if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8-sig") as file:
-        data = json.load(file)
-    decisions, objective = solve(data)
-    print(json.dumps({"solution": decisions, "objective": objective}, allow_nan=False))
-
-Return only the complete Python source."""
+    with open(sys.argv[1], encoding="utf-8-sig") as source:
+        result = solve(json.load(source))
+    if isinstance(result, dict) and "objective" in result:
+        objective = result["objective"]
+        if "solution" in result:
+            solution = result["solution"]
+        else:
+            solution = {k: v for k, v in result.items() if k != "objective"} or None
+    elif isinstance(result, (tuple, list)) and len(result) == 2:
+        solution, objective = result
+    else:
+        sys.exit("solve(instance) must return decisions and an objective.")
+    if solution is None or type(objective) not in (int, float) or (
+        isinstance(objective, float) and not math.isfinite(objective)
+    ):
+        sys.exit("Expected a non-null solution and a finite numeric objective.")
+    print(json.dumps({"solution": solution, "objective": objective}, allow_nan=False))
+'''
 
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -214,6 +219,36 @@ def solver_source(response):
     if all(isinstance(stmt, ast.Pass) or (isinstance(stmt, ast.Expr) and
            isinstance(stmt.value, (ast.Constant, ast.Name))) for stmt in tree.body):
         raise ValueError('The response contained no solver code.')
+    if any(isinstance(stmt, ast.FunctionDef) and stmt.name == 'solve'
+           and len(stmt.args.posonlyargs + stmt.args.args) == 1 for stmt in tree.body):
+        declarations = (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+        kept = []
+        omitted_names = set()
+        for stmt in tree.body:
+            if isinstance(stmt, declarations):
+                kept.append(stmt)
+                if isinstance(stmt, ast.ImportFrom) and stmt.module == 'sys':
+                    omitted_names.update(a.asname or a.name for a in stmt.names
+                                         if a.name in ('argv', 'stdin', 'stdout', 'stderr'))
+                continue
+            # Discard the model's command-line driver and assignments derived
+            # from it. Keep the solver's setup, including computed constants.
+            nodes = list(ast.walk(stmt))
+            cli = any(
+                (isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+                 and (n.id == '__name__' or n.id in omitted_names))
+                or (isinstance(n, ast.Attribute) and n.attr in ('argv', 'stdin', 'stdout', 'stderr'))
+                or (isinstance(n, ast.Call) and (
+                    (isinstance(n.func, ast.Name) and n.func.id in ('main','solve','open','input','print','exit','quit'))
+                    or (isinstance(n.func, ast.Attribute) and n.func.attr in (
+                        'open','read_text','read_bytes','parse_args','parse_known_args','exit'))))
+                for n in nodes)
+            if cli:
+                omitted_names.update(n.id for n in nodes if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store))
+            else:
+                kept.append(stmt)
+        module = ast.Module(body=kept, type_ignores=[])
+        return ast.unparse(module) + '\n\n\n' + SOLVER_DRIVER
     return source
 
 
