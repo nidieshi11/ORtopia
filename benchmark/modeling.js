@@ -129,145 +129,118 @@
     next.disabled = first + pageSize >= matches;
   }
 
-  function svgElement(tag, attributes, text) {
-    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-    if (text !== undefined) node.textContent = text;
-    return node;
+  const companies = {
+    claude: ['Anthropic', 'anthropic.svg'], gemini: ['Google', 'google.svg'],
+    openai: ['OpenAI', 'openai.svg'], deepseek: ['DeepSeek', 'deepseek.svg']
+  };
+
+  function companyIdentity(original) {
+    const identity = original.cloneNode(true);
+    const logo = identity.querySelector('img');
+    const brand = logo?.getAttribute('src')?.split('/').pop().replace(/\.svg$/, '');
+    if (Object.hasOwn(companies, brand)) {
+      const [company, filename] = companies[brand];
+      logo.setAttribute('src', logo.getAttribute('src').replace(/[^/]+$/, filename));
+      logo.alt = company;
+    }
+    return { identity, brand };
   }
 
-  function radarLabelLines(label) {
-    const lines = [];
-    for (const word of label.split(/\s+/)) {
-      const last = lines.length - 1;
-      if (last >= 0 && lines[last].length + word.length < 22) lines[last] += ' ' + word;
-      else lines.push(word);
-    }
-    return lines;
+  function domainLink(id, label) {
+    const link = document.createElement('a');
+    link.className = 'category-jump';
+    link.href = '#cases-' + id;
+    link.textContent = label;
+    return link;
   }
 
-  function drawRadar(card, results, name) {
-    const radius = 116;
-    const axes = results.map((_, i) => {
-      const angle = 2 * Math.PI * i / results.length;
-      return { x: Math.sin(angle), y: -Math.cos(angle) };
-    });
-    // The same axes and scale are used on every card, regardless of the scores.
-    const points = rates => axes.map(({ x, y }, i) =>
-      (x * radius * rates[i]).toFixed(3) + ',' + (y * radius * rates[i]).toFixed(3)
-    ).join(' ');
-    const chart = svgElement('svg', { class: 'radar-svg', viewBox: '-314 -177 628 354', role: 'group' });
-    const titleId = card.querySelector('h4').id + '-chart-title';
-    chart.setAttribute('aria-labelledby', titleId);
-    chart.append(svgElement('title', { id: titleId }, name + (english
-      ? ' — modeling pass rates by domain, from 0% to 100%'
-      : ' — 各领域建模通过率，范围 0% 至 100%')));
-    for (const { x, y } of axes) {
-      chart.append(svgElement('line', { class: 'radar-axis', x1: 0, y1: 0, x2: x * radius, y2: y * radius }));
-    }
-    for (const rate of [.25, .5, .75, 1]) {
-      chart.append(svgElement('polygon', { class: 'radar-ring', points: points(results.map(() => rate)) }));
-    }
-    chart.append(svgElement('polygon', { class: 'radar-area', points: points(results.map(r => r.rate)) }));
-
-    const key = card.querySelector('.radar-key');
-    results.forEach(({ id, label, passed, total, rate }, i) => {
-      const { x, y } = axes[i];
-      const percent = total ? (100 * rate).toFixed(1) + '%' : '—';
-      const count = passed + '/' + total;
-      const tooltip = label + ' · ' + count + ' · ' + percent;
-      const href = '#cases-' + id;
-      const link = svgElement('a', {
-        class: 'category-jump radar-label-link', href, 'data-domain': id, 'aria-label': tooltip
-      });
-      link.append(svgElement('title', {}, tooltip));
-      link.append(svgElement('circle', {
-        class: 'radar-point', 'data-domain': id, cx: x * radius * rate, cy: y * radius * rate, r: 2.7
-      }));
-
-      const centered = Math.abs(x) < .01;
-      const anchor = centered ? 'middle' : (x > 0 ? 'start' : 'end');
-      const labelX = centered ? 0 : 135 * x + Math.sign(x) * 5;
-      // Space side labels evenly so multi-line domain names have room near the poles.
-      const labelY = centered ? Math.sign(y) * 152 : 168 * Math.asin(y) / (Math.PI / 2);
-      const lines = radarLabelLines(label);
-      const text = svgElement('text', { class: 'radar-label', 'text-anchor': anchor });
-      const firstY = labelY + 4 - lines.length * 7;
-      lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
-      text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
-      link.append(text, svgElement('text', {
-        class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
-      }, i + 1));
-      chart.append(link);
-
-      const item = document.createElement('li');
-      item.dataset.domain = id;
-      const keyLink = document.createElement('a');
-      keyLink.className = 'category-jump';
-      keyLink.href = href;
-      for (const [className, value] of [['name', label], ['count', count], ['rate', percent]]) {
-        const part = document.createElement(className === 'rate' ? 'strong' : 'span');
-        part.className = 'radar-key-' + className;
-        part.textContent = value;
-        keyLink.append(part);
-        if (className === 'name') {
-          const track = document.createElement('span');
-          track.className = 'domain-bar-track';
-          track.setAttribute('aria-hidden', 'true');
-          const fill = document.createElement('span');
-          fill.className = 'domain-bar-fill';
-          fill.style.width = (100 * rate) + '%';
-          track.append(fill);
-          keyLink.append(track);
-        }
-      }
-      item.append(keyLink);
-      key.append(item);
-    });
-    card.querySelector('.radar-plot').append(chart);
+  function barPart(className, text) {
+    const part = document.createElement('span');
+    part.className = className;
+    part.textContent = text;
+    return part;
   }
 
   function renderDomainCharts() {
-    const grid = section.querySelector('.domain-chart-grid');
+    const grid = section.querySelector('#domain-bars-view');
     const template = section.querySelector('#domain-chart-template');
+    const table = section.querySelector('.domain-heatmap');
     const columns = Array.from(section.querySelectorAll('.case-results thead th[scope="col"]'))
       .slice(1).map(cell => normalize(cell.textContent));
-    const companies = {
-      claude: ['Anthropic', 'anthropic.svg'], gemini: ['Google', 'google.svg'],
-      openai: ['OpenAI', 'openai.svg'], deepseek: ['DeepSeek', 'deepseek.svg']
-    };
-    const cards = document.createDocumentFragment();
-    for (const identity of document.querySelectorAll('.model-scores tbody .model-identity')) {
-      const name = identity.querySelector('.model-label').textContent;
+    const models = [];
+    for (const original of document.querySelectorAll('.model-scores tbody .model-identity')) {
+      const name = original.querySelector('.model-label').textContent.trim();
       const column = columns.indexOf(normalize(name));
-      if (column === -1) continue;
+      if (column !== -1) models.push({ name, column, ...companyIdentity(original) });
+    }
+    if (!models.length) return;
 
-      const results = groups.map(({ body, rows }) => {
-        const passed = rows.filter(entry => entry.valid[column]).length;
-        return {
-          id: body.dataset.domain,
-          label: body.querySelector('.domain-heading th').textContent.trim(),
-          passed, total: rows.length, rate: rows.length ? passed / rows.length : 0
-        };
-      });
+    const domains = groups.map(({ id, body, rows }) => ({
+      id, label: body.querySelector('.domain-heading th').textContent.trim(), total: rows.length,
+      passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
+    }));
+    const cards = document.createDocumentFragment();
+    models.forEach(({ identity, column, brand }, index) => {
       const card = template.content.firstElementChild.cloneNode(true);
+      if (brand) card.dataset.brand = brand;
       const heading = card.querySelector('h4');
       heading.id = 'domain-model-' + column;
       heading.append(identity.cloneNode(true));
-      const logo = heading.querySelector('img');
-      if (logo) {
-        const brand = logo.getAttribute('src').split('/').pop().replace(/\.svg$/, '');
-        card.dataset.brand = brand;
-        if (Object.hasOwn(companies, brand)) {
-          const [company, filename] = companies[brand];
-          logo.setAttribute('src', logo.getAttribute('src').replace(/[^/]+$/, filename));
-          logo.alt = company;
-        }
+      const list = card.querySelector('.domain-bars');
+      list.setAttribute('aria-labelledby', heading.id);
+      for (const { id, label, total, passes } of domains) {
+        const passed = passes[index];
+        const rate = total ? 100 * passed / total : 0;
+        const item = document.createElement('li');
+        item.dataset.domain = id;
+        const link = domainLink(id, '');
+        const track = barPart('domain-bar-track', '');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = barPart('domain-bar-fill', '');
+        fill.style.width = rate + '%';
+        track.append(fill);
+        link.append(barPart('bar-name', label), track, barPart('bar-count', passed + '/' + total),
+          barPart('bar-rate', total ? rate.toFixed(1) + '%' : '—'));
+        item.append(link);
+        list.append(item);
       }
-      drawRadar(card, results, name);
       cards.append(card);
+    });
+    grid.replaceChildren(cards);
+
+    const header = document.createElement('tr');
+    const domainHeader = document.createElement('th');
+    domainHeader.scope = 'col';
+    domainHeader.textContent = english ? 'Domain' : '领域';
+    header.append(domainHeader);
+    for (const { identity } of models) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      identity.classList.add('heat-model');
+      th.append(identity);
+      header.append(th);
     }
-    if (cards.childElementCount) grid.replaceChildren(cards);
+    table.tHead.replaceChildren(header);
+    const body = document.createDocumentFragment();
+    for (const { id, label, passes } of domains) {
+      const row = document.createElement('tr');
+      row.dataset.domain = id;
+      const rowHeader = document.createElement('th');
+      rowHeader.scope = 'row';
+      rowHeader.append(domainLink(id, label));
+      row.append(rowHeader);
+      // The denominator is shared within a domain, so pass counts give exact tied ranks.
+      for (const passed of passes) {
+        const rank = 1 + passes.filter(other => other > passed).length;
+        const cell = document.createElement('td');
+        cell.dataset.rank = rank;
+        cell.textContent = rank;
+        cell.setAttribute('aria-label', english ? 'Rank ' + rank : '第 ' + rank + ' 名');
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.tBodies[0].replaceChildren(body);
   }
 
   function resetPage() { page = 0; showPage(); }
