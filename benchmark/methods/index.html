@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
+  <title>实验方法与本地运行 · Benchmark · ORtopia</title>
+  <script src="../../language.js?v=4"></script><script src="../../theme/appearance.js?v=2"></script>
+  <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
+  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=benchmark-mast-1">
+<link rel="stylesheet" href="../../theme/analytics.css">
+<script defer src="../../analytics-consent.js"></script>
+<script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
+<link rel="stylesheet" href="../../benchmark/local-eval.css?v=2"><script defer src="../../benchmark/local-eval.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../../?lang=zh"><i class="brand-mark" aria-hidden="true"><img src="../../ortopia-logo.png" alt=""></i>ORtopia</a>
+  <nav class="benchmark-directory benchmark-mast-nav" aria-label="Benchmark 栏目">
+    <a href="./?lang=zh" aria-current="page">实验方法与本地运行</a>
+    <a href="../solving/?lang=zh">数据集求解结果</a>
+  </nav>
+  <a class="language-link" href="../../en/benchmark/methods/" hreflang="en" lang="en">English</a>
+</div></header>
+<main class="wrap" id="content">
+  <header class="hero">
+    <h1>Benchmark</h1>
+    <nav class="jump benchmark-directory" aria-label="Benchmark 结果"><a href="../?lang=zh#scores-title">数学建模结果</a> <a href="../?lang=zh#problems">逐题结果</a></nav>
+  </header>
+  <section id="local-evaluation" aria-labelledby="eval-title">
+<h2 id="eval-title">实验方法与本地运行</h2>
+<div class="eval-methods"><article><h3>数学建模实验</h3><p>各模型使用相同的业务题面，题面不提供公式或参考模型。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
+<div class="eval-download"><h3>在自己的电脑上跑一个示例</h3>
+<p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
+<p>P0012 手术室与恢复室排程。镜像仅附这个实例及其参考目标值。安装并启动 Docker 后，在终端复制运行下面两条命令，运行阶段可以断网。</p>
+<p class="eval-label">1. 拉取指定版本</p><div class="eval-command"><pre><code>docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+<p class="eval-label">2. 运行建模与求解示例</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+<p>两种表述应各有 252 个可行排程，且逐个成本一致。求解应通过可行性检查，目标值约为 15.786256，质量检查 quality_pass 为 true。</p>
+<details><summary>单独运行求解与评分</summary><p>第一个程序输出排程，第二个从标准输入读取并检查。也可以用自己的同题 JSON 排程代替第一个程序的输出。</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
+<p class="eval-status">如果镜像仓库暂时无法匿名拉取，可以直接下载下方的公开镜像文件。</p><p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">下载离线镜像及校验值</a><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">查看源码与提交格式</a></p>
+</div></section>
+</main></body></html>

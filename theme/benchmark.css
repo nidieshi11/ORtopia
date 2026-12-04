@@ -404,3 +404,14 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   color: var(--accent-ink);
   border-color: var(--accent);
 }
+
+.benchmark-mast-nav { display: flex; flex-wrap: wrap; align-items: center; }
+.benchmark-mast-nav a { text-align: center; line-height: 1.35; }
+@media (max-width: 52rem) {
+  .mast-inner { flex-wrap: wrap; padding-block: .5rem; row-gap: .5rem; }
+  .benchmark-mast-nav { order: 1; flex-basis: 100%; }
+}
+@media (max-width: 32rem) {
+  .benchmark-mast-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .benchmark-mast-nav a { display: grid; place-items: center; padding: .45rem .6rem; }
+}

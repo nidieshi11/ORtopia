@@ -6,15 +6,19 @@
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
   <title>Benchmark · ORtopia</title>
   <script>
-    // Dataset result bookmarks now lead to a dedicated Benchmark page.
-    function openSolvingBookmark() {
-      if (['#solving', '#solve-title'].includes(location.hash) &&
-          new URLSearchParams(location.search).get('lang') !== 'zh') {
-        location.replace('solving/' + location.search);
+    function openSectionBookmark() {
+      const destinations = {
+        '#solving': 'solving/', '#solve-title': 'solving/',
+        '#local-evaluation': 'methods/', '#eval-title': 'methods/'
+      };
+      const destination = destinations[location.hash];
+      const useChinese = new URLSearchParams(location.search).get('lang') === 'zh';
+      if (destination && useChinese === document.documentElement.lang.startsWith('zh')) {
+        location.replace(destination + location.search);
       }
     }
-    openSolvingBookmark();
-    window.addEventListener('hashchange', openSolvingBookmark);
+    openSectionBookmark();
+    window.addEventListener('hashchange', openSectionBookmark);
 
     // Preserve Dataset and Simulation bookmarks from the previous site.
     if (/^#(?:(?:\/problem\/)?P\d{4}(?:\/[1-9]\d*)?|scene\/.+|remaining|world20|lab20)$/.test(location.hash)) {
@@ -23,25 +27,28 @@
       location.replace('../dataset/' + location.search + location.hash);
     }
   </script>
-  <script src="../../language.js?v=3"></script><script src="../../theme/appearance.js?v=2"></script>
+  <script src="../../language.js?v=4"></script><script src="../../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
-  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=benchmark-tabs-1">
+  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=benchmark-mast-1">
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
 <script defer="" src="../../benchmark/modeling.js?v=numeric-20261204"></script>
-<link rel="stylesheet" href="../../benchmark/local-eval.css?v=2"><script defer src="../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"><img src="../../ortopia-logo.png" alt=""></i>ORtopia</a>
+  <nav class="benchmark-directory benchmark-mast-nav" aria-label="Benchmark sections">
+    <a href="methods/">Methods and local evaluation</a>
+    <a href="solving/">Solving results by dataset</a>
+  </nav>
   <a class="language-link" href="../../benchmark/?lang=zh" hreflang="zh" lang="zh">中文</a>
 </div></header>
 <main class="wrap" id="content">
   <header class="hero">
     <h1>Benchmark</h1>
-    <nav class="jump benchmark-directory" aria-label="Benchmark sections"><a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a> <a href="#local-evaluation">Methods and local evaluation</a> <a id="solving" href="solving/">Solving results by dataset</a></nav>
+    <nav class="jump benchmark-directory" aria-label="Benchmark results"><a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a></nav>
   </header>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">Modeling results</h2>
@@ -122,18 +129,6 @@
       </table>
     </div>
   </section>
-  <section id="local-evaluation" aria-labelledby="eval-title">
-<h2 id="eval-title">Methods and local evaluation</h2>
-<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>All models receive the same business problem without formulas or a reference model.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
-<div class="eval-download"><h3>Run one example on your computer</h3>
-<p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
-<p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>
-<p class="eval-label">1. Pull the versioned image</p><div class="eval-command"><pre><code>docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
-<p class="eval-label">2. Run the modeling and solving example</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
-<p>Both formulations should produce 252 feasible schedules and agree on each cost. The solved schedule should pass feasibility, have an objective of about 15.786256 and report quality_pass as true.</p>
-<details><summary>Run solving and grading separately</summary><p>The first program emits a schedule. The second reads it from standard input and grades it. You can substitute your own JSON schedule for the same instance.</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details>
-<p class="eval-status">If anonymous registry pulls are unavailable, download the public image archive below.</p><p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">Download offline image and checksums</a><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">Source and submission format</a></p>
-</div></section>
   <section id="problems" aria-labelledby="problem-title">
     <h2 id="problem-title">Results by problem</h2>
     <div class="category-overview">
