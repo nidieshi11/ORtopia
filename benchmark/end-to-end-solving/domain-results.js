@@ -4,6 +4,7 @@
   const select = section.querySelector('#solving-domain-size');
   const coverage = Array.from(section.querySelectorAll('.coverage-list > li'));
   const cards = Array.from(section.querySelectorAll('.domain-chart'));
+  const countRows = section.querySelectorAll('.model-counts-table tbody tr');
   const matrix = section.querySelector('.domain-heatmap tbody');
   const domains = coverage.map(row => ({
     counts: JSON.parse(row.dataset.counts),
@@ -25,6 +26,11 @@
       item.querySelector('.coverage-total').style.width = (100 * total / largest) + '%';
       item.querySelector('.coverage-pass').style.width = (100 * covered / total) + '%';
       item.querySelector('.coverage-count').textContent = covered + ' / ' + total;
+      countRows[i].querySelectorAll('td').forEach((cell, m) => {
+        const passed = counts[i][m + 2];
+        cell.querySelector('.count-value').textContent = passed;
+        cell.querySelector('.count-fill').style.width = (100 * passed / largest) + '%';
+      });
     });
     cards.forEach((card, m) => {
       const ranks = domains.map((_, i) => i).sort((a, b) =>
