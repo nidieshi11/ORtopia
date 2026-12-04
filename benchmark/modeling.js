@@ -144,6 +144,33 @@
     return part;
   }
 
+  function renderCoverage(domains) {
+    const list = section.querySelector('.coverage-list');
+    const largest = Math.max(0, ...domains.map(domain => domain.total));
+    const items = document.createDocumentFragment();
+    for (const { id, label, total, covered } of domains) {
+      const item = document.createElement('li');
+      item.dataset.domain = id;
+      const link = domainLink(id, '');
+      link.setAttribute('aria-label', english
+        ? label + ', ' + covered + ' of ' + total + ' problems with a verified reformulation'
+        : label + '，' + total + ' 题中有 ' + covered + ' 题已有效重构');
+      const plot = barPart('coverage-plot', '');
+      plot.setAttribute('aria-hidden', 'true');
+      const entire = barPart('coverage-total', '');
+      entire.style.width = (100 * total / largest) + '%';
+      const passed = barPart('coverage-pass', '');
+      passed.style.width = (100 * covered / total) + '%';
+      entire.append(passed);
+      plot.append(entire);
+      link.append(barPart('coverage-name', label), plot,
+        barPart('coverage-count', covered + ' / ' + total));
+      item.append(link);
+      items.append(item);
+    }
+    list.replaceChildren(items);
+  }
+
   function renderDomainCharts() {
     const grid = section.querySelector('#domain-bars-view');
     const template = section.querySelector('#domain-chart-template');
@@ -164,8 +191,10 @@
 
     const domains = groups.filter(group => group.rows.length > 0).map(({ id, body, rows }) => ({
       id, label: body.querySelector('.domain-heading th').textContent.trim(), total: rows.length,
+      covered: rows.filter(entry => models.some(({ column }) => entry.valid[column])).length,
       passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
     }));
+    renderCoverage(domains);
     const cards = document.createDocumentFragment();
     models.forEach(({ identity, column, brand }, index) => {
       const card = template.content.firstElementChild.cloneNode(true);

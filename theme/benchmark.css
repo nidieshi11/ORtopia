@@ -348,6 +348,93 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   .solve-chart-logo { forced-color-adjust: none; }
 }
 
+/* Shared count scale for problem coverage across domains. */
+#domain-coverage {
+  --coverage-pass: #124c45;
+  --coverage-rest: #9f8e78;
+  margin-top: .85rem;
+  padding: clamp(.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--surface);
+}
+html[data-theme="ink"] #domain-coverage {
+  --coverage-pass: #b6efd9;
+  --coverage-rest: #897e70;
+}
+.coverage-heading h3 { margin: 0; }
+.coverage-description {
+  margin: .28rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.coverage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  margin: .65rem 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.4;
+  list-style: none;
+}
+.coverage-key-pass::before, .coverage-key-rest::before {
+  content: "";
+  display: inline-block;
+  width: .85rem;
+  height: .54rem;
+  margin-inline-end: .35rem;
+  border-radius: .13rem;
+  background: var(--coverage-pass);
+}
+.coverage-key-rest::before { background: var(--coverage-rest); }
+.coverage-list { margin: 0; padding: 0; list-style: none; }
+.coverage-list li { margin: 0; border-top: 1px solid var(--line); }
+.coverage-list a {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr) 4.75rem;
+  grid-template-areas: "name plot count";
+  align-items: center;
+  gap: 1rem;
+  padding-block: .42rem;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.coverage-name { grid-area: name; overflow-wrap: anywhere; }
+.coverage-list a:is(:hover, :focus-visible) .coverage-name { text-decoration: underline; }
+.coverage-plot { grid-area: plot; min-width: 0; }
+.coverage-total, .coverage-pass { display: block; height: .65rem; }
+.coverage-total { overflow: hidden; border-radius: .15rem; background: var(--coverage-rest); }
+.coverage-pass { background: var(--coverage-pass); }
+.coverage-count {
+  grid-area: count;
+  text-align: end;
+  white-space: nowrap;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 40rem) {
+  .coverage-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name count" "plot plot";
+    gap: .32rem .6rem;
+    padding-block: .52rem;
+  }
+}
+@media (forced-colors: active) {
+  .coverage-total, .coverage-key-rest::before {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .coverage-pass, .coverage-key-pass::before { forced-color-adjust: none; background: Highlight; }
+}
+
 /* Per-model domain charts. */
 .category-overview { margin-top: 1.45rem; }
 .domain-chart-heading h3 { margin: 0; }
