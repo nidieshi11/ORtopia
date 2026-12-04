@@ -4,17 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
-  <title>Benchmark · ORtopia</title>
+  <title>OR Modeling · ORtopia</title>
   <script>
     function openSectionBookmark() {
       const destinations = {
-        '#solving': 'solving/', '#solve-title': 'solving/',
-        '#local-evaluation': 'methods/', '#eval-title': 'methods/'
+        '#solving': 'dataset-comparison/', '#solve-title': 'dataset-comparison/',
+        '#local-evaluation': 'methods/', '#eval-title': 'methods/',
+        '#real-world-data': 'end-to-end-solving/', '#real-world-data-title': 'end-to-end-solving/',
+        '#real-world-data-scope': 'end-to-end-solving/', '#real-data-sources-title': 'end-to-end-solving/',
+        '#real-solving-by-instance': 'end-to-end-solving/'
       };
       const destination = destinations[location.hash];
       const useChinese = new URLSearchParams(location.search).get('lang') === 'zh';
       if (destination && useChinese === document.documentElement.lang.startsWith('zh')) {
-        location.replace(destination + location.search);
+        const hash = location.hash === '#real-solving-by-instance' ? '#real-world-data' : location.hash;
+        location.replace(destination + location.search + hash);
       }
     }
     openSectionBookmark();
@@ -27,33 +31,24 @@
       location.replace('../dataset/' + location.search + location.hash);
     }
   </script>
-  <script src="../../language.js?v=4"></script><script src="../../theme/appearance.js?v=2"></script>
+  <script src="../../language.js?v=5"></script><script src="../../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
-  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=compact-tabs-1">
+  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=four-sections-1">
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
 <script defer="" src="../../benchmark/modeling.js?v=numeric-20261204"></script>
-  <style>
-    #real-world-data > p { margin-top: .7rem; max-width: 80ch; }
-    .real-solve-summary { width: 100%; }
-    .real-solve-summary thead th:last-child, .real-solve-summary tbody td { text-align: right; }
-    .real-solve-summary tfoot td { padding-top: 1.1rem; }
-    .real-solve-summary .source-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .9rem 1.6rem; list-style: none; padding: 0; margin: .7rem 0 .3rem; }
-    .real-solve-summary .source-groups li { min-width: 0; }
-    .real-solve-summary .source-name { display: block; font-weight: 600; }
-    .real-solve-summary .source-entry { display: block; font-size: .9rem; }
-    .real-solve-summary .case-id { white-space: nowrap; color: var(--muted); font-size: .85em; }
-  </style>
+  
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"><img src="../../ortopia-logo.png" alt=""></i>ORTOPIA</a>
   <nav class="benchmark-directory benchmark-mast-nav" aria-label="Benchmark sections">
-    <a href="./" aria-current="page">Evaluation results</a>
-    <a href="solving/">Dataset Comparison</a>
-    <a href="methods/?v=2">Methods and local evaluation</a>
+    <a href="./" aria-current="page">OR Modeling</a>
+    <a href="end-to-end-solving/">End-to-end Solving</a>
+    <a href="dataset-comparison/">Comparison with Other Datasets</a>
+    <a href="methods/">Evaluation Methods</a>
   </nav>
   <a class="language-link" href="../../benchmark/?lang=zh" hreflang="zh" lang="zh">中文</a>
 </div></header>
@@ -144,55 +139,55 @@
 <label class="category-model" hidden for="category-model">Modeling results for <select id="category-model"><option value="all">All models</option><option value="0">Claude Opus 5.5</option><option value="1">GPT-6.2-sol</option><option value="2">Gemini 4 Neon</option><option value="3">DeepSeek Flash</option><option value="4">Claude Code + Opus 5.5</option><option value="5">Codex + GPT-6.2-sol</option></select></label>
 </div>
 <table class="category-summary" aria-labelledby="domain-results-title">
-<thead><tr><th scope="col">Domain</th><th scope="col">Modeling score rate</th><th scope="col">Solving success rate</th></tr></thead><tbody>
+<thead><tr><th scope="col">Domain</th><th scope="col">Modeling score rate</th></tr></thead><tbody>
 <tr data-domain="01_warehouse_logistics_supply_chain">
 <th scope="row"><a class="category-jump" href="#cases-01_warehouse_logistics_supply_chain">Warehouse, Logistics and Supply Chain</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:59.5%"></span></span><span class="category-value">59.5%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="02_industrial_production_scheduling">
 <th scope="row"><a class="category-jump" href="#cases-02_industrial_production_scheduling">Manufacturing and Scheduling</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:60.0%"></span></span><span class="category-value">60.0%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="03_urban_road_transport">
 <th scope="row"><a class="category-jump" href="#cases-03_urban_road_transport">Urban Road Transport</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:44.9%"></span></span><span class="category-value">44.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="04_urban_rail_transit">
 <th scope="row"><a class="category-jump" href="#cases-04_urban_rail_transit">Urban Rail Transit</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:33.3%"></span></span><span class="category-value">33.3%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="05_aviation_rail_maritime_ports">
 <th scope="row"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports">Aviation, Rail and Ports</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:52.2%"></span></span><span class="category-value">52.2%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="06_unmanned_aerial_vehicles">
 <th scope="row"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles">Drones</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:51.5%"></span></span><span class="category-value">51.5%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="07_energy_infrastructure">
 <th scope="row"><a class="category-jump" href="#cases-07_energy_infrastructure">Energy and Infrastructure</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:65.9%"></span></span><span class="category-value">65.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="08_finance_business">
 <th scope="row"><a class="category-jump" href="#cases-08_finance_business">Finance and Business</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:42.9%"></span></span><span class="category-value">42.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="09_healthcare">
 <th scope="row"><a class="category-jump" href="#cases-09_healthcare">Healthcare</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:59.1%"></span></span><span class="category-value">59.1%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="10_emergency_response">
 <th scope="row"><a class="category-jump" href="#cases-10_emergency_response">Emergency Response</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:93.3%"></span></span><span class="category-value">93.3%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="11_information_quantum_technology">
 <th scope="row"><a class="category-jump" href="#cases-11_information_quantum_technology">Information and Quantum Technologies</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:79.2%"></span></span><span class="category-value">79.2%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="12_general_optimization_network_modeling">
 <th scope="row"><a class="category-jump" href="#cases-12_general_optimization_network_modeling">Optimization and Network Models</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:67.6%"></span></span><span class="category-value">67.6%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 </tbody></table></div>
 <h3 id="case-list-title" tabindex="-1">Problem details by domain</h3>
 <div class="filter-tools" hidden><div><label for="problem-domain">Domain</label><select id="problem-domain"><option value="">All domains</option><option value="01_warehouse_logistics_supply_chain">Warehouse, Logistics and Supply Chain</option><option value="02_industrial_production_scheduling">Manufacturing and Scheduling</option><option value="03_urban_road_transport">Urban Road Transport</option><option value="04_urban_rail_transit">Urban Rail Transit</option><option value="05_aviation_rail_maritime_ports">Aviation, Rail and Ports</option><option value="06_unmanned_aerial_vehicles">Drones</option><option value="07_energy_infrastructure">Energy and Infrastructure</option><option value="08_finance_business">Finance and Business</option><option value="09_healthcare">Healthcare</option><option value="10_emergency_response">Emergency Response</option><option value="11_information_quantum_technology">Information and Quantum Technologies</option><option value="12_general_optimization_network_modeling">Optimization and Network Models</option></select></div><div><label for="problem-search">Search by problem ID or title</label><input autocapitalize="none" id="problem-search" placeholder="P0510" type="search"/></div></div>
@@ -465,50 +460,5 @@
     </div>
     <div class="page-controls" hidden=""><p aria-live="polite" id="result-range"></p><div><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
   </section>
-  <section id="real-world-data" aria-labelledby="real-world-data-title">
-    <h2 id="real-world-data-title">Solving results on 10 real-world examples</h2>
-    <p id="real-world-data-scope">These 10 examples are a selection from ORtopia’s real-world benchmark instances. A pass requires a feasible solution and a certified optimality gap strictly below 1%.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="real-world-data-title">
-      <table class="real-solve-summary" aria-labelledby="real-world-data-title" aria-describedby="real-world-data-scope">
-        <thead><tr><th scope="col">Model or agent setup</th><th scope="col">Passed</th></tr></thead>
-        <tbody>
-        <tr><th scope="row">DeepSeek Flash</th><td><strong>3 / 10</strong></td></tr>
-        <tr><th scope="row">Gemini 4 Neon</th><td><strong>4 / 10</strong></td></tr>
-        <tr><th scope="row">GPT‑6.2 Sol</th><td><strong>3 / 10</strong></td></tr>
-        <tr><th scope="row">GPT‑6.2 Sol + Codex</th><td><strong>3 / 10</strong></td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td colspan="2">
-            <strong id="real-data-sources-title">Sources for these 10 examples</strong>
-            <ul class="source-groups" aria-labelledby="real-data-sources-title">
-                <li><span class="source-name">UCI Machine Learning Repository</span>
-                  <span class="source-entry"><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail transactions</a> <a class="case-id" aria-label="P0082 / I011 · Two-product inventory replenishment" href="../dataset/#/case/P0082">P0082 / I011</a></span>
-                  <span class="source-entry"><a href="https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014">Portuguese electricity meter readings</a> <a class="case-id" aria-label="P0036 / I013 · Electricity capacity planning in Portugal" href="../dataset/#/case/P0036">P0036 / I013</a></span>
-                </li>
-                <li><span class="source-name">London Underground</span>
-                  <span class="source-entry"><a href="https://scholars.cityu.edu.hk/en/publications/adaptive-rescheduling-of-rail-transit-services-with-short-turning/">Victoria line case study (Ying et al.)</a> <a class="case-id" aria-label="P0092 / I001 · Rescheduling London Underground’s Victoria line" href="../dataset/#/case/P0092">P0092 / I001</a></span>
-                </li>
-                <li><span class="source-name">World Food Programme case study</span>
-                  <span class="source-entry"><a href="https://arxiv.org/pdf/2111.04469#page=52">Food nutrient data (Maragno et al., Table EC.1)</a> <a class="case-id" aria-label="P0024 / I003 · Food basket planning for humanitarian aid" href="../dataset/#/case/P0024">P0024 / I003</a></span>
-                </li>
-                <li><span class="source-name">Google</span>
-                  <span class="source-entry"><a href="https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md">Borg cluster workload traces</a> <a class="case-id" aria-label="P0029 / I013 · Task placement on a computing cluster" href="../dataset/#/case/P0029">P0029 / I013</a></span>
-                </li>
-                <li><span class="source-name">Stanford Network Analysis Project (SNAP)</span>
-                  <span class="source-entry"><a href="https://snap.stanford.edu/data/gemsec-Facebook.html">GEMSEC Facebook page networks</a> <a class="case-id" aria-label="P0197 / I019 · Partitioning a network of Facebook news pages" href="../dataset/#/case/P0197">P0197 / I019</a></span>
-                </li>
-                <li><span class="source-name">INSA Lyon and EMO SAS · Perroux et al.</span>
-                  <span class="source-entry"><a href="https://github.com/TomPrx/Scheduling-a-dual-resource-flexible-Job-Shop-with-sequence-dependent-setup-times/blob/d5e2d48bab952a10670fe82ae4293fea41d22e17/Data/D69.csv">Workshop records for 14 April 2025</a> <a class="case-id" aria-label="P0075 / I017 · Garment workshop scheduling · D69" href="../dataset/#/case/P0075">P0075 / I017</a></span>
-                  <span class="source-entry"><a href="https://github.com/TomPrx/Scheduling-a-dual-resource-flexible-Job-Shop-with-sequence-dependent-setup-times/blob/d5e2d48bab952a10670fe82ae4293fea41d22e17/Data/D55.csv">Workshop records for 24 July 2024</a> <a class="case-id" aria-label="P0075 / I018 · Garment workshop scheduling · D55" href="../dataset/#/case/P0075">P0075 / I018</a></span>
-                </li>
-                <li><span class="source-name">Algerian distributor case study · Bencharif et al.</span>
-                  <span class="source-entry"><a href="https://github.com/Bilal-df/ResearchData/tree/636113f4c2ec13748c8a3297a173365a45eb24ef">Day 3 delivery records</a> <a class="case-id" aria-label="P0182 / I012 · Pharmaceutical delivery routing · Day 3" href="../dataset/#/case/P0182">P0182 / I012</a></span>
-                  <span class="source-entry"><a href="https://github.com/Bilal-df/ResearchData/tree/636113f4c2ec13748c8a3297a173365a45eb24ef">Day 18 delivery records</a> <a class="case-id" aria-label="P0182 / I014 · Pharmaceutical delivery routing · Day 18" href="../dataset/#/case/P0182">P0182 / I014</a></span>
-                </li>
-            </ul>
-          </td></tr>
-        </tfoot>
-      </table>
-    </div>
-  </section>
+  
 </main></body></html>

@@ -3,7 +3,7 @@
   const root = new URL('.', document.currentScript.src);
   const page = location.pathname.slice(root.pathname.length);
   const path = page.replace(/^en\//, '');
-  const localizedPage = /^(?:(?:dataset|simulation|benchmark)\/(?:index\.html|replay\.html)?|benchmark\/(?:methods|solving)\/(?:index\.html)?)$/;
+  const localizedPage = /^(?:(?:dataset|simulation|benchmark)\/(?:index\.html|replay\.html)?|benchmark\/(?:methods|solving|end-to-end-solving|dataset-comparison)\/(?:index\.html)?)$/;
   if (!localizedPage.test(path)) return;
   const current = page.startsWith('en/') ? 'en' : 'zh';
   const topics = {

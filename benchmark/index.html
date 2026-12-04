@@ -4,17 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
-  <title>Benchmark · ORtopia</title>
+  <title>运筹优化建模 · ORtopia</title>
   <script>
     function openSectionBookmark() {
       const destinations = {
-        '#solving': 'solving/', '#solve-title': 'solving/',
-        '#local-evaluation': 'methods/', '#eval-title': 'methods/'
+        '#solving': 'dataset-comparison/', '#solve-title': 'dataset-comparison/',
+        '#local-evaluation': 'methods/', '#eval-title': 'methods/',
+        '#real-world-data': 'end-to-end-solving/', '#real-world-data-title': 'end-to-end-solving/',
+        '#real-world-data-scope': 'end-to-end-solving/', '#real-data-sources-title': 'end-to-end-solving/',
+        '#real-solving-by-instance': 'end-to-end-solving/'
       };
       const destination = destinations[location.hash];
       const useChinese = new URLSearchParams(location.search).get('lang') === 'zh';
       if (destination && useChinese === document.documentElement.lang.startsWith('zh')) {
-        location.replace(destination + location.search);
+        const hash = location.hash === '#real-solving-by-instance' ? '#real-world-data' : location.hash;
+        location.replace(destination + location.search + hash);
       }
     }
     openSectionBookmark();
@@ -27,9 +31,9 @@
       location.replace('../dataset/' + location.search + location.hash);
     }
   </script>
-  <script src="../language.js?v=4"></script><script src="../theme/appearance.js?v=2"></script>
+  <script src="../language.js?v=5"></script><script src="../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../theme/common.css?v=4">
-  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=compact-tabs-1">
+  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=four-sections-1">
 <link rel="stylesheet" href="../theme/analytics.css">
 <script defer src="../analytics-consent.js"></script>
 <script defer src="../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
@@ -40,9 +44,10 @@
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../?lang=zh"><i class="brand-mark" aria-hidden="true"><img src="../ortopia-logo.png" alt=""></i>ORTOPIA</a>
   <nav class="benchmark-directory benchmark-mast-nav" aria-label="Benchmark 栏目">
-    <a href="./?lang=zh" aria-current="page">评测结果</a>
-    <a href="solving/?lang=zh">数据集对比</a>
-    <a href="methods/?lang=zh&amp;v=2">实验方法与本地运行</a>
+    <a href="./?lang=zh" aria-current="page">运筹优化建模</a>
+    <a href="end-to-end-solving/?lang=zh">端到端求解</a>
+    <a href="dataset-comparison/?lang=zh">与其他数据集的比较</a>
+    <a href="methods/?lang=zh">评测方法</a>
   </nav>
   <a class="language-link" href="../en/benchmark/" hreflang="en" lang="en">English</a>
 </div></header>
@@ -133,55 +138,55 @@
 <label class="category-model" hidden for="category-model">建模统计范围 <select id="category-model"><option value="all">全部模型</option><option value="0">Claude Opus 5.5</option><option value="1">GPT-6.2-sol</option><option value="2">Gemini 4 Neon</option><option value="3">DeepSeek Flash</option><option value="4">Claude Code + Opus 5.5</option><option value="5">Codex + GPT-6.2-sol</option></select></label>
 </div>
 <table class="category-summary" aria-labelledby="domain-results-title">
-<thead><tr><th scope="col">业务领域</th><th scope="col">建模得分率</th><th scope="col">求解成功率</th></tr></thead><tbody>
+<thead><tr><th scope="col">业务领域</th><th scope="col">建模得分率</th></tr></thead><tbody>
 <tr data-domain="01_warehouse_logistics_supply_chain">
 <th scope="row"><a class="category-jump" href="#cases-01_warehouse_logistics_supply_chain">仓储、物流、供应链</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:59.5%"></span></span><span class="category-value">59.5%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="02_industrial_production_scheduling">
 <th scope="row"><a class="category-jump" href="#cases-02_industrial_production_scheduling">工业生产、作业调度</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:60.0%"></span></span><span class="category-value">60.0%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="03_urban_road_transport">
 <th scope="row"><a class="category-jump" href="#cases-03_urban_road_transport">城市道路交通</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:44.9%"></span></span><span class="category-value">44.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="04_urban_rail_transit">
 <th scope="row"><a class="category-jump" href="#cases-04_urban_rail_transit">城市轨道交通</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:33.3%"></span></span><span class="category-value">33.3%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="05_aviation_rail_maritime_ports">
 <th scope="row"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports">民航、铁路与海运港口</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:52.2%"></span></span><span class="category-value">52.2%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="06_unmanned_aerial_vehicles">
 <th scope="row"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles">无人机</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:51.5%"></span></span><span class="category-value">51.5%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="07_energy_infrastructure">
 <th scope="row"><a class="category-jump" href="#cases-07_energy_infrastructure">能源与基础设施</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:65.9%"></span></span><span class="category-value">65.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="08_finance_business">
 <th scope="row"><a class="category-jump" href="#cases-08_finance_business">金融与商业</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:42.9%"></span></span><span class="category-value">42.9%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="09_healthcare">
 <th scope="row"><a class="category-jump" href="#cases-09_healthcare">医疗</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:59.1%"></span></span><span class="category-value">59.1%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="10_emergency_response">
 <th scope="row"><a class="category-jump" href="#cases-10_emergency_response">应急响应</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:93.3%"></span></span><span class="category-value">93.3%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="11_information_quantum_technology">
 <th scope="row"><a class="category-jump" href="#cases-11_information_quantum_technology">信息与量子技术</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:79.2%"></span></span><span class="category-value">79.2%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 <tr data-domain="12_general_optimization_network_modeling">
 <th scope="row"><a class="category-jump" href="#cases-12_general_optimization_network_modeling">通用优化与网络建模</a></th>
 <td><span class="category-rate"><span class="category-track" aria-hidden="true"><span style="width:67.6%"></span></span><span class="category-value">67.6%</span></span></td>
-<td class="category-solving"></td></tr>
+</tr>
 </tbody></table></div>
 <h3 id="case-list-title" tabindex="-1">分类题目明细</h3>
 <div class="filter-tools" hidden><div><label for="problem-domain">业务领域</label><select id="problem-domain"><option value="">全部领域</option><option value="01_warehouse_logistics_supply_chain">仓储、物流、供应链</option><option value="02_industrial_production_scheduling">工业生产、作业调度</option><option value="03_urban_road_transport">城市道路交通</option><option value="04_urban_rail_transit">城市轨道交通</option><option value="05_aviation_rail_maritime_ports">民航、铁路与海运港口</option><option value="06_unmanned_aerial_vehicles">无人机</option><option value="07_energy_infrastructure">能源与基础设施</option><option value="08_finance_business">金融与商业</option><option value="09_healthcare">医疗</option><option value="10_emergency_response">应急响应</option><option value="11_information_quantum_technology">信息与量子技术</option><option value="12_general_optimization_network_modeling">通用优化与网络建模</option></select></div><div><label for="problem-search">按题号或题名搜索</label><input autocapitalize="none" id="problem-search" placeholder="P0510" type="search"/></div></div>
