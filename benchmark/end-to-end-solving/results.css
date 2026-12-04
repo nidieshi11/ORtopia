@@ -1,0 +1,119 @@
+/* The same table and source directory appear in both benchmark languages. */
+.real-solve-summary {
+  width: 100%;
+  table-layout: fixed;
+}
+.real-solve-summary thead th:last-child { width: 29%; text-align: end; }
+.real-solve-summary tbody td { text-align: end; }
+.real-solve-summary .model-identity,
+.real-solve-summary .pass-score {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  vertical-align: middle;
+}
+.real-solve-summary .model-identity { line-height: 1.35; }
+.real-solve-summary .model-mark {
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: none;
+  padding: .29rem;
+  border: 1px solid #d6cfc4;
+  border-radius: .45rem;
+  background: #fffdf9;
+}
+.real-solve-summary .pass-score { white-space: nowrap; }
+.real-solve-summary .score-track {
+  width: clamp(2.5rem, 6vw, 5rem);
+  height: .33rem;
+  border-radius: 1rem;
+  background: var(--tint);
+  overflow: hidden;
+}
+.real-solve-summary .score-track::after {
+  content: "";
+  display: block;
+  width: var(--passed);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.real-solve-summary tfoot td { padding: 1.45rem 0 0; border: 0; }
+#real-data-sources-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .7rem;
+  font-size: 1.08rem;
+}
+.source-groups .source-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  padding: .24rem;
+  border-radius: .35rem;
+  background: var(--tint);
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.real-solve-summary .source-groups {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.source-groups > li {
+  grid-column: span 3;
+  min-width: 0;
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+}
+.source-groups > .source-compact { grid-column: span 2; }
+.source-groups .source-name {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .35rem;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.source-groups .source-entry {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .2rem .65rem;
+  font-size: .86rem;
+  line-height: 1.45;
+}
+.source-groups .source-entry + .source-entry { margin-top: .4rem; }
+.source-groups .case-id {
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration-color: var(--line);
+}
+.source-groups .source-entry > a:first-child::after {
+  content: "\00a0↗" / "";
+  font-size: .78em;
+  display: inline-block;
+  text-decoration: none;
+}
+.source-groups a:hover { color: var(--ink); }
+@media (max-width: 42rem) {
+  .real-solve-summary .source-groups { grid-template-columns: minmax(0, 1fr); }
+  .source-groups > li, .source-groups > .source-compact { grid-column: auto; }
+  .real-solve-summary .score-track { display: none; }
+  .real-solve-summary .model-identity { gap: .45rem; }
+  .real-solve-summary thead th, .real-solve-summary tbody th, .real-solve-summary tbody td { padding-inline: .55rem; }
+}
