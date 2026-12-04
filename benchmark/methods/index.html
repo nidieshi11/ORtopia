@@ -67,8 +67,7 @@
 <p>载入后执行以下命令，离线运行建模对照、求解和评分。输出分为 <code>modeling</code> 和 <code>solving</code> 两部分。</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
 <h4>2. 数学建模：生成模型并核验重构</h4>
-<p>把以下无符号题面交给待测模型，请它写出决策变量、约束条件和目标函数。先保存返回的数学模型，再与参考模型对照。</p>
-<blockquote>为每位患者安排手术和术后恢复。两阶段的时长已知。手术结束后必须立即进入恢复室。手术室和恢复室各一间，每间同一时段只能接收一人。各阶段从整数时段开始，并须在规划期内完成。最小化两间房的固定成本与各自超出常规工作时间的加班成本之和。</blockquote>
+<p>把无符号的问题描述文件给大模型，让它输出数学模型。</p>
 <p>镜像内置两种写法：一种分别设置手术和恢复开始时间，另一种只设置手术开始时间，用「手术开始时间 + 手术时长」还原恢复开始时间。运行下面的命令对照这两种写法。</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
 <p>输出中 <code>explicit_feasible_schedules</code> 和 <code>reduced_feasible_schedules</code> 均应为 <code>252</code>，<code>same_schedules_and_costs</code> 应为 <code>true</code>。这表示两种模型在该实例上的全部可行排程及其成本一致。</p>

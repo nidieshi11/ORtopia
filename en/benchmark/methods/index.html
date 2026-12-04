@@ -67,8 +67,7 @@
 <p>Once loaded, run the following command for the offline formulation comparison, solver, and grader. The output has two sections, <code>modeling</code> and <code>solving</code>.</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
 <h4>2. Generate a mathematical model and verify the reformulation</h4>
-<p>Give the following plain-language problem to the LLM. Ask for the decision variables, constraints, and objective function. Save its formulation before comparing it with the reference.</p>
-<blockquote>Schedule surgery followed by recovery for every patient. Both durations are known. Each patient must enter recovery as soon as surgery ends. There is one room per stage, and each room serves one patient at a time. Each stage starts at an integer time slot and must finish within the planning horizon. Minimize the two fixed room costs plus the overtime cost of each room beyond its regular hours.</blockquote>
+<p>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</p>
 <p>One built-in formulation chooses surgery and recovery starts separately. The other chooses surgery starts and reconstructs recovery starts by adding the surgery duration. Run the instance check for this pair.</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
 <p>Expect <code>252</code> for both <code>explicit_feasible_schedules</code> and <code>reduced_feasible_schedules</code>, and <code>true</code> for <code>same_schedules_and_costs</code>. This means both formulations give the same feasible schedules and costs on this instance.</p>
