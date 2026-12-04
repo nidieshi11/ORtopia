@@ -28,8 +28,8 @@
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h1 id="eval-title">数学建模与端到端求解</h1>
 <div class="eval-methods">
-<article>
-<h3><a href="#modeling-test">数学建模</a></h3>
+<article id="modeling-test">
+<h3>数学建模</h3>
 <dl>
 <dt>输入</dt>
 <dd>无符号的问题描述</dd>
@@ -40,9 +40,15 @@
 
 
 </dl>
+<h4>操作步骤</h4>
+<ol>
+<li>将无符号的问题描述文件上传给大模型。</li>
+<li>输入指令：“请根据文件中的问题描述建立数学模型，列出决策变量及其取值范围、目标函数和约束条件。”</li>
+<li>保存完整的数学模型。需要数值解时，提供实例数据，按该模型编写并运行求解代码。</li>
+</ol>
 </article>
-<article>
-<h3><a href="#solving-test">端到端求解</a></h3>
+<article id="solving-test">
+<h3>端到端求解</h3>
 <dl>
 <dt>输入</dt>
 <dd>有符号的问题描述，数据实例</dd>
@@ -53,21 +59,15 @@
 
 
 </dl>
-</article>
-</div>
-<div class="eval-download eval-guide" id="docker-guide">
-<h3>运行步骤</h3>
-<article id="modeling-test"><h4>一、数学建模</h4>
-<ol>
-<li>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
-<li>保存模型给出的决策变量、目标函数和约束条件。</li>
-<li>需要数值解时，把这份数学模型和实例数据交给大模型，让它按模型编写求解代码。运行代码，读取决策变量的取值和目标值。</li>
-</ol></article>
-<article id="solving-test"><h4>二、端到端求解</h4>
+<h4>操作步骤</h4>
 <ol>
 <li>把有符号的问题描述文件和数据实例给大模型，让它直接编写求解代码。</li>
 <li>保存并运行求解代码，输出该实例的解和目标值。</li>
-</ol></article>
+</ol>
+</article>
+</div>
+<div class="eval-download eval-guide" id="docker-guide">
+<h3>在 Docker 中运行 P0012 求解代码</h3>
 <details><summary>载入 P0012 的 Docker 镜像</summary>
 <p>启动支持 Linux 容器的 Docker。从<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>下载适合处理器架构的镜像文件和 <code>SHA256SUMS.txt</code>。核对文件的 SHA-256 后，在下载目录执行对应的一条命令。</p>
 <p>Intel / AMD 64 位</p>

@@ -28,8 +28,8 @@
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h1 id="eval-title">Mathematical modeling and end-to-end solving</h1>
 <div class="eval-methods">
-<article>
-<h3><a href="#modeling-test">Mathematical modeling</a></h3>
+<article id="modeling-test">
+<h3>Mathematical modeling</h3>
 <dl>
 <dt>Input</dt>
 <dd>A problem description without mathematical notation</dd>
@@ -40,9 +40,15 @@
 
 
 </dl>
+<h4>Steps</h4>
+<ol>
+<li>Upload the problem description file without mathematical notation to the large language model.</li>
+<li>Enter the prompt: “Formulate the problem in this file as a mathematical model. Specify the decision variables and their domains, the objective function, and the constraints.”</li>
+<li>Save the complete mathematical model. To obtain a numerical solution, supply the instance data and run solver code based on that model.</li>
+</ol>
 </article>
-<article>
-<h3><a href="#solving-test">End-to-end solving</a></h3>
+<article id="solving-test">
+<h3>End-to-end solving</h3>
 <dl>
 <dt>Input</dt>
 <dd>A problem description with mathematical notation, an instance of the data</dd>
@@ -53,21 +59,15 @@
 
 
 </dl>
-</article>
-</div>
-<div class="eval-download eval-guide" id="docker-guide">
-<h3>Instructions</h3>
-<article id="modeling-test"><h4>1. Mathematical modeling</h4>
-<ol>
-<li>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</li>
-<li>Save the decision variables, objective function, and constraints in the resulting formulation.</li>
-<li>To obtain a numerical solution, give the formulation and instance data to the model and ask it to implement the formulation. Run the code to obtain the decision values and the objective value.</li>
-</ol></article>
-<article id="solving-test"><h4>2. End-to-end solving</h4>
+<h4>Steps</h4>
 <ol>
 <li>Give the model the problem description file with mathematical notation and the numerical instance. Ask it to write solver code directly from those inputs.</li>
 <li>Save and run the solver code to output the solution and objective value for the instance.</li>
-</ol></article>
+</ol>
+</article>
+</div>
+<div class="eval-download eval-guide" id="docker-guide">
+<h3>Run the P0012 solver in Docker</h3>
 <details><summary>Load the P0012 Docker image</summary>
 <p>Start Docker with Linux containers enabled. Download the image archive for your processor and <code>SHA256SUMS.txt</code> from the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>. Verify the archive’s SHA-256 checksum, then run the command for your architecture from the download directory.</p>
 <p>Intel / AMD 64-bit</p>
