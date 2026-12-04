@@ -221,6 +221,46 @@
     table.tBodies[0].replaceChildren(body);
   }
 
+  function renderDomainModelRanking(domains, models) {
+    const chart = section.querySelector('#domain-model-ranking .rank-landscape');
+    if (!chart) return;
+    const rows = document.createDocumentFragment();
+    for (const { id, label, total, passes } of domains) {
+      const row = document.createElement('div');
+      row.className = 'rank-landscape-row';
+      row.dataset.domain = id;
+      const heading = document.createElement('h3');
+      heading.id = 'rank-' + id;
+      heading.append(domainLink(id, label));
+      const list = document.createElement('ol');
+      list.setAttribute('aria-labelledby', heading.id);
+      const ordered = models.map(({ identity }, i) => ({ identity, passed: passes[i] }))
+        .sort((a, b) => b.passed - a.passed);
+      let rank = 0;
+      ordered.forEach(({ identity, passed }, i) => {
+        if (i === 0 || passed !== ordered[i - 1].passed) rank = i + 1;
+        const percent = 100 * passed / total;
+        const item = document.createElement('li');
+        item.value = rank;
+        const score = barPart('rank-score', '');
+        const rate = barPart('rank-rate', percent.toFixed(2) + '%');
+        rate.title = passed + '/' + total;
+        score.append(barPart('rank-place', '#' + rank), rate);
+        const track = barPart('rank-track', '');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = barPart('rank-fill', '');
+        fill.style.width = percent + '%';
+        track.append(fill);
+        item.append(identity.cloneNode(true), score, track);
+        list.append(item);
+      });
+      row.append(heading, list);
+      rows.append(row);
+    }
+    chart.replaceChildren(rows);
+  }
+
+
   function renderDomainCharts() {
     const grid = section.querySelector('#domain-bars-view');
     const template = section.querySelector('#domain-chart-template');
@@ -246,6 +286,7 @@
     }));
     const largest = Math.max(0, ...domains.map(domain => domain.total));
     renderCoverage(domains, largest);
+    renderDomainModelRanking(domains, models);
     renderModelCounts(domains, models);
     const cards = document.createDocumentFragment();
     models.forEach(({ identity, column, brand }, index) => {
