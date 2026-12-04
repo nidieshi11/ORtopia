@@ -1,6 +1,7 @@
 (() => {
   const section = document.getElementById('problems');
   if (!section) return;
+  const details = section.querySelector('.case-details');
   const search = section.querySelector('#problem-search');
   const domain = section.querySelector('#problem-domain');
   const previous = section.querySelector('#prev');
@@ -321,12 +322,14 @@
   next.addEventListener('click', () => { page++; showPage(); });
 
   function selectLinkedDomain() {
-    if (!location.hash.startsWith('#cases-')) return;
-    const id = location.hash.slice('#cases-'.length);
-    if (!byDomain.has(id) && !oldDomainNames.has(id)) return;
+    const hash = location.hash;
+    const id = hash.startsWith('#cases-') ? hash.slice('#cases-'.length) : '';
+    const open = hash === '#case-list-title' || byDomain.has(id) || oldDomainNames.has(id);
+    details.classList.toggle('is-open', open);
+    if (!open) return;
     const legacy = domain.querySelector('option[data-legacy]');
     if (legacy) legacy.remove();
-    if (!byDomain.has(id)) {
+    if (id && !byDomain.has(id)) {
       // Old bookmarks retain their original set of problems under the current headings.
       const option = new Option(oldDomainNames.get(id), id);
       option.dataset.legacy = '';
@@ -344,9 +347,11 @@
   section.querySelectorAll('.category-jump').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      replaceHash(link.getAttribute('href'));
-      selectLinkedDomain();
+      // A repeated link does not fire hashchange. Reset its filter as on a fresh visit.
+      if (link.hash === location.hash) {
+        event.preventDefault();
+        selectLinkedDomain();
+      }
     });
   });
   window.addEventListener('hashchange', selectLinkedDomain);

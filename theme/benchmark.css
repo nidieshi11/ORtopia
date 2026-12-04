@@ -623,6 +623,11 @@ html[data-theme="ink"] .domain-heatmap {
   max-width: 100%; padding: .45rem .6rem; border-radius: .35rem; border: 1px solid var(--line);
   font: inherit; background: var(--surface); color: var(--ink);
 }
+.case-details { display: none; }
+.case-details.is-open { display: block; }
+/* Domain links can also open the pre-rendered rows without JavaScript. */
+.case-details:has(#case-list-title:target, tbody[data-domain]:target) { display: block; }
+.case-details:not(.is-open):has(tbody[data-domain]:target) tbody[data-domain]:not(:target) { display: none; }
 #case-list-title { margin-top: 2rem; scroll-margin-top: 1rem; }
 #problems .filter-tools { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: .6rem; }
 #problem-domain { margin-top: .35rem; }
