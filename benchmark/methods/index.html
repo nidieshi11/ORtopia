@@ -60,23 +60,13 @@
 <article id="modeling-test"><h4>一、数学建模</h4>
 <ol>
 <li>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
-<li>保存模型给出的决策变量、目标函数和约束条件。</li>
-<li>需要数值解时，把这份数学模型和实例数据交给大模型，让它按模型编写求解代码。运行代码，读取决策变量的取值和目标值。</li>
+<li>保存数学模型，包括优化方向、决策变量、目标函数和约束条件。</li>
 </ol>
-<details><summary>载入 P0012 的 Docker 镜像</summary>
-<p>启动支持 Linux 容器的 Docker。从<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>下载适合处理器架构的镜像文件和 <code>SHA256SUMS.txt</code>。核对文件的 SHA-256 后，在下载目录执行对应的一条命令。</p>
-<p>Intel / AMD 64 位</p>
-<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>Apple silicon / ARM64</p>
-<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-
-
+<details><summary>主容器如何提交建模题面</summary>
+<p>控制器读取无符号的问题描述文件，把题面正文作为用户消息，建模指令作为系统消息，要求模型返回一个描述完整数学模型的 JSON 对象。</p>
 </details>
-<details><summary>在 Docker 中运行 P0012 数学模型的求解代码</summary>
-<p>运行下面的命令读取 P0012 实例数据，将数据和已保存的数学模型一起交给大模型。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>让大模型按数学模型编写 <code>solve.py</code>，从第一个命令行参数读取实例，输出决策变量的取值和目标值。若脚本使用 Python 标准库，在脚本目录用 PowerShell 或 Bash 执行以下命令。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<details><summary>查看 P0012 的数学建模输出</summary>
+<p>打开本次运行中的 <code>runs/P0012/formulation.json</code>。<code>sense</code> 记录优化方向，<code>axes</code> 和 <code>symbols</code> 定义索引与符号，<code>formulas</code> 记录目标函数和约束。</p>
 </details>
 </article>
 <article id="solving-test"><h4>二、端到端求解</h4>
