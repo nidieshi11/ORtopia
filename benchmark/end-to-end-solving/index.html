@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="results.css?v=hard10-1">
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -70,5 +70,89 @@
         </tfoot>
       </table>
     </div>
+  </section>
+  <section id="hard-problems" aria-labelledby="hard-problems-title">
+    <h2 id="hard-problems-title">10 道完整原模型无法直接交给 Gurobi 的问题</h2>
+    <p>有些合同必须对所有可能的类型满足约束，有些策略必须覆盖无上限的队列或无限期库存决策。对这 10 道题，当前基准尚无可将完整原模型直接交给 Gurobi 求解的等价有限规划。</p>
+    <p id="hard-pass-rule">达标须同时满足两个条件：提交方案经核验可行，且相对最优性差距（gap）的已证上界严格小于 1%。四种方法使用相同的 30 个实例，小、中、大各 10 个。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="hard-problems-title">
+      <table class="scores model-scores hard-scores" aria-labelledby="hard-problems-title" aria-describedby="hard-pass-rule">
+        <colgroup><col class="model-col"><col class="rate-col"><col class="size-col" span="3"></colgroup>
+        <thead><tr><th scope="col">模型</th><th scope="col" class="rate-heading">达标率</th><th scope="col">小实例</th><th scope="col">中实例</th><th scope="col">大实例</th></tr></thead>
+        <tbody>
+          <tr data-method="agent"><th scope="row"><span class="model-identity"><img class="model-logo" src="../brands/openai.svg" alt="" width="40" height="40"><span class="model-label">Codex + GPT-6.2-sol</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:13.3333%"></span></span><span class="rate-value">13.33%<small>4 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="direct"><th scope="row"><span class="model-identity"><img class="model-logo" src="../brands/openai.svg" alt="" width="40" height="40"><span class="model-label">GPT-6.2-sol</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:13.3333%"></span></span><span class="rate-value">13.33%<small>4 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="gemini"><th scope="row"><span class="model-identity"><img class="model-logo" src="../brands/gemini.svg" alt="" width="40" height="40"><span class="model-label">Gemini 4 Neon</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:10.0000%"></span></span><span class="rate-value">10.00%<small>3 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="deepseek"><th scope="row"><span class="model-identity"><img class="model-logo" src="../brands/deepseek.svg" alt="" width="40" height="40"><span class="model-label">DeepSeek Flash</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:0.0000%"></span></span><span class="rate-value">0.00%<small>0 / 30</small></span></span></td>
+            <td>0<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>11 次达标覆盖 4 个不同实例。唯一达标的大实例是 P0472 / I003，GPT 直调和 Codex + GPT 均达到登记主合同目标的最优值 4.4896694346。</p>
+    <details class="protocol hard-detail"><summary>查看 10 道题的逐实例结果</summary>
+      <p>每格列出实例编号和达标方法。横线表示该实例没有方法达到认证门槛，其中也包括已经找到可行策略、但最优性界仍不够紧的情况。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="各题各规模实例的达标方法">
+        <table class="hard-instances" aria-label="30 个实例各自的达标方法"><thead><tr><th scope="col">问题</th><th scope="col">小实例</th><th scope="col">中实例</th><th scope="col">大实例</th></tr></thead><tbody>
+          <tr data-problem="P0472"><th scope="row"><a href="../../dataset/#/case/P0472">P0472</a> 信息获取与预测合同</th>
+            <td><span class="hard-id">I001</span>Codex + GPT、GPT、Gemini</td>
+            <td><span class="hard-id">I001</span>Codex + GPT、GPT、Gemini</td>
+            <td><span class="hard-id">I003</span>Codex + GPT、GPT</td>
+          </tr>
+          <tr data-problem="P0474"><th scope="row"><a href="../../dataset/#/case/P0474">P0474</a> 信息不对称下的销售代理佣金合同</th>
+            <td><span class="hard-id">I001</span>Codex + GPT、GPT、Gemini</td>
+            <td><span class="hard-id">I001</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0501"><th scope="row"><a href="../../dataset/#/case/P0501">P0501</a> 随机供需下的氢气库存与配送</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0504"><th scope="row"><a href="../../dataset/#/case/P0504">P0504</a> 随机加工网络调度</th>
+            <td><span class="hard-id">I001</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0505"><th scope="row"><a href="../../dataset/#/case/P0505">P0505</a> 两类客户与两台服务器调度</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0509"><th scope="row"><a href="../../dataset/#/case/P0509">P0509</a> 顾客自选服务时长的定价</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0510"><th scope="row"><a href="../../dataset/#/case/P0510">P0510</a> 长期筛选合同</th>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+          </tr>
+          <tr data-problem="P0511"><th scope="row"><a href="../../dataset/#/case/P0511">P0511</a> 设备维修激励合同</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0512"><th scope="row"><a href="../../dataset/#/case/P0512">P0512</a> 含暂停与重启的合同</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0519"><th scope="row"><a href="../../dataset/#/case/P0519">P0519</a> 带提前期的失销库存控制</th>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+          </tr>
+        </tbody></table>
+      </div>
+      <p class="note">本组从已复核的 12 道题中选取 10 道，保留一个已有达标解的大实例，剔除 P0486 和 P0491。P0472 按登记的主合同设置计分。相对 gap 的分母为候选目标值的绝对值。结果冻结于北京时间 2026 年 12 月 4 日 14:43。</p>
+    </details>
   </section>
 </main></body></html>

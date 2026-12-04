@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../../theme/analytics.css">
 <script defer src="../../../analytics-consent.js"></script>
 <script defer src="../../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css">
+  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css?v=hard10-1">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -70,5 +70,89 @@
         </tfoot>
       </table>
     </div>
+  </section>
+  <section id="hard-problems" aria-labelledby="hard-problems-title">
+    <h2 id="hard-problems-title">Solving 10 problems beyond direct Gurobi formulations</h2>
+    <p>Some of these problems require a contract to hold for every possible type. Others require a policy for an unbounded queue or inventory decisions over an infinite horizon. The benchmark has no finite formulation that Gurobi can solve directly for the full original model in these ten cases.</p>
+    <p id="hard-pass-rule">A run passes when its solution is verified feasible and the certified upper bound on its relative optimality gap is strictly below 1%. Each method was evaluated on the same 30 instances, ten at each size.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="hard-problems-title">
+      <table class="scores model-scores hard-scores" aria-labelledby="hard-problems-title" aria-describedby="hard-pass-rule">
+        <colgroup><col class="model-col"><col class="rate-col"><col class="size-col" span="3"></colgroup>
+        <thead><tr><th scope="col">Model</th><th scope="col" class="rate-heading">Pass rate</th><th scope="col" aria-label="Small"><span class="hard-size-full">Small</span><abbr class="hard-size-short" title="Small">Sm.</abbr></th><th scope="col" aria-label="Medium"><span class="hard-size-full">Medium</span><abbr class="hard-size-short" title="Medium">Med.</abbr></th><th scope="col" aria-label="Large"><span class="hard-size-full">Large</span><abbr class="hard-size-short" title="Large">Lg.</abbr></th></tr></thead>
+        <tbody>
+          <tr data-method="agent"><th scope="row"><span class="model-identity"><img class="model-logo" src="../../../benchmark/brands/openai.svg" alt="" width="40" height="40"><span class="model-label">Codex + GPT-6.2-sol</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:13.3333%"></span></span><span class="rate-value">13.33%<small>4 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="direct"><th scope="row"><span class="model-identity"><img class="model-logo" src="../../../benchmark/brands/openai.svg" alt="" width="40" height="40"><span class="model-label">GPT-6.2-sol</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:13.3333%"></span></span><span class="rate-value">13.33%<small>4 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="gemini"><th scope="row"><span class="model-identity"><img class="model-logo" src="../../../benchmark/brands/gemini.svg" alt="" width="40" height="40"><span class="model-label">Gemini 4 Neon</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:10.0000%"></span></span><span class="rate-value">10.00%<small>3 / 30</small></span></span></td>
+            <td>2<span class="hard-denom"> / 10</span></td><td>1<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td></tr>
+          <tr data-method="deepseek"><th scope="row"><span class="model-identity"><img class="model-logo" src="../../../benchmark/brands/deepseek.svg" alt="" width="40" height="40"><span class="model-label">DeepSeek Flash</span></span></th>
+            <td><span class="rate-cell"><span class="rate-track" aria-hidden="true"><span class="rate-fill" style="width:0.0000%"></span></span><span class="rate-value">0.00%<small>0 / 30</small></span></span></td>
+            <td>0<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td><td>0<span class="hard-denom"> / 10</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 11 passing runs cover four distinct instances. Both GPT setups solved the same large instance, P0472 / I003, reaching the registered contract objective of 4.4896694346.</p>
+    <details class="protocol hard-detail"><summary>Results for each problem and instance</summary>
+      <p>Each cell lists the instance ID and the methods that passed. A dash means no method met the certified threshold. A feasible policy with an inconclusive bound can also receive this result.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Passing methods by problem and instance size">
+        <table class="hard-instances" aria-label="Passing methods for all 30 instances"><thead><tr><th scope="col">Problem</th><th scope="col" aria-label="Small"><span class="hard-size-full">Small</span><abbr class="hard-size-short" title="Small">Sm.</abbr></th><th scope="col" aria-label="Medium"><span class="hard-size-full">Medium</span><abbr class="hard-size-short" title="Medium">Med.</abbr></th><th scope="col" aria-label="Large"><span class="hard-size-full">Large</span><abbr class="hard-size-short" title="Large">Lg.</abbr></th></tr></thead><tbody>
+          <tr data-problem="P0472"><th scope="row"><a href="../../dataset/#/case/P0472">P0472</a> Information acquisition and forecast-based contracts</th>
+            <td><span class="hard-id">I001</span>Codex + GPT, GPT, Gemini</td>
+            <td><span class="hard-id">I001</span>Codex + GPT, GPT, Gemini</td>
+            <td><span class="hard-id">I003</span>Codex + GPT, GPT</td>
+          </tr>
+          <tr data-problem="P0474"><th scope="row"><a href="../../dataset/#/case/P0474">P0474</a> Sales agency contracts under asymmetric information</th>
+            <td><span class="hard-id">I001</span>Codex + GPT, GPT, Gemini</td>
+            <td><span class="hard-id">I001</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0501"><th scope="row"><a href="../../dataset/#/case/P0501">P0501</a> Hydrogen inventory and distribution under uncertain supply and demand</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0504"><th scope="row"><a href="../../dataset/#/case/P0504">P0504</a> Scheduling a stochastic processing network</th>
+            <td><span class="hard-id">I001</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0505"><th scope="row"><a href="../../dataset/#/case/P0505">P0505</a> Scheduling two customer classes on two servers</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0509"><th scope="row"><a href="../../dataset/#/case/P0509">P0509</a> Pricing when customers choose their service times</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0510"><th scope="row"><a href="../../dataset/#/case/P0510">P0510</a> Long-term screening contracts</th>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+          </tr>
+          <tr data-problem="P0511"><th scope="row"><a href="../../dataset/#/case/P0511">P0511</a> Incentive contracts for equipment maintenance</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0512"><th scope="row"><a href="../../dataset/#/case/P0512">P0512</a> Contracts with suspension and restart</th>
+            <td><span class="hard-id">I003</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I003</span>—</td>
+          </tr>
+          <tr data-problem="P0519"><th scope="row"><a href="../../dataset/#/case/P0519">P0519</a> Lost-sales inventory control with lead times</th>
+            <td><span class="hard-id">I002</span>—</td>
+            <td><span class="hard-id">I004</span>—</td>
+            <td><span class="hard-id">I002</span>—</td>
+          </tr>
+        </tbody></table>
+      </div>
+      <p class="note">The ten problems were selected after reviewing twelve, retaining one large instance with a certified pass. P0486 and P0491 were excluded. P0472 is scored on its registered primary contract setting. The relative gap uses the absolute candidate objective as the denominator. Results were frozen on 4 December 2026 at 14:43 China Standard Time.</p>
+    </details>
   </section>
 </main></body></html>

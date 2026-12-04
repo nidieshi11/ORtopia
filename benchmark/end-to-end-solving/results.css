@@ -117,3 +117,36 @@
   .real-solve-summary .model-identity { gap: .45rem; }
   .real-solve-summary thead th, .real-solve-summary tbody th, .real-solve-summary tbody td { padding-inline: .55rem; }
 }
+
+/* Per-size certified pass counts for the ten hard problems. */
+#hard-problems { border-top: 1px solid var(--line); }
+.hard-scores .model-col { width: 31%; }
+.hard-scores .rate-col { width: 33%; }
+.hard-scores .size-col { width: 12%; }
+.hard-scores .rate-value small { margin-top: .12rem; }
+.hard-denom { color: var(--muted); font: .8rem var(--sans); white-space: nowrap; }
+.hard-instances { table-layout: fixed; }
+.hard-instances thead th:first-child { width: 40%; }
+.hard-instances tbody th, .hard-instances tbody td { vertical-align: top; line-height: 1.45; }
+.hard-instances tbody th a { display: block; font-size: .83rem; }
+.hard-id { display: block; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.hard-detail summary { font-weight: 600; }
+@media (max-width: 42rem) {
+  .hard-scores .model-col { width: 35%; }
+  .hard-scores .rate-col { width: 24.5%; }
+  .hard-scores .size-col { width: 13.5%; }
+  .hard-scores thead th, .hard-scores tbody td, .hard-scores tbody th { padding-inline: .25rem; }
+  .hard-scores thead th { font-size: .78rem; }
+  .hard-scores .model-identity { gap: .3rem; }
+  .hard-scores .model-label { font-size: .85rem; }
+  .hard-scores .rate-value small { display: inline-block; margin-inline-start: .25rem; font-size: .72rem; }
+  .hard-denom { display: none; }
+  .hard-instances thead th:first-child { width: 37%; }
+  .hard-instances { font-size: .85rem; overflow-wrap: anywhere; }
+}
+
+.hard-size-short { display: none; }
+@media (max-width: 28rem) {
+  #hard-problems .hard-size-full { display: none; }
+  #hard-problems .hard-size-short { display: inline; white-space: nowrap; text-decoration: none; }
+}
