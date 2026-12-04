@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../../theme/analytics.css">
 <script defer src="../../../analytics-consent.js"></script>
 <script defer src="../../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<link rel="stylesheet" href="../../../benchmark/local-eval.css?v=2"><script defer src="../../../benchmark/local-eval.js?v=1"></script>
+<link rel="stylesheet" href="../../../benchmark/local-eval.css?v=3"><script defer src="../../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -27,7 +27,34 @@
 <main class="wrap" id="content">
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h1 id="eval-title">Methods and local evaluation</h1>
-<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>All models receive the same business problem without formulas or a reference model.</p></article><article><h3>End-to-end solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
+<div class="eval-methods">
+  <article>
+    <h3>Mathematical modeling</h3>
+    <dl>
+      <dt>Input</dt>
+      <dd>A business problem written in plain language, with no mathematical notation, formulas, or reference formulation.</dd>
+      <dt>Capability assessed</dt>
+      <dd>How well the model translates business goals and rules into a mathematical optimization model.</dd>
+      <dt>Output</dt>
+      <dd>An optimization model specifying the decision variables and their domains, the objective function, and the constraints.</dd>
+      <dt>Scoring</dt>
+      <dd>Lean assists in verifying that the submitted model is a valid reformulation. Verification checks feasibility, objective values, and whether each optimum of the reformulation yields an optimal decision for the original problem. A verified reformulation scores 1. All other submissions score 0.</dd>
+    </dl>
+  </article>
+  <article>
+    <h3>End-to-end solving</h3>
+    <dl>
+      <dt>Input</dt>
+      <dd>A problem statement in plain language, numerical data for one instance, and the required solution format.</dd>
+      <dt>Capability assessed</dt>
+      <dd>How well the model turns a problem statement and instance data into a feasible solution that meets the objective threshold.</dd>
+      <dt>Output</dt>
+      <dd>A solution in the required format giving concrete values for the decisions. The model can produce the solution directly or generate and run solver code to obtain it.</dd>
+      <dt>Scoring</dt>
+      <dd>The checker verifies every constraint and independently recomputes the objective. Infeasible solutions fail. A feasible solution passes if it matches or improves on the reference value. A worse value passes only if the reference is nonzero and the shortfall divided by the absolute reference value is strictly below 1%.</dd>
+    </dl>
+  </article>
+</div>
 <div class="eval-download"><h3>Run one example on your computer</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<link rel="stylesheet" href="../../benchmark/local-eval.css?v=2"><script defer src="../../benchmark/local-eval.js?v=1"></script>
+<link rel="stylesheet" href="../../benchmark/local-eval.css?v=3"><script defer src="../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -27,7 +27,34 @@
 <main class="wrap" id="content">
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h1 id="eval-title">实验方法与本地运行</h1>
-<div class="eval-methods"><article><h3>数学建模</h3><p>各模型使用相同的业务题面，题面不提供公式或参考模型。</p></article><article><h3>端到端求解</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
+<div class="eval-methods">
+  <article>
+    <h3>数学建模</h3>
+    <dl>
+      <dt>输入</dt>
+      <dd>用自然语言描述的业务问题，题面不含数学符号、公式或参考模型。</dd>
+      <dt>评测对象</dt>
+      <dd>大模型将业务目标和规则转化为数学优化模型的能力。</dd>
+      <dt>输出</dt>
+      <dd>一个数学优化模型，写明决策变量及其取值范围、目标函数和约束条件。</dd>
+      <dt>评分</dt>
+      <dd>借助 Lean 验证提交的模型是否构成原问题的有效重构。核验可行性和目标值，并检查能否从重构模型的任一最优解还原原问题的最优方案。通过验证计 1 分，否则计 0 分。</dd>
+    </dl>
+  </article>
+  <article>
+    <h3>端到端求解</h3>
+    <dl>
+      <dt>输入</dt>
+      <dd>自然语言问题描述、一个具体实例的数值数据，以及解的提交格式。</dd>
+      <dt>评测对象</dt>
+      <dd>大模型从问题描述和数据出发，生成满足约束且目标值达标的具体方案的能力。</dd>
+      <dt>输出</dt>
+      <dd>按指定格式提交的实例解，列出各项决策的具体取值。模型可以直接给出该解，也可以编写并运行求解代码得到它。</dd>
+      <dt>评分</dt>
+      <dd>检查器先验证解是否满足全部约束，再独立计算目标值。不可行解不通过。对可行解，达到或优于参考值即通过。若目标值较差，只有在参考值非零且差额除以参考值绝对值严格小于 1% 时才通过。</dd>
+    </dl>
+  </article>
+</div>
 <div class="eval-download"><h3>在自己的电脑上跑一个示例</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 手术室与恢复室排程。镜像仅附这个实例及其参考目标值。安装并启动 Docker 后，在终端复制运行下面两条命令，运行阶段可以断网。</p>
