@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<link rel="stylesheet" href="../../benchmark/local-eval.css?v=4"><script defer src="../../benchmark/local-eval.js?v=1"></script>
+<link rel="stylesheet" href="../../benchmark/local-eval.css?v=5"><script defer src="../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -27,9 +27,10 @@
 <main class="wrap" id="content">
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h1 id="eval-title">实验方法与本地运行</h1>
+<p>数学建模和端到端求解是两项独立测试，分别提交、分别评分。</p>
 <div class="eval-methods">
   <article>
-    <h3>数学建模</h3>
+    <h3><a href="#modeling-test">数学建模</a></h3>
     <dl>
       <dt>输入</dt>
       <dd>无符号的问题描述</dd>
@@ -42,7 +43,7 @@
     </dl>
   </article>
   <article>
-    <h3>端到端求解</h3>
+    <h3><a href="#solving-test">端到端求解</a></h3>
     <dl>
       <dt>输入</dt>
       <dd>有符号的问题描述，数据实例</dd>
@@ -56,25 +57,30 @@
   </article>
 </div>
 <div class="eval-download eval-guide" id="docker-guide">
-<h3>用 Docker 运行数学建模与端到端求解</h3>
-<p>以 P0012 手术室与恢复室排程的 <code>small/I001</code> 为例。镜像内含一个数值实例和一个确定性求解器。评测自己的大模型时，在模型端生成数学模型或求解代码，再按以下步骤核验。</p>
-<h4>1. 准备镜像并运行完整示例</h4>
+<h3>两项测试的操作指南</h3>
+<details><summary>准备 Docker 示例环境（P0012）</summary>
 <p>启动支持 Linux 容器的 Docker。从<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>下载适合处理器架构的镜像文件和 <code>SHA256SUMS.txt</code>。核对文件的 SHA-256 后，在下载目录执行对应的一条命令。</p>
 <p>Intel / AMD 64 位</p>
-<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 <p>Apple silicon / ARM64</p>
-<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<p>载入后执行以下命令，离线运行建模对照、求解和评分。输出分为 <code>modeling</code> 和 <code>solving</code> 两部分。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<h4>2. 数学建模：生成模型并核验重构</h4>
-<p>把无符号的问题描述文件给大模型，让它输出数学模型。</p>
-<p>镜像内置两种写法：一种分别设置手术和恢复开始时间，另一种只设置手术开始时间，用「手术开始时间 + 手术时长」还原恢复开始时间。运行下面的命令对照这两种写法。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<p>输出中 <code>explicit_feasible_schedules</code> 和 <code>reduced_feasible_schedules</code> 均应为 <code>252</code>，<code>same_schedules_and_costs</code> 应为 <code>true</code>。这表示两种模型在该实例上的全部可行排程及其成本一致。</p>
-<details><summary>用 Lean 验证重构，或核验自己的候选模型</summary>
-<p>镜像 1.0.0 的 <code>modeling</code> 命令只检查内置的模型对。正式核验自己的候选模型时，在镜像外将参考模型与候选模型分别形式化，用 Lean 证明对所有合法输入，两边的可行方案可以双向转换且目标值保持一致。</p>
-<p>下面是消去恢复开始时间的证明。<code>allowed</code> 表示其余排程约束，<code>cost</code> 表示成本。它验证仅代入恢复开始时间且保留其余约束和成本的重构。其他候选模型需要按其实际公式另行证明。</p>
-<p>将以下代码保存为 <code>P0012.lean</code>。</p>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>下文两项测试可分别操作。要在同一次运行中查看两个内置示例的输出，可执行：</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+</details>
+<article id="modeling-test">
+<h4>测试一 · 数学建模</h4>
+<ol>
+<li><strong>提供题面。</strong>把无符号的问题描述文件给大模型，让它输出数学模型。参考模型留给评测人员，用于后续验证。</li>
+<li><strong>保存提交。</strong>保存大模型给出的决策变量及其取值范围、目标函数和约束条件，以这份原始模型作为评测对象。</li>
+<li><strong>用 Lean 验证有效重构。</strong>分别形式化参考模型和候选模型。在相同的合法输入下，核验两边的可行方案能否双向转换，并保持目标值。候选模型通过验证计 1 分，未通过验证计 0 分。</li>
+</ol>
+<details><summary>P0012 建模示例：比较两种表述</summary>
+<p>参考模型分别设置手术和恢复开始时间。另一种表述只设置手术开始时间，并用「手术开始时间 + 手术时长」还原恢复开始时间。</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>在 <code>small/I001</code> 上，两种表述各产生 252 个可行排程，且对应成本相同。输出为 <code>same_schedules_and_costs: true</code>。镜像 1.0.0 的这条命令只对照内置模型和固定实例。</p>
+</details>
+<details><summary>P0012 建模示例：运行 Lean 证明</summary>
+<p>针对上例，在 Lean 中保留其余约束 <code>allowed</code> 和目标函数 <code>cost</code>，验证消去恢复开始时间前后可行排程与成本的对应关系。将下列证明保存为 <code>P0012.lean</code>。</p>
 <div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
     (start duration : Patient → Nat)
     (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
@@ -93,29 +99,35 @@
       exact immediate p
     exact reconstruct ▸ And.intro feasible sameCost
   · intro reduced
-    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<p>在装有 <a href="https://lean-lang.org/install/">Lean 4</a> 的终端进入文件所在目录并执行。示例已用 Lean 4.8.0 验证，通过时退出码为 0。</p>
-<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>在镜像外安装 <a href="https://lean-lang.org/install/">Lean 4</a>，进入文件所在目录并运行。此证明已用 Lean 4.8.0 核验。评测其他候选模型时，应按候选模型实际提交的公式编写并检查对应证明。</p>
+<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 </details>
-<h4>3. 端到端求解：从实例生成排程</h4>
-<p>给求解模型的有符号题面可写为：患者 i 的手术和恢复开始时间分别为 <code>sᵢ</code> 和 <code>rᵢ</code>，手术时长为 <code>dᵢ</code>，要求 <code>rᵢ = sᵢ + dᵢ</code>。开始时间取非负整数，同一房间的操作不得重叠，各阶段须在 <code>K</code> 前或恰好在 <code>K</code> 时完成。若某房间最后一次使用的结束时间为 <code>E</code>，则其加班时段数为 <code>max(0, E − T)</code>。最小化固定成本与按时段计算的加班成本之和。</p>
-<p>第一条命令显示该题的数值实例，包括患者时长、常规工作时限 <code>T</code>、规划期上限 <code>K</code> 和成本参数。第二条运行内置求解器，输出该实例的 JSON 排程。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<h4>4. 独立评分并读取求解值</h4>
-<p>将求解器的标准输出传给评分器。<code>-i</code> 允许容器接收输入，<code>grade -</code> 从标准输入读取提交的排程。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<p>评分器检查每位患者的两阶段操作、房间冲突、立即转运和时间边界，再独立计算目标值。内置解应返回 <code>feasible: true</code>、<code>objective: "15.7862561634268304"</code>、<code>relative_gap: "0"</code> 和 <code>quality_pass: true</code>。退出码 0 表示通过，1 表示可行但未达到目标阈值，2 表示提交格式错误或排程不可行。</p>
-<h4>5. 提交自己的求解结果</h4>
-<p>将第 3 步的有符号题面、实例数据和下面的提交格式交给待测模型，请它编写 <code>solve.py</code>。脚本从第一个命令行参数读取实例文件，只向标准输出写入 JSON 排程。下面的命令适用于使用 Python 标准库的代码。</p>
+</article>
+<article id="solving-test">
+<h4>测试二 · 端到端求解</h4>
+<ol>
+<li><strong>提供题面和实例。</strong>把有符号的问题描述文件和该题的数值实例给大模型，要求它编写求解代码，并运行代码得到该实例的求解值。</li>
+<li><strong>保存提交。</strong>保存求解代码和求解值。将代码生成的具体决策按该题的提交格式写入文件，供评分器检查。</li>
+<li><strong>检查可行性与 Gap。</strong>评分器逐项检查约束，并根据提交的决策重新计算目标值，与同一实例的参考值比较。可行且 Gap 严格小于 1% 才达标。达到或优于参考值的可行解直接通过。</li>
+</ol>
 <p id="gurobi-license">如果求解代码使用 Gurobi，需在求解容器中安装 Gurobi，并配置支持容器使用的有效许可证。使用 <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS 许可证</a>时，求解容器须能联网访问 Gurobi 许可服务。</p>
-<p>顶层字段为 <code>problem</code>（取值 <code>P0012</code>）、<code>instance_sha256</code>（实例文件原始字节的 SHA-256）和 <code>operations</code>。每位患者各提交一次手术和一次恢复。每条记录含 <code>patient_id</code>、<code>stage</code>、<code>room_id</code> 和整数 <code>start_slot</code>。手术使用 <code>OR</code> 和 <code>OR_1</code>，恢复使用 <code>PACU</code> 和 <code>PACU_1</code>。</p>
-<p>在保存 <code>solve.py</code> 的目录中用 PowerShell 或 Bash 运行下面的命令。第一个容器执行模型生成的代码，第二个容器为它返回的排程评分。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount &quot;type=bind,source=${PWD},target=/work,readonly&quot; --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
-<details><summary>已有 submission.json 时只运行评分</summary>
-<p>将排程保存为 UTF-8 编码的 <code>submission.json</code>，在该文件所在目录执行。需要第三方求解库时，也可在自己的求解环境中生成这个文件，再用 Docker 评分。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount &quot;type=bind,source=${PWD},target=/work,readonly&quot; ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade /work/submission.json</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+<details><summary>P0012 求解示例：读取实例、求解并评分</summary>
+<p>第一条命令显示实例的患者时长、工作时限和成本参数。第二条运行内置求解器，输出排程 JSON。</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>下面的命令将排程传给独立评分器。示例结果为 <code>feasible: true</code>、<code>objective: "15.7862561634268304"</code>、<code>relative_gap: "0"</code>、<code>quality_pass: true</code>。</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 </details>
+<details><summary>P0012 求解示例：评测大模型生成的代码</summary>
+<p>让模型将代码保存为 <code>solve.py</code>，从第一个命令行参数读取实例文件，向标准输出写入 JSON 排程。提交包含 <code>problem</code>（取值 <code>P0012</code>）、<code>instance_sha256</code>（实例文件原始字节的 SHA-256）和 <code>operations</code>。每位患者各有一条手术记录和一条恢复记录，每条含 <code>patient_id</code>、<code>stage</code>、<code>room_id</code> 和整数 <code>start_slot</code>。手术使用 <code>OR / OR_1</code>，恢复使用 <code>PACU / PACU_1</code>。</p>
+<p>若代码仅使用 Python 标准库，在文件所在目录用 PowerShell 或 Bash 执行：</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>若代码需要 Gurobi 等第三方库，在配置好依赖的求解环境中运行，并将排程保存为 UTF-8 编码的 <code>submission.json</code>。在该文件所在目录执行：</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade /work/submission.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>评分器退出码 0 表示通过，1 表示可行但未达到质量阈值，2 表示提交格式错误或不可行。</p>
+</details>
+</article>
 <p><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">查看此版本的评测程序与提交格式</a></p>
 </div></section>
 </main></body></html>
