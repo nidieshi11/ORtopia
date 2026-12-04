@@ -224,6 +224,7 @@
   function renderDomainModelRanking(domains, models) {
     const chart = section.querySelector('#domain-model-ranking .rank-landscape');
     if (!chart) return;
+    const iconTemplate = chart.querySelector('.rank-domain-image');
     const rows = document.createDocumentFragment();
     for (const { id, label, total, passes } of domains) {
       const row = document.createElement('div');
@@ -231,7 +232,11 @@
       row.dataset.domain = id;
       const heading = document.createElement('h3');
       heading.id = 'rank-' + id;
-      heading.append(domainLink(id, label));
+      const icon = iconTemplate.cloneNode(true);
+      icon.querySelector('use').setAttribute('href', '../dataset/domain-icons.svg#domain-' + id);
+      const link = domainLink(id, '');
+      link.append(icon, barPart('rank-domain-name', label));
+      heading.append(link);
       const list = document.createElement('ol');
       list.setAttribute('aria-labelledby', heading.id);
       const ordered = models.map(({ identity }, i) => ({ identity, passed: passes[i] }))
@@ -244,8 +249,8 @@
         item.value = rank;
         const score = barPart('rank-score', '');
         const rate = barPart('rank-rate', percent.toFixed(2) + '%');
-        rate.title = passed + '/' + total;
-        score.append(barPart('rank-place', '#' + rank), rate);
+        const count = barPart('rank-count', passed + '/' + total);
+        score.append(barPart('rank-place', '#' + rank), count, rate);
         const track = barPart('rank-track', '');
         track.setAttribute('aria-hidden', 'true');
         const fill = barPart('rank-fill', '');
