@@ -268,13 +268,9 @@
 
 
   // Use integer counts to compare rates before rounding the labels.
-  function renderJointHeatmap(domains, models) {
+  function renderModelHeatmap(domains, models) {
     const table = section.querySelector('.domain-heatmap');
     const head = document.createElement('tr');
-    const corner = document.createElement('th');
-    corner.scope = 'col';
-    corner.textContent = english ? 'Domain' : '领域';
-    head.append(corner);
     for (const { identity } of models) {
       const th = document.createElement('th');
       th.scope = 'col';
@@ -285,24 +281,22 @@
     }
     table.tHead.replaceChildren(head);
 
-    const pairs = domains.flatMap(d => d.passes.map(passed => ({ passed, total: d.total })));
-    const byAverage = [...domains].sort((a, b) => b.sum * a.total - a.sum * b.total);
+    const ranked = models.map((_, index) =>
+      domains.map(({ id, label, total, passes }) => ({
+        id, label, total, passed: passes[index]
+      })).sort((a, b) => b.passed * a.total - a.passed * b.total)
+    );
     const body = document.createDocumentFragment();
-    for (const { id, label, total, passes } of byAverage) {
+    for (let i = 0; i < domains.length; i++) {
       const row = document.createElement('tr');
-      row.dataset.domain = id;
-      const name = document.createElement('th');
-      name.scope = 'row';
-      name.append(domainLink(id, label));
-      row.append(name);
-      for (const passed of passes) {
-        const rank = 1 + pairs.filter(other => other.passed * total > passed * other.total).length;
-        const rate = (100 * passed / total).toFixed(1) + '%';
+      for (const column of ranked) {
+        const { id, label, passed, total } = column[i];
         const cell = document.createElement('td');
-        cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
         const link = domainLink(id, '');
+        const rate = 100 * passed / total;
+        cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
         link.title = passed + '/' + total;
-        link.append(barPart('heat-rate', rate), barPart('heat-rank', '#' + rank));
+        link.append(barPart('heat-domain', label), barPart('heat-rate', rate.toFixed(1) + '%'));
         cell.append(link);
         row.append(cell);
       }
@@ -427,7 +421,7 @@
     if (!domains.length) return;
     const hardestFirst = [...domains].sort((a, b) => a.sum * b.total - b.sum * a.total);
     renderDomainModelRanking(domains, models);
-    renderJointHeatmap(domains, models);
+    renderModelHeatmap(domains, models);
     renderDomainAverages(hardestFirst, models.length);
     renderModelCounts(hardestFirst, models);
     renderDifficultyByModel(domains, models);
