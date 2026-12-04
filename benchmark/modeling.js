@@ -144,9 +144,8 @@
     return part;
   }
 
-  function renderCoverage(domains) {
+  function renderCoverage(domains, largest) {
     const list = section.querySelector('.coverage-list');
-    const largest = Math.max(0, ...domains.map(domain => domain.total));
     const items = document.createDocumentFragment();
     for (const { id, label, total, covered } of domains) {
       const item = document.createElement('li');
@@ -169,6 +168,50 @@
       items.append(item);
     }
     list.replaceChildren(items);
+  }
+
+  function renderModelCounts(domains, models, largest) {
+    const table = section.querySelector('#domain-model-counts .model-counts-table');
+    if (!table) return;
+
+    const header = document.createElement('tr');
+    const domainHeading = document.createElement('th');
+    domainHeading.scope = 'col';
+    domainHeading.textContent = english ? 'Domain' : '领域';
+    header.append(domainHeading);
+    for (const { identity } of models) {
+      const heading = document.createElement('th');
+      heading.scope = 'col';
+      heading.append(identity.cloneNode(true));
+      header.append(heading);
+    }
+    table.tHead.replaceChildren(header);
+
+    const body = document.createDocumentFragment();
+    for (const { id, label, passes } of domains) {
+      const row = document.createElement('tr');
+      row.dataset.domain = id;
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.append(domainLink(id, label));
+      row.append(heading);
+
+      for (const passed of passes) {
+        const cell = document.createElement('td');
+        cell.dataset.count = passed;
+        const mark = barPart('count-mark', '');
+        const plot = barPart('count-plot', '');
+        plot.setAttribute('aria-hidden', 'true');
+        const fill = barPart('count-fill', '');
+        fill.style.width = (100 * passed / largest) + '%';
+        plot.append(fill);
+        mark.append(plot, barPart('count-value', passed));
+        cell.append(mark);
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.tBodies[0].replaceChildren(body);
   }
 
   function renderDomainCharts() {
@@ -194,7 +237,9 @@
       covered: rows.filter(entry => models.some(({ column }) => entry.valid[column])).length,
       passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
     }));
-    renderCoverage(domains);
+    const largest = Math.max(0, ...domains.map(domain => domain.total));
+    renderCoverage(domains, largest);
+    renderModelCounts(domains, models, largest);
     const cards = document.createDocumentFragment();
     models.forEach(({ identity, column, brand }, index) => {
       const card = template.content.firstElementChild.cloneNode(true);
