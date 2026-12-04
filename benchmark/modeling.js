@@ -339,30 +339,131 @@
     section.querySelector('#model-difficulty-cards').replaceChildren(cards);
   }
 
+  function svgElement(tag, attributes, text) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function radarLabelLines(label) {
+    const lines = [];
+    for (const word of label.split(/\s+/)) {
+      const last = lines.length - 1;
+      if (last >= 0 && lines[last].length + word.length < 22) lines[last] += ' ' + word;
+      else lines.push(word);
+    }
+    return lines;
+  }
+
+  function drawRadar(card, results, name) {
+    const radius = 116;
+    const axes = results.map((_, i) => {
+      const angle = 2 * Math.PI * i / results.length;
+      return { x: Math.sin(angle), y: -Math.cos(angle) };
+    });
+    // The same axes and scale are used on every card, regardless of the scores.
+    const points = rates => axes.map(({ x, y }, i) =>
+      (x * radius * rates[i]).toFixed(3) + ',' + (y * radius * rates[i]).toFixed(3)
+    ).join(' ');
+    const chart = svgElement('svg', { class: 'radar-svg', viewBox: '-314 -177 628 354', role: 'group' });
+    const titleId = card.querySelector('h4').id + '-chart-title';
+    chart.setAttribute('aria-labelledby', titleId);
+    chart.append(svgElement('title', { id: titleId }, name + (english
+      ? ' — modeling pass rates by domain, from 0% to 100%'
+      : ' — 各领域建模通过率，范围 0% 至 100%')));
+    for (const { x, y } of axes) {
+      chart.append(svgElement('line', { class: 'radar-axis', x1: 0, y1: 0, x2: x * radius, y2: y * radius }));
+    }
+    for (const rate of [.25, .5, .75, 1]) {
+      chart.append(svgElement('polygon', { class: 'radar-ring', points: points(results.map(() => rate)) }));
+    }
+    chart.append(svgElement('polygon', { class: 'radar-area', points: points(results.map(r => r.rate)) }));
+
+    const key = card.querySelector('.radar-key');
+    results.forEach(({ id, label, passed, total, rate }, i) => {
+      const { x, y } = axes[i];
+      const percent = total ? (100 * rate).toFixed(1) + '%' : '—';
+      const count = passed + '/' + total;
+      const tooltip = label + ' · ' + count + ' · ' + percent;
+      const href = '#cases-' + id;
+      const link = svgElement('a', {
+        class: 'category-jump radar-label-link', href, 'data-domain': id, 'aria-label': tooltip
+      });
+      link.append(svgElement('title', {}, tooltip));
+      link.append(svgElement('circle', {
+        class: 'radar-point', 'data-domain': id, cx: x * radius * rate, cy: y * radius * rate, r: 2.7
+      }));
+
+      const centered = Math.abs(x) < .01;
+      const anchor = centered ? 'middle' : (x > 0 ? 'start' : 'end');
+      const labelX = centered ? 0 : 135 * x + Math.sign(x) * 5;
+      // Space side labels evenly so multi-line domain names have room near the poles.
+      const labelY = centered ? Math.sign(y) * 152 : 168 * Math.asin(y) / (Math.PI / 2);
+      const lines = radarLabelLines(label);
+      const text = svgElement('text', { class: 'radar-label', 'text-anchor': anchor });
+      const firstY = labelY + 4 - lines.length * 7;
+      lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
+      text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
+      link.append(text, svgElement('text', {
+        class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
+      }, i + 1));
+      chart.append(link);
+
+      const item = document.createElement('li');
+      item.dataset.domain = id;
+      const keyLink = document.createElement('a');
+      keyLink.className = 'category-jump';
+      keyLink.href = href;
+      for (const [className, value] of [['name', label], ['count', count], ['rate', percent]]) {
+        const part = document.createElement(className === 'rate' ? 'strong' : 'span');
+        part.className = 'radar-key-' + className;
+        part.textContent = value;
+        keyLink.append(part);
+      }
+      item.append(keyLink);
+      key.append(item);
+    });
+    card.querySelector('.model-radar-plot').append(chart);
+  }
+
+
+  function renderModelRadars(domains, models) {
+    const template = section.querySelector('#model-radar-template');
+    const cards = document.createDocumentFragment();
+    for (const [i, { identity }] of models.entries()) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      const heading = card.querySelector('h4');
+      heading.id = 'radar-model-' + i;
+      heading.append(identity.cloneNode(true));
+      card.dataset.series = i;
+      const name = identity.querySelector('.model-label').textContent;
+      const results = domains.map(({ id, label, total, passes }) => ({
+        id, label, total, passed: passes[i], rate: passes[i] / total
+      }));
+      drawRadar(card, results, name);
+      cards.append(card);
+    }
+    section.querySelector('#model-radar-grid').replaceChildren(cards);
+  }
+
   function renderRadar(domains, models) {
     const chart = section.querySelector('#difficulty-radar');
     const svg = chart.querySelector('.radar-plot');
-    const ns = svg.namespaceURI;
-    function mark(tag, attrs, text) {
-      const node = document.createElementNS(ns, tag);
-      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-      if (text !== undefined) node.textContent = text;
-      return node;
-    }
     function point(index, radius) {
       const angle = index * 2 * Math.PI / domains.length - Math.PI / 2;
       return [220 + radius * Math.cos(angle), 220 + radius * Math.sin(angle)].map(n => n.toFixed(2));
     }
     const layer = document.createDocumentFragment();
     for (const pct of [25, 50, 75, 100]) {
-      layer.append(mark('polygon', { class: 'radar-ring', points: domains.map((_, j) => point(j, 1.74 * pct).join(',')).join(' ') }));
+      layer.append(svgElement('polygon', { class: 'radar-ring', points: domains.map((_, j) => point(j, 1.74 * pct).join(',')).join(' ') }));
     }
     const keys = document.createDocumentFragment();
     domains.forEach(({ id, label }, i) => {
       const [x, y] = point(i, 174);
       const [lx, ly] = point(i, 198);
-      layer.append(mark('line', { class: 'radar-spoke', x1: 220, y1: 220, x2: x, y2: y }),
-        mark('text', {x: lx, y: ly, class: 'radar-index'}, i + 1));
+      layer.append(svgElement('line', { class: 'radar-spoke', x1: 220, y1: 220, x2: x, y2: y }),
+        svgElement('text', {x: lx, y: ly, class: 'radar-index'}, i + 1));
       const key = document.createElement('li');
       key.append(domainLink(id, label));
       keys.append(key);
@@ -370,28 +471,28 @@
     const legend = document.createDocumentFragment();
     models.forEach(({ identity }, i) => {
       const name = identity.querySelector('.model-label').textContent;
-      const series = mark('g', { class: 'radar-series', 'data-series': i });
-      series.append(mark('title', {}, name));
-      const positions = domains.map((d, j) => point(j, 174 * (d.total - d.passes[i]) / d.total));
-      series.append(mark('polygon', { points: positions.map(p => p.join(',')).join(' ') }));
+      const series = svgElement('g', { class: 'radar-series', 'data-series': i });
+      series.append(svgElement('title', {}, name));
+      const positions = domains.map((d, j) => point(j, 174 * d.passes[i] / d.total));
+      series.append(svgElement('polygon', { points: positions.map(p => p.join(',')).join(' ') }));
       positions.forEach(([cx, cy], j) => {
         const d = domains[j];
-        const invalid = d.total - d.passes[i];
-        const dot = mark('circle', {cx, cy, r: 2.4});
-        dot.append(mark('title', {}, name + ' · ' + d.label + ' · ' + invalid + '/' + d.total +
-          ' (' + (100 * invalid / d.total).toFixed(1) + '%)'));
+        const passed = d.passes[i];
+        const dot = svgElement('circle', {cx, cy, r: 2.4});
+        dot.append(svgElement('title', {}, name + ' · ' + d.label + ' · ' + passed + '/' + d.total +
+          ' (' + (100 * passed / d.total).toFixed(1) + '%)'));
         series.append(dot);
       });
       layer.append(series);
       const key = document.createElement('li');
       key.dataset.series = i;
-      const sample = mark('svg', {viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true'});
-      sample.append(mark('line', {x1: 0, y1: 5, x2: 32, y2: 5}));
+      const sample = svgElement('svg', {viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true'});
+      sample.append(svgElement('line', {x1: 0, y1: 5, x2: 32, y2: 5}));
       key.append(sample, document.createTextNode(name));
       legend.append(key);
     });
     for (const pct of [25, 50, 75, 100]) {
-      layer.append(mark('text', { x: 226, y: 220 - 1.74 * pct + 4, class: 'radar-scale' }, pct + '%'));
+      layer.append(svgElement('text', { x: 226, y: 220 - 1.74 * pct + 4, class: 'radar-scale' }, pct + '%'));
     }
     svg.querySelector('.radar-drawing').replaceChildren(layer);
     chart.querySelector('.radar-domains').replaceChildren(keys);
@@ -425,6 +526,7 @@
     renderDomainAverages(hardestFirst, models.length);
     renderModelCounts(hardestFirst, models);
     renderDifficultyByModel(domains, models);
+    renderModelRadars(domains, models);
     renderRadar(domains, models);
   }
 
