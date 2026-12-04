@@ -91,7 +91,6 @@ curl -fsSLo solver-kit.tar.gz https://ortopia.ai/benchmark/docker/quickstart/sol
 tar -xzf solver-kit.tar.gz &amp;&amp;
 cp problem-zh.txt problem.txt &amp;&amp;
 export HOST_UID="$(id -u)" HOST_GID="$(id -g)"</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
-<details open><summary>可选：先跑通内置示例</summary><p>运行工具包自带的求解器和检查器，可先确认示例能跑通。首次使用需要下载容器镜像，随后可离线运行。输出中的 <code>solving.feasible</code> 为 <code>true</code> 表示排程可行，<code>solving.quality_pass</code> 为 <code>true</code> 表示重新计算的成本达到参考值或相对差距小于 1%。这是内置求解器的成绩。</p><div class="eval-command"><pre><code>docker compose run --entrypoint python check-sample /work/sample/evaluate.py demo</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
 <details><summary>使用其他题目</summary><p>在 <a href="/dataset/?lang=zh#/domains">ORtopia 数据集</a>中选择一道题，切换到“有符号”，下载 <code>problem.txt</code>。可以使用我们提供的实例，也可以用实例生成器自行生成。用这两个文件替换工作文件夹中的 <code>problem.txt</code> 和 <code>instance.json</code>。</p></details></li>
 <li><strong>选择模型并生成求解代码</strong><p>任选一种方式。模型读取题面与实例，生成 Python 求解程序。</p>
 <details open><summary>在本机运行模型</summary><p>运行下面的命令。输入大模型名称。首次运行会下载所选模型。</p><div class="eval-command"><pre><code>docker compose run model --solver</code></pre><button type="button" aria-live="polite" hidden>复制</button></div></details>
