@@ -44,6 +44,28 @@
       .source-examples td { overflow-wrap: anywhere; }
     }
   </style>
+  <style>
+    #real-world-data > p { margin-top: .7rem; max-width: 76ch; }
+    #real-world-data h3 { margin-top: 1.75rem; }
+    .real-solve-summary { width: auto; min-width: min(100%, 33rem); }
+    .real-solve-summary td, .real-solve-summary th:not(:first-child) { text-align: right; }
+    .real-solve-matrix { width: 100%; }
+    .real-solve-matrix th, .real-solve-matrix td { vertical-align: top; }
+    .real-solve-matrix th:first-child { width: 27%; }
+    .real-solve-matrix td { width: 18.25%; }
+    .real-solve-matrix small { display: block; color: var(--muted); font-size: .83em; }
+    .real-solve-matrix .model-label { display: none; }
+    .real-solve-matrix .pass-mark { font-weight: 700; }
+    @media (max-width: 44rem) {
+      .real-solve-summary th, .real-solve-summary td { padding: .55rem .4rem; }
+      .real-solve-matrix, .real-solve-matrix tbody { display: block; }
+      .real-solve-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .real-solve-matrix tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-bottom: 1px solid var(--line); padding-block: .55rem; }
+      .real-solve-matrix tbody th, .real-solve-matrix td { width: auto; border: 0; padding: .35rem .4rem; }
+      .real-solve-matrix tbody th:first-child { width: auto; grid-column: 1 / -1; }
+      .real-solve-matrix .model-label { display: block; font-size: .82em; color: var(--muted); }
+    }
+  </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -465,9 +487,41 @@
     <div class="page-controls" hidden=""><p aria-live="polite" id="result-range"></p><div><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
   </section>
   <section id="real-world-data" aria-labelledby="real-world-data-title">
-    <h2 id="real-world-data-title">Real-world data sources</h2>
+    <h2 id="real-world-data-title">Solving results on real-world data</h2>
+    <p>A submission passes when its solution is feasible and its certified optimality gap is strictly below 1%. The counts cover the same ten instances in all four setups and include archived runs and exact-input follow-up tests.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="real-world-data-title">
-      <table class="source-examples" aria-labelledby="real-world-data-title">
+      <table class="real-solve-summary" aria-label="Feasible solutions and passes across ten instances">
+        <thead><tr><th scope="col">Model or agent setup</th><th scope="col">Feasible</th><th scope="col">Passed</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">DeepSeek Flash</th><td>7 / 10</td><td><strong>3 / 10</strong></td></tr>
+        <tr><th scope="row">Gemini 4 Neon</th><td>9 / 10</td><td><strong>4 / 10</strong></td></tr>
+        <tr><th scope="row">GPT‑6.2 Sol</th><td>8 / 10</td><td><strong>3 / 10</strong></td></tr>
+        <tr><th scope="row">GPT‑6.2 Sol + Codex</th><td>8 / 10</td><td><strong>3 / 10</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="real-solving-by-instance">Results by instance</h3>
+    <p>Percentages show the verified gap or its certified range. “Gap uncertified” means the solution is feasible and the available bounds leave the 1% threshold unresolved.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="real-solving-by-instance">
+      <table class="real-solve-matrix" role="table" aria-labelledby="real-solving-by-instance">
+        <thead><tr><th scope="col">Instance and problem</th><th scope="col">DeepSeek Flash</th><th scope="col">Gemini 4 Neon</th><th scope="col">GPT‑6.2 Sol</th><th scope="col">GPT‑6.2 Sol + Codex</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="../dataset/#/case/P0082">P0082-I011</a><small>Two-product inventory replenishment</small></th><td data-result="pass"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span class="pass-mark">Pass</span><small>≈0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span class="pass-mark">Pass</span><small>≈0%</small></td><td data-result="none"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>No submission</span></td><td data-result="none"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>No submission</span></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0092">P0092-I001</a><small>Rescheduling London Underground’s Victoria line</small></th><td data-result="infeasible"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Infeasible</span></td><td data-result="infeasible"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Infeasible</span></td><td data-result="infeasible"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Infeasible</span></td><td data-result="infeasible"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Infeasible</span></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0024">P0024-I003</a><small>Food basket planning for humanitarian aid</small></th><td data-result="pass"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span class="pass-mark">Pass</span><small>≈0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span class="pass-mark">Pass</span><small>≈0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span class="pass-mark">Pass</span><small>≈0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span class="pass-mark">Pass</span><small>≈0%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0029">P0029-I013</a><small>Task placement on a computing cluster</small></th><td data-result="infeasible"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Infeasible</span></td><td data-result="gap"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Gap ≥ 1%</span><small>9.51–12.06%</small></td><td data-result="gap"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Gap ≥ 1%</span><small>7.17–9.78%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Gap uncertified</span><small>≤2.81%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0036">P0036-I013</a><small>Electricity capacity planning in Portugal</small></th><td data-result="gap"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Gap ≥ 1%</span><small>21.98–26%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Gap uncertified</span><small>0.01–5.15%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Gap uncertified</span><small>≤5.14%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Gap uncertified</span><small>0–5.14%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0197">P0197-I019</a><small>Partitioning a network of Facebook news pages</small></th><td data-result="gap"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Gap ≥ 1%</span><small>33.67–58.18%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Gap uncertified</span><small>0.16–18.53%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Gap uncertified</span><small>0.15–18.51%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Gap uncertified</span><small>≤18.33%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0075">P0075-I017</a><small>Garment workshop scheduling · D69</small></th><td data-result="infeasible"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Infeasible</span></td><td data-result="gap"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Gap ≥ 1%</span><small>3.21–7.6%</small></td><td data-result="gap"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Gap ≥ 1%</span><small>4.26–8.6%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Gap uncertified</span><small>≤4.53%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0075">P0075-I018</a><small>Garment workshop scheduling · D55</small></th><td data-result="gap"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Gap ≥ 1%</span><small>19.98–21.52%</small></td><td data-result="gap"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span>Gap ≥ 1%</span><small>9.37–11.1%</small></td><td data-result="gap"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span>Gap ≥ 1%</span><small>4.8–6.62%</small></td><td data-result="open"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span>Gap uncertified</span><small>≤1.91%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0182">P0182-I012</a><small>Pharmaceutical delivery routing · Day 3</small></th><td data-result="gap"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span>Gap ≥ 1%</span><small>2.74–3.54%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span class="pass-mark">Pass</span><small>≤0.82%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span class="pass-mark">Pass</span><small>≤0.82%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span class="pass-mark">Pass</span><small>≤0.82%</small></td></tr>
+        <tr><th scope="row"><a href="../dataset/#/case/P0182">P0182-I014</a><small>Pharmaceutical delivery routing · Day 18</small></th><td data-result="pass"><span class="model-label" aria-hidden="true">DeepSeek Flash</span><span class="pass-mark">Pass</span><small>0.72%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">Gemini 4 Neon</span><span class="pass-mark">Pass</span><small>0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol</span><span class="pass-mark">Pass</span><small>0%</small></td><td data-result="pass"><span class="model-label" aria-hidden="true">GPT‑6.2 Sol + Codex</span><span class="pass-mark">Pass</span><small>0%</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="real-data-sources-title">Data sources</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="real-data-sources-title">
+      <table class="source-examples" aria-labelledby="real-data-sources-title">
         <thead><tr><th scope="col">Instance</th><th scope="col">Optimization problem</th><th scope="col">Data source</th></tr></thead>
         <tbody>
           <tr>
