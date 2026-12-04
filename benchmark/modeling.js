@@ -176,7 +176,7 @@
     if (summary) summary.textContent = coveredCount + ' / ' + problemCount;
   }
 
-  function renderModelCounts(domains, models, largest) {
+  function renderModelCounts(domains, models) {
     const table = section.querySelector('#domain-model-counts .model-counts-table');
     if (!table) return;
 
@@ -209,7 +209,7 @@
         const plot = barPart('count-plot', '');
         plot.setAttribute('aria-hidden', 'true');
         const fill = barPart('count-fill', '');
-        fill.style.width = (100 * passed / largest) + '%';
+        fill.style.width = (100 * passed / total) + '%';
         plot.append(fill);
         mark.append(plot, barPart('count-value', passed + '/' + total));
         cell.append(mark);
@@ -245,7 +245,7 @@
     }));
     const largest = Math.max(0, ...domains.map(domain => domain.total));
     renderCoverage(domains, largest);
-    renderModelCounts(domains, models, largest);
+    renderModelCounts(domains, models);
     const cards = document.createDocumentFragment();
     models.forEach(({ identity, column, brand }, index) => {
       const card = template.content.firstElementChild.cloneNode(true);
