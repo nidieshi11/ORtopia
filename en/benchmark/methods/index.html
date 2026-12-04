@@ -62,11 +62,34 @@
 <li>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</li>
 <li>Save the mathematical formulation, including the optimization direction, decision variables, objective function, and constraints.</li>
 </ol>
-<details><summary>How the main container submits the modeling task</summary>
-<p>The controller reads the problem description file without mathematical notation. It sends the statement as the user message and the modeling instructions as the system message, requesting one JSON object describing the complete mathematical formulation.</p>
+<details><summary>Submit the P0012 modeling task in Docker</summary>
+<p>Open the <a href="/en/dataset/#/case/P0012">P0012 problem page</a> and select <strong>Plain language</strong> under the problem description. Save that text as <code>P0012.md</code> in UTF-8 in a new directory on the Docker host. Open Bash in that directory and use Python 3.8 or later.</p>
+<div class="eval-command"><pre><code>base=https://ortopia.ai/benchmark/docker/modeling
+curl -fsSL --fail-early --remote-name-all "$base/{submit.py,client.py,prompt.txt}"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p class="eval-label">Choose a container (run one of the two options)</p>
+<p>On the configured ORtopia server, select the modeling client already installed in the main container.</p>
+<div class="eval-command"><pre><code>container=or-eval-10m
+client=/work/deepseek-model-only-226-20261201/client.py</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>On your own machine, load the P0012 image for your processor with <code>docker load -i IMAGE_FILE.tar</code>. Start a temporary container and copy in the same client. The image is on the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>.</p>
+<div class="eval-command"><pre><code>container=$(docker run --rm -d --network none --entrypoint sleep \
+  ghcr.io/nidieshi11/ortopia-eval:1.0.0 3600)
+client=/tmp/ortopia-client.py
+docker exec -i "$container" sh -c 'cat &gt; /tmp/ortopia-client.py' &lt; client.py</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p class="eval-label">Submit the statement from the host</p>
+<p>Run this in the same Bash session and enter your DeepSeek API key when prompted. The client uses the modeling instructions as the system message and the statement as the user message. The host sends both to DeepSeek and returns its reply to the container.</p>
+<div class="eval-command"><pre><code>work=$(mktemp -d "$PWD/P0012.XXXXXX")
+job=$(docker exec "$container" mktemp -d /tmp/P0012.XXXXXX)
+python3 submit.py P0012.md "$work/runs/P0012/formulation.json" \
+  docker exec -i "$container" python -IB "$client" "$job"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
 </details>
-<details><summary>View the mathematical modeling output for P0012</summary>
-<p>Open <code>runs/P0012/formulation.json</code> in the run output. The <code>sense</code> field gives the optimization direction, <code>axes</code> and <code>symbols</code> define the indices and symbols, and <code>formulas</code> contains the objective and constraints.</p>
+<details><summary>Read the P0012 mathematical model in the container</summary>
+<p>From the same host terminal, open a shell in the directory for this submission.</p>
+<div class="eval-command"><pre><code>docker exec -it -w "$job" "$container" sh</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>Inside the container, read the raw model reply and return to the host.</p>
+<div class="eval-command"><pre><code>cat response.txt
+exit</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>On the host, display the saved mathematical model. The <code>sense</code> field gives the optimization direction, <code>symbols</code> lists the model symbols, and <code>formulas</code> contains the objective and constraints.</p>
+<div class="eval-command"><pre><code>python3 -m json.tool "$work/runs/P0012/formulation.json"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
 </details>
 </article>
 <article id="solving-test"><h4>2. End-to-end solving</h4>

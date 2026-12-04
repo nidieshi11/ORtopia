@@ -62,11 +62,34 @@
 <li>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
 <li>保存数学模型，包括优化方向、决策变量、目标函数和约束条件。</li>
 </ol>
-<details><summary>主容器如何提交建模题面</summary>
-<p>控制器读取无符号的问题描述文件，把题面正文作为用户消息，建模指令作为系统消息，要求模型返回一个描述完整数学模型的 JSON 对象。</p>
+<details><summary>在容器中提交 P0012 数学建模任务</summary>
+<p>打开 <a href="/dataset/?lang=zh#/case/P0012">P0012 题目页</a>，在问题描述中选择「纯文字」。在宿主机新建目录，把这段题面保存为 UTF-8 文件 <code>P0012.md</code>。在该目录打开 Bash，使用 Python 3.8 或更高版本。</p>
+<div class="eval-command"><pre><code>base=https://ortopia.ai/benchmark/docker/modeling
+curl -fsSL --fail-early --remote-name-all "$base/{submit.py,client.py,prompt.txt}"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p class="eval-label">选择容器（执行其中一组）</p>
+<p>在已部署的 ORtopia 服务器上，使用主容器中的建模客户端。</p>
+<div class="eval-command"><pre><code>container=or-eval-10m
+client=/work/deepseek-model-only-226-20261201/client.py</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>在本机，用 <code>docker load -i 镜像文件名.tar</code> 载入与处理器匹配的 P0012 镜像，然后启动临时容器并写入同一份客户端。镜像见<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>。</p>
+<div class="eval-command"><pre><code>container=$(docker run --rm -d --network none --entrypoint sleep \
+  ghcr.io/nidieshi11/ortopia-eval:1.0.0 3600)
+client=/tmp/ortopia-client.py
+docker exec -i "$container" sh -c 'cat &gt; /tmp/ortopia-client.py' &lt; client.py</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p class="eval-label">从宿主机提交题面</p>
+<p>在同一 Bash 终端执行下面的命令，按提示输入自己的 DeepSeek API 密钥。容器将建模指令作为系统消息、题面作为用户消息交给宿主机。宿主机调用 DeepSeek，再将回复传回容器。</p>
+<div class="eval-command"><pre><code>work=$(mktemp -d "$PWD/P0012.XXXXXX")
+job=$(docker exec "$container" mktemp -d /tmp/P0012.XXXXXX)
+python3 submit.py P0012.md "$work/runs/P0012/formulation.json" \
+  docker exec -i "$container" python -IB "$client" "$job"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 </details>
-<details><summary>查看 P0012 的数学建模输出</summary>
-<p>打开本次运行中的 <code>runs/P0012/formulation.json</code>。<code>sense</code> 记录优化方向，<code>axes</code> 和 <code>symbols</code> 定义索引与符号，<code>formulas</code> 记录目标函数和约束。</p>
+<details><summary>在容器中查看 P0012 的数学模型</summary>
+<p>在刚才的宿主机终端，进入本次任务的容器目录。</p>
+<div class="eval-command"><pre><code>docker exec -it -w "$job" "$container" sh</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>在容器内，读取大模型的原始回复，然后返回宿主机。</p>
+<div class="eval-command"><pre><code>cat response.txt
+exit</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>在宿主机上，查看本次提交保存的数学模型。<code>sense</code> 给出优化方向，<code>symbols</code> 列出模型符号，<code>formulas</code> 包含目标函数和约束。</p>
+<div class="eval-command"><pre><code>python3 -m json.tool "$work/runs/P0012/formulation.json"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 </details>
 </article>
 <article id="solving-test"><h4>二、端到端求解</h4>
