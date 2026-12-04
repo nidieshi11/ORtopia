@@ -129,23 +129,6 @@
     next.disabled = first + pageSize >= matches;
   }
 
-  const companies = {
-    claude: ['Anthropic', 'anthropic.svg'], gemini: ['Google', 'google.svg'],
-    openai: ['OpenAI', 'openai.svg'], deepseek: ['DeepSeek', 'deepseek.svg']
-  };
-
-  function companyIdentity(original) {
-    const identity = original.cloneNode(true);
-    const logo = identity.querySelector('img');
-    const brand = logo?.getAttribute('src')?.split('/').pop().replace(/\.svg$/, '');
-    if (Object.hasOwn(companies, brand)) {
-      const [company, filename] = companies[brand];
-      logo.setAttribute('src', logo.getAttribute('src').replace(/[^/]+$/, filename));
-      logo.alt = company;
-    }
-    return { identity, brand };
-  }
-
   function domainLink(id, label) {
     const link = document.createElement('a');
     link.className = 'category-jump';
@@ -171,7 +154,11 @@
     for (const original of document.querySelectorAll('.model-scores tbody .model-identity')) {
       const name = original.querySelector('.model-label').textContent.trim();
       const column = columns.indexOf(normalize(name));
-      if (column !== -1) models.push({ name, column, ...companyIdentity(original) });
+      if (column === -1) continue;
+      const identity = original.cloneNode(true);
+      const path = identity.querySelector('img')?.getAttribute('src');
+      const brand = path?.split('/').pop().replace(/\.svg$/, '');
+      models.push({ column, identity, brand });
     }
     if (!models.length) return;
 

@@ -150,12 +150,13 @@ html[data-theme="ink"] .case-results {
   align-items: center;
   gap: .78rem;
 }
-.model-scores .model-logo {
+.model-identity .model-logo {
   box-sizing: border-box;
-  width: 2.5rem;
-  height: 2.5rem;
+  display: block;
+  width: 2rem;
+  height: 2rem;
   flex: none;
-  padding: .45rem;
+  padding: .3rem;
   border: 1px solid #d6cfc4;
   border-radius: .6rem;
   background: #fffdf9;
@@ -196,7 +197,7 @@ html[data-theme="ink"] .case-results {
   .model-scores th:first-child { min-width: 0; }
   .model-scores thead th { overflow-wrap: anywhere; }
   .model-scores .model-identity { gap: .4rem; }
-  .model-scores .model-logo { width: 1.72rem; height: 1.72rem; padding: .25rem; border-radius: .4rem; }
+  .model-identity .model-logo { width: 1.72rem; height: 1.72rem; padding: .25rem; border-radius: .4rem; }
   .model-scores .model-label { line-height: 1.35; }
   .model-scores .model-label small { font-size: .75rem; }
   .model-scores .rate-cell { flex-direction: column-reverse; align-items: stretch; gap: .35rem; }
@@ -400,27 +401,17 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   border-radius: .7rem;
   background: var(--surface);
 }
-.domain-chart[data-brand="claude"] { --model-color: #a34b32; }
-.domain-chart[data-brand="gemini"] { --model-color: #356b9f; }
+.domain-chart[data-brand="anthropic"] { --model-color: #a34b32; }
+.domain-chart[data-brand="google"] { --model-color: #356b9f; }
 .domain-chart[data-brand="deepseek"] { --model-color: #55599b; }
 html[data-theme="ink"] .domain-chart { --model-color: #91d7c2; }
-html[data-theme="ink"] .domain-chart[data-brand="claude"] { --model-color: #f1ab91; }
-html[data-theme="ink"] .domain-chart[data-brand="gemini"] { --model-color: #94c8f6; }
+html[data-theme="ink"] .domain-chart[data-brand="anthropic"] { --model-color: #f1ab91; }
+html[data-theme="ink"] .domain-chart[data-brand="google"] { --model-color: #94c8f6; }
 html[data-theme="ink"] .domain-chart[data-brand="deepseek"] { --model-color: #bab5fc; }
 
 .domain-chart header { padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
 .domain-chart h4 { margin: 0; font: 650 1.08rem/1.3 var(--sans); }
 .domain-chart .model-identity { display: flex; align-items: center; gap: .6rem; }
-.domain-chart .model-logo, .domain-heatmap .model-logo {
-  display: block;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  padding: .25rem;
-  border-radius: .45rem;
-  object-fit: contain;
-}
-html[data-theme="ink"] :is(.domain-chart, .domain-heatmap) .model-logo { background: #fffdf9; }
 
 .domain-bars { margin: .25rem 0 0; padding: 0; list-style: none; font-size: .85rem; line-height: 1.35; }
 .domain-bars li { margin: 0; padding: 0; }
@@ -481,7 +472,6 @@ html[data-theme="ink"] .domain-heatmap {
   box-shadow: .18rem 0 var(--paper);
 }
 .domain-heatmap .heat-model { display: flex; flex-direction: column; align-items: center; gap: .27rem; text-align: center; }
-.domain-heatmap .model-logo { width: 1.75rem; height: 1.75rem; }
 .domain-heatmap thead th { vertical-align: bottom; }
 .domain-heatmap th a { color: inherit; text-decoration-color: var(--line); }
 .domain-heatmap th a:is(:hover, :focus-visible) { color: var(--accent); }
@@ -510,7 +500,7 @@ html[data-theme="ink"] .domain-heatmap {
 }
 @media (forced-colors: active) {
   .domain-chart-switch input:checked + label { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-  :is(.domain-chart, .domain-heatmap) .model-logo { forced-color-adjust: none; background: white; }
+  .model-identity .model-logo { forced-color-adjust: none; background: white; }
   .domain-bar-track { outline: 1px solid CanvasText; }
   .domain-bar-fill { forced-color-adjust: none; background: Highlight; }
   .domain-heatmap td { border: 1px solid CanvasText; }
