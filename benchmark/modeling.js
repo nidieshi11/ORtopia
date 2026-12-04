@@ -222,53 +222,46 @@
   }
 
   function renderDomainModelRanking(domains, models) {
-    const chart = section.querySelector('#domain-model-ranking .rank-landscape');
-    if (!chart) return;
-    const iconTemplate = chart.querySelector('.rank-domain-image');
-    const rows = document.createDocumentFragment();
+    const grid = section.querySelector('#domain-bars-view');
+    const cardTemplate = grid.querySelector('.domain-board').cloneNode(true);
+    const rowTemplate = cardTemplate.querySelector('tbody tr');
+    cardTemplate.querySelector('tbody').replaceChildren();
+    const cards = document.createDocumentFragment();
+
     for (const { id, label, total, passes } of domains) {
-      const row = document.createElement('div');
-      row.className = 'rank-landscape-row';
-      row.dataset.domain = id;
-      const heading = document.createElement('h3');
+      const card = cardTemplate.cloneNode(true);
+      card.dataset.domain = id;
+      const heading = card.querySelector('h3');
       heading.id = 'rank-' + id;
-      const icon = iconTemplate.cloneNode(true);
-      icon.querySelector('use').setAttribute('href', '../dataset/domain-icons.svg#domain-' + id);
-      const link = domainLink(id, '');
-      link.append(icon, barPart('rank-domain-name', label));
-      heading.append(link);
-      const list = document.createElement('ol');
-      list.setAttribute('aria-labelledby', heading.id);
+      heading.querySelector('a').href = '#cases-' + id;
+      heading.querySelector('use').setAttribute('href', '../dataset/domain-icons.svg#domain-' + id);
+      heading.querySelector('.rank-domain-name').textContent = label;
+      const table = card.querySelector('table');
+      table.setAttribute('aria-labelledby', heading.id);
       const ordered = models.map(({ identity }, i) => ({ identity, passed: passes[i] }))
         .sort((a, b) => b.passed - a.passed);
       let rank = 0;
       ordered.forEach(({ identity, passed }, i) => {
         if (i === 0 || passed !== ordered[i - 1].passed) rank = i + 1;
+        const row = rowTemplate.cloneNode(true);
         const percent = 100 * passed / total;
-        const item = document.createElement('li');
-        item.value = rank;
-        const score = barPart('rank-score', '');
-        const rate = barPart('rank-rate', percent.toFixed(2) + '%');
-        const count = barPart('rank-count', passed + '/' + total);
-        score.append(barPart('rank-place', '#' + rank), count, rate);
-        const track = barPart('rank-track', '');
-        track.setAttribute('aria-hidden', 'true');
-        const fill = barPart('rank-fill', '');
-        fill.style.width = percent + '%';
-        track.append(fill);
-        item.append(identity.cloneNode(true), score, track);
-        list.append(item);
+        row.dataset.rank = rank;
+        row.querySelector('.board-place').textContent = '#' + rank;
+        row.querySelector('.model-identity').replaceWith(identity.cloneNode(true));
+        row.querySelector('.board-fill').style.width = percent + '%';
+        row.querySelector('.board-percent').textContent = percent.toFixed(2) + '%';
+        row.querySelector('.board-count').textContent = passed + '/' + total;
+        row.querySelector('.board-invalid').textContent = total - passed;
+        table.tBodies[0].append(row);
       });
-      row.append(heading, list);
-      rows.append(row);
+      cards.append(card);
     }
-    chart.replaceChildren(rows);
+    grid.replaceChildren(cards);
   }
 
 
+
   function renderDomainCharts() {
-    const grid = section.querySelector('#domain-bars-view');
-    const template = section.querySelector('#domain-chart-template');
     const table = section.querySelector('.domain-heatmap');
     const columns = Array.from(section.querySelectorAll('.case-results thead th[scope="col"]'))
       .slice(1).map(cell => normalize(cell.textContent));
@@ -278,9 +271,7 @@
       const column = columns.indexOf(normalize(name));
       if (column === -1) continue;
       const identity = original.cloneNode(true);
-      const path = identity.querySelector('img')?.getAttribute('src');
-      const brand = path?.split('/').pop().replace(/\.svg$/, '');
-      models.push({ column, identity, brand });
+      models.push({ column, identity });
     }
     if (!models.length) return;
 
@@ -293,35 +284,6 @@
     renderCoverage(domains, largest);
     renderDomainModelRanking(domains, models);
     renderModelCounts(domains, models);
-    const cards = document.createDocumentFragment();
-    models.forEach(({ identity, column, brand }, index) => {
-      const card = template.content.firstElementChild.cloneNode(true);
-      if (brand) card.dataset.brand = brand;
-      const heading = card.querySelector('h4');
-      heading.id = 'domain-model-' + column;
-      heading.append(identity.cloneNode(true));
-      const list = card.querySelector('.domain-bars');
-      list.setAttribute('aria-labelledby', heading.id);
-      for (const { id, label, total, passes } of domains) {
-        const passed = passes[index];
-        const rate = total ? 100 * passed / total : 0;
-        const item = document.createElement('li');
-        item.dataset.domain = id;
-        const link = domainLink(id, '');
-        const track = barPart('domain-bar-track', '');
-        track.setAttribute('aria-hidden', 'true');
-        const fill = barPart('domain-bar-fill', '');
-        fill.style.width = rate + '%';
-        track.append(fill);
-        link.append(barPart('bar-name', label), track, barPart('bar-count', passed + '/' + total),
-          barPart('bar-rate', total ? rate.toFixed(1) + '%' : '—'));
-        item.append(link);
-        list.append(item);
-      }
-      cards.append(card);
-    });
-    grid.replaceChildren(cards);
-
     const header = document.createElement('tr');
     for (const { identity } of models) {
       const th = document.createElement('th');

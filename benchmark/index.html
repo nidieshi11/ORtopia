@@ -33,13 +33,13 @@
   </script>
   <script src="../language.js?v=5"></script><script src="../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../theme/common.css?v=4">
-  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=domain-ranking-counts-icons-1">
+  <link rel="stylesheet" href="../language.css?v=2"><link rel="stylesheet" href="../theme/benchmark.css?v=domain-mini-boards-1">
 <link rel="stylesheet" href="../theme/analytics.css">
 <script defer src="../analytics-consent.js"></script>
 <script defer src="../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
 <script defer src="../simulation/data/simulation-index.js?v=papers20-1"></script>
 <script defer src="../dataset/data/subdomains.js?v=papers20-1"></script>
-<script defer src="../benchmark/modeling.js?v=domain-ranking-counts-icons-1"></script>
+<script defer src="../benchmark/modeling.js?v=domain-mini-boards-1"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -62,7 +62,7 @@
         <colgroup><col class="model-col"><col class="rate-col"><col class="count-col"><col class="count-col"></colgroup>
         <thead><tr><th scope="col">模型</th><th scope="col" class="rate-heading">得分率</th><th scope="col">已证有效</th><th scope="col">已证无效</th></tr></thead>
         <tbody>
-          <tr>
+          <tr id="domain-model-5">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/openai.svg" width="40" height="40" alt="OpenAI">
               <span class="model-label">Codex + GPT-6.2-sol</span>
@@ -73,7 +73,7 @@
             </span></td>
             <td>163</td><td>63</td>
           </tr>
-          <tr>
+          <tr id="domain-model-1">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/openai.svg" width="40" height="40" alt="OpenAI">
               <span class="model-label">GPT-6.2-sol</span>
@@ -84,7 +84,7 @@
             </span></td>
             <td>157</td><td>69</td>
           </tr>
-          <tr>
+          <tr id="domain-model-4">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/claude.svg" width="40" height="40" alt="Claude">
               <span class="model-label">Claude Code + Opus 5.5</span>
@@ -95,7 +95,7 @@
             </span></td>
             <td>120</td><td>106</td>
           </tr>
-          <tr>
+          <tr id="domain-model-0">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/claude.svg" width="40" height="40" alt="Claude">
               <span class="model-label">Claude Opus 5.5</span>
@@ -106,7 +106,7 @@
             </span></td>
             <td>114</td><td>112</td>
           </tr>
-          <tr>
+          <tr id="domain-model-2">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/gemini.svg" width="40" height="40" alt="Gemini">
               <span class="model-label">Gemini 4 Neon</span>
@@ -117,7 +117,7 @@
             </span></td>
             <td>113</td><td>113</td>
           </tr>
-          <tr>
+          <tr id="domain-model-3">
             <th scope="row"><span class="model-identity">
               <img class="model-logo" src="../benchmark/brands/deepseek.svg" width="40" height="40" alt="DeepSeek">
               <span class="model-label">DeepSeek V4.1 Flash</span>
@@ -134,540 +134,795 @@
   </section>
   <section id="problems" aria-label="建模图表与题目明细">
     <figure id="domain-model-ranking" aria-labelledby="domain-model-ranking-title">
-      <figcaption><h2 id="domain-model-ranking-title">各领域的模型排名</h2><p class="note">各领域按建模得分率从高到低排列，同分并列。每个模型旁标注有效重构题数 / 该领域总题数。</p></figcaption>
-      <div class="rank-landscape">
-        <div class="rank-landscape-row" data-domain="freight-delivery">
+      <figcaption id="domain-results-title"><h2 id="domain-model-ranking-title">各领域的模型排名</h2><p class="note">按领域内的建模得分率排序，同分并列。有效一栏显示有效重构题数 / 该领域总题数。</p></figcaption>
+      <div id="domain-bars-view" class="domain-boards">
+        <article class="domain-board" data-domain="freight-delivery">
           <h3 id="rank-freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-freight-delivery"></use></svg><span class="rank-domain-name">货运与配送调度</span></a></h3>
-          <ol aria-labelledby="rank-freight-delivery">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-freight-delivery">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">30/34</span><span class="rank-rate">88.24%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:88.23529%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:88.23529%"></span></span><span class="board-percent">88.24%</span></span></td>
+                <td class="board-valid"><span class="board-count">30/34</span></td><td class="board-invalid">4</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">24/34</span><span class="rank-rate">70.59%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:70.58824%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:70.58824%"></span></span><span class="board-percent">70.59%</span></span></td>
+                <td class="board-valid"><span class="board-count">24/34</span></td><td class="board-invalid">10</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">21/34</span><span class="rank-rate">61.76%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:61.76471%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:61.76471%"></span></span><span class="board-percent">61.76%</span></span></td>
+                <td class="board-valid"><span class="board-count">21/34</span></td><td class="board-invalid">13</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">20/34</span><span class="rank-rate">58.82%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:58.82353%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:58.82353%"></span></span><span class="board-percent">58.82%</span></span></td>
+                <td class="board-valid"><span class="board-count">20/34</span></td><td class="board-invalid">14</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">20/34</span><span class="rank-rate">58.82%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:58.82353%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:58.82353%"></span></span><span class="board-percent">58.82%</span></span></td>
+                <td class="board-valid"><span class="board-count">20/34</span></td><td class="board-invalid">14</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">19/34</span><span class="rank-rate">55.88%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:55.88235%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="warehouse-supply">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:55.88235%"></span></span><span class="board-percent">55.88%</span></span></td>
+                <td class="board-valid"><span class="board-count">19/34</span></td><td class="board-invalid">15</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="warehouse-supply">
           <h3 id="rank-warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-warehouse-supply"></use></svg><span class="rank-domain-name">仓储与供应链规划</span></a></h3>
-          <ol aria-labelledby="rank-warehouse-supply">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-warehouse-supply">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">15/22</span><span class="rank-rate">68.18%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:68.18182%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:68.18182%"></span></span><span class="board-percent">68.18%</span></span></td>
+                <td class="board-valid"><span class="board-count">15/22</span></td><td class="board-invalid">7</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">14/22</span><span class="rank-rate">63.64%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:63.63636%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:63.63636%"></span></span><span class="board-percent">63.64%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/22</span></td><td class="board-invalid">8</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">14/22</span><span class="rank-rate">63.64%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:63.63636%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:63.63636%"></span></span><span class="board-percent">63.64%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/22</span></td><td class="board-invalid">8</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">12/22</span><span class="rank-rate">54.55%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:54.54545%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:54.54545%"></span></span><span class="board-percent">54.55%</span></span></td>
+                <td class="board-valid"><span class="board-count">12/22</span></td><td class="board-invalid">10</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">10/22</span><span class="rank-rate">45.45%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:45.45455%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:45.45455%"></span></span><span class="board-percent">45.45%</span></span></td>
+                <td class="board-valid"><span class="board-count">10/22</span></td><td class="board-invalid">12</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">8/22</span><span class="rank-rate">36.36%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:36.36364%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="02_industrial_production_scheduling">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:36.36364%"></span></span><span class="board-percent">36.36%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/22</span></td><td class="board-invalid">14</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="02_industrial_production_scheduling">
           <h3 id="rank-02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-02_industrial_production_scheduling"></use></svg><span class="rank-domain-name">工业生产、作业调度</span></a></h3>
-          <ol aria-labelledby="rank-02_industrial_production_scheduling">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-02_industrial_production_scheduling">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">4/5</span><span class="rank-rate">80.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:80.00000%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:80.00000%"></span></span><span class="board-percent">80.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/5</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">4/5</span><span class="rank-rate">80.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:80.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:80.00000%"></span></span><span class="board-percent">80.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/5</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">3/5</span><span class="rank-rate">60.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.00000%"></span></span><span class="board-percent">60.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/5</span></td><td class="board-invalid">2</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">3/5</span><span class="rank-rate">60.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.00000%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.00000%"></span></span><span class="board-percent">60.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/5</span></td><td class="board-invalid">2</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">2/5</span><span class="rank-rate">40.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:40.00000%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:40.00000%"></span></span><span class="board-percent">40.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/5</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">2/5</span><span class="rank-rate">40.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:40.00000%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="transit-shared-mobility">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:40.00000%"></span></span><span class="board-percent">40.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/5</span></td><td class="board-invalid">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="transit-shared-mobility">
           <h3 id="rank-transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-transit-shared-mobility"></use></svg><span class="rank-domain-name">公交与共享出行运营</span></a></h3>
-          <ol aria-labelledby="rank-transit-shared-mobility">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-transit-shared-mobility">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">18/29</span><span class="rank-rate">62.07%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:62.06897%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:62.06897%"></span></span><span class="board-percent">62.07%</span></span></td>
+                <td class="board-valid"><span class="board-count">18/29</span></td><td class="board-invalid">11</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">16/29</span><span class="rank-rate">55.17%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:55.17241%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:55.17241%"></span></span><span class="board-percent">55.17%</span></span></td>
+                <td class="board-valid"><span class="board-count">16/29</span></td><td class="board-invalid">13</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">10/29</span><span class="rank-rate">34.48%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:34.48276%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:34.48276%"></span></span><span class="board-percent">34.48%</span></span></td>
+                <td class="board-valid"><span class="board-count">10/29</span></td><td class="board-invalid">19</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">10/29</span><span class="rank-rate">34.48%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:34.48276%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:34.48276%"></span></span><span class="board-percent">34.48%</span></span></td>
+                <td class="board-valid"><span class="board-count">10/29</span></td><td class="board-invalid">19</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">8/29</span><span class="rank-rate">27.59%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:27.58621%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:27.58621%"></span></span><span class="board-percent">27.59%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/29</span></td><td class="board-invalid">21</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">6/29</span><span class="rank-rate">20.69%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:20.68966%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="road-control">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:20.68966%"></span></span><span class="board-percent">20.69%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/29</span></td><td class="board-invalid">23</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="road-control">
           <h3 id="rank-road-control"><a class="category-jump" href="#cases-road-control"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-road-control"></use></svg><span class="rank-domain-name">道路规划与车辆控制</span></a></h3>
-          <ol aria-labelledby="rank-road-control">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-road-control">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">7/9</span><span class="rank-rate">77.78%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:77.77778%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:77.77778%"></span></span><span class="board-percent">77.78%</span></span></td>
+                <td class="board-valid"><span class="board-count">7/9</span></td><td class="board-invalid">2</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">7/9</span><span class="rank-rate">77.78%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:77.77778%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:77.77778%"></span></span><span class="board-percent">77.78%</span></span></td>
+                <td class="board-valid"><span class="board-count">7/9</span></td><td class="board-invalid">2</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">6/9</span><span class="rank-rate">66.67%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:66.66667%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:66.66667%"></span></span><span class="board-percent">66.67%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/9</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">6/9</span><span class="rank-rate">66.67%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:66.66667%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:66.66667%"></span></span><span class="board-percent">66.67%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/9</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">3/9</span><span class="rank-rate">33.33%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:33.33333%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:33.33333%"></span></span><span class="board-percent">33.33%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/9</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">1/9</span><span class="rank-rate">11.11%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:11.11111%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="04_urban_rail_transit">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:11.11111%"></span></span><span class="board-percent">11.11%</span></span></td>
+                <td class="board-valid"><span class="board-count">1/9</span></td><td class="board-invalid">8</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="04_urban_rail_transit">
           <h3 id="rank-04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-04_urban_rail_transit"></use></svg><span class="rank-domain-name">城市轨道交通</span></a></h3>
-          <ol aria-labelledby="rank-04_urban_rail_transit">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-04_urban_rail_transit">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">5/8</span><span class="rank-rate">62.50%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:62.50000%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:62.50000%"></span></span><span class="board-percent">62.50%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/8</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">4/8</span><span class="rank-rate">50.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:50.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:50.00000%"></span></span><span class="board-percent">50.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/8</span></td><td class="board-invalid">4</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">2/8</span><span class="rank-rate">25.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:25.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:25.00000%"></span></span><span class="board-percent">25.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/8</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">2/8</span><span class="rank-rate">25.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:25.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:25.00000%"></span></span><span class="board-percent">25.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/8</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">2/8</span><span class="rank-rate">25.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:25.00000%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:25.00000%"></span></span><span class="board-percent">25.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/8</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">0/8</span><span class="rank-rate">0.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:0.00000%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="05_aviation_rail_maritime_ports">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:0.00000%"></span></span><span class="board-percent">0.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">0/8</span></td><td class="board-invalid">8</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="05_aviation_rail_maritime_ports">
           <h3 id="rank-05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-05_aviation_rail_maritime_ports"></use></svg><span class="rank-domain-name">民航、铁路与海运港口</span></a></h3>
-          <ol aria-labelledby="rank-05_aviation_rail_maritime_ports">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-05_aviation_rail_maritime_ports">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">10/15</span><span class="rank-rate">66.67%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:66.66667%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:66.66667%"></span></span><span class="board-percent">66.67%</span></span></td>
+                <td class="board-valid"><span class="board-count">10/15</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">10/15</span><span class="rank-rate">66.67%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:66.66667%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:66.66667%"></span></span><span class="board-percent">66.67%</span></span></td>
+                <td class="board-valid"><span class="board-count">10/15</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">9/15</span><span class="rank-rate">60.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.00000%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.00000%"></span></span><span class="board-percent">60.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">9/15</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">6/15</span><span class="rank-rate">40.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:40.00000%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:40.00000%"></span></span><span class="board-percent">40.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/15</span></td><td class="board-invalid">9</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">6/15</span><span class="rank-rate">40.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:40.00000%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:40.00000%"></span></span><span class="board-percent">40.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/15</span></td><td class="board-invalid">9</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">5/15</span><span class="rank-rate">33.33%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:33.33333%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="06_unmanned_aerial_vehicles">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:33.33333%"></span></span><span class="board-percent">33.33%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/15</span></td><td class="board-invalid">10</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="06_unmanned_aerial_vehicles">
           <h3 id="rank-06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-06_unmanned_aerial_vehicles"></use></svg><span class="rank-domain-name">无人机</span></a></h3>
-          <ol aria-labelledby="rank-06_unmanned_aerial_vehicles">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-06_unmanned_aerial_vehicles">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">8/11</span><span class="rank-rate">72.73%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:72.72727%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:72.72727%"></span></span><span class="board-percent">72.73%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/11</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">8/11</span><span class="rank-rate">72.73%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:72.72727%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:72.72727%"></span></span><span class="board-percent">72.73%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/11</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">6/11</span><span class="rank-rate">54.55%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:54.54545%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:54.54545%"></span></span><span class="board-percent">54.55%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/11</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">5/11</span><span class="rank-rate">45.45%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:45.45455%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:45.45455%"></span></span><span class="board-percent">45.45%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/11</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">4/11</span><span class="rank-rate">36.36%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:36.36364%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:36.36364%"></span></span><span class="board-percent">36.36%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/11</span></td><td class="board-invalid">7</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">3/11</span><span class="rank-rate">27.27%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:27.27273%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="07_energy_infrastructure">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:27.27273%"></span></span><span class="board-percent">27.27%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/11</span></td><td class="board-invalid">8</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="07_energy_infrastructure">
           <h3 id="rank-07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-07_energy_infrastructure"></use></svg><span class="rank-domain-name">能源与基础设施</span></a></h3>
-          <ol aria-labelledby="rank-07_energy_infrastructure">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-07_energy_infrastructure">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">19/23</span><span class="rank-rate">82.61%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:82.60870%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:82.60870%"></span></span><span class="board-percent">82.61%</span></span></td>
+                <td class="board-valid"><span class="board-count">19/23</span></td><td class="board-invalid">4</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">19/23</span><span class="rank-rate">82.61%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:82.60870%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:82.60870%"></span></span><span class="board-percent">82.61%</span></span></td>
+                <td class="board-valid"><span class="board-count">19/23</span></td><td class="board-invalid">4</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">15/23</span><span class="rank-rate">65.22%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:65.21739%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:65.21739%"></span></span><span class="board-percent">65.22%</span></span></td>
+                <td class="board-valid"><span class="board-count">15/23</span></td><td class="board-invalid">8</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">14/23</span><span class="rank-rate">60.87%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.86957%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.86957%"></span></span><span class="board-percent">60.87%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/23</span></td><td class="board-invalid">9</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">14/23</span><span class="rank-rate">60.87%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.86957%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.86957%"></span></span><span class="board-percent">60.87%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/23</span></td><td class="board-invalid">9</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">9/23</span><span class="rank-rate">39.13%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:39.13043%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="08_finance_business">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:39.13043%"></span></span><span class="board-percent">39.13%</span></span></td>
+                <td class="board-valid"><span class="board-count">9/23</span></td><td class="board-invalid">14</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="08_finance_business">
           <h3 id="rank-08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-08_finance_business"></use></svg><span class="rank-domain-name">金融与商业</span></a></h3>
-          <ol aria-labelledby="rank-08_finance_business">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-08_finance_business">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">20/33</span><span class="rank-rate">60.61%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:60.60606%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:60.60606%"></span></span><span class="board-percent">60.61%</span></span></td>
+                <td class="board-valid"><span class="board-count">20/33</span></td><td class="board-invalid">13</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">18/33</span><span class="rank-rate">54.55%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:54.54545%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:54.54545%"></span></span><span class="board-percent">54.55%</span></span></td>
+                <td class="board-valid"><span class="board-count">18/33</span></td><td class="board-invalid">15</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">16/33</span><span class="rank-rate">48.48%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:48.48485%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:48.48485%"></span></span><span class="board-percent">48.48%</span></span></td>
+                <td class="board-valid"><span class="board-count">16/33</span></td><td class="board-invalid">17</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">12/33</span><span class="rank-rate">36.36%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:36.36364%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:36.36364%"></span></span><span class="board-percent">36.36%</span></span></td>
+                <td class="board-valid"><span class="board-count">12/33</span></td><td class="board-invalid">21</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">12/33</span><span class="rank-rate">36.36%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:36.36364%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:36.36364%"></span></span><span class="board-percent">36.36%</span></span></td>
+                <td class="board-valid"><span class="board-count">12/33</span></td><td class="board-invalid">21</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">6/33</span><span class="rank-rate">18.18%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:18.18182%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="09_healthcare">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:18.18182%"></span></span><span class="board-percent">18.18%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/33</span></td><td class="board-invalid">27</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="09_healthcare">
           <h3 id="rank-09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-09_healthcare"></use></svg><span class="rank-domain-name">医疗</span></a></h3>
-          <ol aria-labelledby="rank-09_healthcare">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-09_healthcare">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">9/11</span><span class="rank-rate">81.82%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:81.81818%"></span></span></li>
-            <li value="2"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:81.81818%"></span></span><span class="board-percent">81.82%</span></span></td>
+                <td class="board-valid"><span class="board-count">9/11</span></td><td class="board-invalid">2</td>
+              </tr>
+              <tr data-rank="2">
+                <th scope="row"><span class="board-model"><span class="board-place">#2</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#2</span><span class="rank-count">8/11</span><span class="rank-rate">72.73%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:72.72727%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:72.72727%"></span></span><span class="board-percent">72.73%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/11</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">6/11</span><span class="rank-rate">54.55%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:54.54545%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:54.54545%"></span></span><span class="board-percent">54.55%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/11</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">6/11</span><span class="rank-rate">54.55%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:54.54545%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:54.54545%"></span></span><span class="board-percent">54.55%</span></span></td>
+                <td class="board-valid"><span class="board-count">6/11</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">5/11</span><span class="rank-rate">45.45%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:45.45455%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:45.45455%"></span></span><span class="board-percent">45.45%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/11</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">4/11</span><span class="rank-rate">36.36%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:36.36364%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="10_emergency_response">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:36.36364%"></span></span><span class="board-percent">36.36%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/11</span></td><td class="board-invalid">7</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="10_emergency_response">
           <h3 id="rank-10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-10_emergency_response"></use></svg><span class="rank-domain-name">应急响应</span></a></h3>
-          <ol aria-labelledby="rank-10_emergency_response">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-10_emergency_response">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">5/5</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/5</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">5/5</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/5</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">5/5</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/5</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">5/5</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">5/5</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">4/5</span><span class="rank-rate">80.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:80.00000%"></span></span></li>
-            <li value="5"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:80.00000%"></span></span><span class="board-percent">80.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/5</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="5">
+                <th scope="row"><span class="board-model"><span class="board-place">#5</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#5</span><span class="rank-count">4/5</span><span class="rank-rate">80.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:80.00000%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="11_information_quantum_technology">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:80.00000%"></span></span><span class="board-percent">80.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/5</span></td><td class="board-invalid">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="11_information_quantum_technology">
           <h3 id="rank-11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-11_information_quantum_technology"></use></svg><span class="rank-domain-name">信息与量子技术</span></a></h3>
-          <ol aria-labelledby="rank-11_information_quantum_technology">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-11_information_quantum_technology">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">4/4</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/4</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">4/4</span><span class="rank-rate">100.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:100.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:100.00000%"></span></span><span class="board-percent">100.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">4/4</span></td><td class="board-invalid">0</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">3/4</span><span class="rank-rate">75.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:75.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:75.00000%"></span></span><span class="board-percent">75.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/4</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">3/4</span><span class="rank-rate">75.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:75.00000%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:75.00000%"></span></span><span class="board-percent">75.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/4</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">3/4</span><span class="rank-rate">75.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:75.00000%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:75.00000%"></span></span><span class="board-percent">75.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">3/4</span></td><td class="board-invalid">1</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">2/4</span><span class="rank-rate">50.00%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:50.00000%"></span></span></li>
-          </ol>
-        </div>
-        <div class="rank-landscape-row" data-domain="12_general_optimization_network_modeling">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:50.00000%"></span></span><span class="board-percent">50.00%</span></span></td>
+                <td class="board-valid"><span class="board-count">2/4</span></td><td class="board-invalid">2</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="domain-board" data-domain="12_general_optimization_network_modeling">
           <h3 id="rank-12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><svg class="rank-domain-image" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../dataset/domain-icons.svg#domain-12_general_optimization_network_modeling"></use></svg><span class="rank-domain-name">通用优化与网络建模</span></a></h3>
-          <ol aria-labelledby="rank-12_general_optimization_network_modeling">
-            <li value="1"><span class="model-identity">
+          <table class="domain-board-scores" aria-labelledby="rank-12_general_optimization_network_modeling">
+            <thead><tr><th scope="col">模型</th><th scope="col">得分率</th><th scope="col">有效</th><th scope="col">无效</th></tr></thead>
+            <tbody>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">Codex + GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">14/17</span><span class="rank-rate">82.35%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:82.35294%"></span></span></li>
-            <li value="1"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:82.35294%"></span></span><span class="board-percent">82.35%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/17</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="1">
+                <th scope="row"><span class="board-model"><span class="board-place">#1</span><span class="model-identity">
 <img alt="OpenAI" class="model-logo" height="40" src="../benchmark/brands/openai.svg" width="40"/>
 <span class="model-label">GPT-6.2-sol</span>
-</span><span class="rank-score"><span class="rank-place">#1</span><span class="rank-count">14/17</span><span class="rank-rate">82.35%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:82.35294%"></span></span></li>
-            <li value="3"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:82.35294%"></span></span><span class="board-percent">82.35%</span></span></td>
+                <td class="board-valid"><span class="board-count">14/17</span></td><td class="board-invalid">3</td>
+              </tr>
+              <tr data-rank="3">
+                <th scope="row"><span class="board-model"><span class="board-place">#3</span><span class="model-identity">
 <img alt="Gemini" class="model-logo" height="40" src="../benchmark/brands/gemini.svg" width="40"/>
 <span class="model-label">Gemini 4 Neon</span>
-</span><span class="rank-score"><span class="rank-place">#3</span><span class="rank-count">12/17</span><span class="rank-rate">70.59%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:70.58824%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:70.58824%"></span></span><span class="board-percent">70.59%</span></span></td>
+                <td class="board-valid"><span class="board-count">12/17</span></td><td class="board-invalid">5</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Code + Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">11/17</span><span class="rank-rate">64.71%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:64.70588%"></span></span></li>
-            <li value="4"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:64.70588%"></span></span><span class="board-percent">64.71%</span></span></td>
+                <td class="board-valid"><span class="board-count">11/17</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="4">
+                <th scope="row"><span class="board-model"><span class="board-place">#4</span><span class="model-identity">
 <img alt="Claude" class="model-logo" height="40" src="../benchmark/brands/claude.svg" width="40"/>
 <span class="model-label">Claude Opus 5.5</span>
-</span><span class="rank-score"><span class="rank-place">#4</span><span class="rank-count">11/17</span><span class="rank-rate">64.71%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:64.70588%"></span></span></li>
-            <li value="6"><span class="model-identity">
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:64.70588%"></span></span><span class="board-percent">64.71%</span></span></td>
+                <td class="board-valid"><span class="board-count">11/17</span></td><td class="board-invalid">6</td>
+              </tr>
+              <tr data-rank="6">
+                <th scope="row"><span class="board-model"><span class="board-place">#6</span><span class="model-identity">
 <img alt="DeepSeek" class="model-logo" height="40" src="../benchmark/brands/deepseek.svg" width="40"/>
 <span class="model-label">DeepSeek V4.1 Flash</span>
-</span><span class="rank-score"><span class="rank-place">#6</span><span class="rank-count">8/17</span><span class="rank-rate">47.06%</span></span><span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:47.05882%"></span></span></li>
-          </ol>
-        </div>
+</span></span></th>
+                <td><span class="board-rate"><span class="board-track" aria-hidden="true"><span class="board-fill" style="width:47.05882%"></span></span><span class="board-percent">47.06%</span></span></td>
+                <td class="board-valid"><span class="board-count">8/17</span></td><td class="board-invalid">9</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
       </div>
     </figure>
     <div class="category-overview">
-      <div class="domain-chart-heading">
-        <h3 id="domain-results-title">各模型的分领域建模通过率</h3>
-      </div>
-      <div id="domain-bars-view" class="domain-chart-grid"><article class="domain-chart" data-brand="openai">
-          <header><h4 id="domain-model-5"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/openai.svg" width="40" height="40" alt="OpenAI">
-              <span class="model-label">Codex + GPT-6.2-sol</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-5"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 88.2353%;"></span></span><span class="bar-count">30/34</span><span class="bar-rate">88.2%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 63.6364%;"></span></span><span class="bar-count">14/22</span><span class="bar-rate">63.6%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 80%;"></span></span><span class="bar-count">4/5</span><span class="bar-rate">80.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 62.069%;"></span></span><span class="bar-count">18/29</span><span class="bar-rate">62.1%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 66.6667%;"></span></span><span class="bar-count">6/9</span><span class="bar-rate">66.7%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 62.5%;"></span></span><span class="bar-count">5/8</span><span class="bar-rate">62.5%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 66.6667%;"></span></span><span class="bar-count">10/15</span><span class="bar-rate">66.7%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 72.7273%;"></span></span><span class="bar-count">8/11</span><span class="bar-rate">72.7%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 82.6087%;"></span></span><span class="bar-count">19/23</span><span class="bar-rate">82.6%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 54.5455%;"></span></span><span class="bar-count">18/33</span><span class="bar-rate">54.5%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 81.8182%;"></span></span><span class="bar-count">9/11</span><span class="bar-rate">81.8%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 80%;"></span></span><span class="bar-count">4/5</span><span class="bar-rate">80.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">4/4</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 82.3529%;"></span></span><span class="bar-count">14/17</span><span class="bar-rate">82.4%</span></a></li></ul>
-        </article>
-<article class="domain-chart" data-brand="openai">
-          <header><h4 id="domain-model-1"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/openai.svg" width="40" height="40" alt="OpenAI">
-              <span class="model-label">GPT-6.2-sol</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-1"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 70.5882%;"></span></span><span class="bar-count">24/34</span><span class="bar-rate">70.6%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 68.1818%;"></span></span><span class="bar-count">15/22</span><span class="bar-rate">68.2%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 80%;"></span></span><span class="bar-count">4/5</span><span class="bar-rate">80.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 55.1724%;"></span></span><span class="bar-count">16/29</span><span class="bar-rate">55.2%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 66.6667%;"></span></span><span class="bar-count">6/9</span><span class="bar-rate">66.7%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 50%;"></span></span><span class="bar-count">4/8</span><span class="bar-rate">50.0%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 66.6667%;"></span></span><span class="bar-count">10/15</span><span class="bar-rate">66.7%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 72.7273%;"></span></span><span class="bar-count">8/11</span><span class="bar-rate">72.7%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 82.6087%;"></span></span><span class="bar-count">19/23</span><span class="bar-rate">82.6%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60.6061%;"></span></span><span class="bar-count">20/33</span><span class="bar-rate">60.6%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 72.7273%;"></span></span><span class="bar-count">8/11</span><span class="bar-rate">72.7%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">5/5</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">4/4</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 82.3529%;"></span></span><span class="bar-count">14/17</span><span class="bar-rate">82.4%</span></a></li></ul>
-        </article>
-<article class="domain-chart" data-brand="claude">
-          <header><h4 id="domain-model-4"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/claude.svg" width="40" height="40" alt="Claude">
-              <span class="model-label">Claude Code + Opus 5.5</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-4"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 61.7647%;"></span></span><span class="bar-count">21/34</span><span class="bar-rate">61.8%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 63.6364%;"></span></span><span class="bar-count">14/22</span><span class="bar-rate">63.6%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 40%;"></span></span><span class="bar-count">2/5</span><span class="bar-rate">40.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 34.4828%;"></span></span><span class="bar-count">10/29</span><span class="bar-rate">34.5%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 77.7778%;"></span></span><span class="bar-count">7/9</span><span class="bar-rate">77.8%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 25%;"></span></span><span class="bar-count">2/8</span><span class="bar-rate">25.0%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 40%;"></span></span><span class="bar-count">6/15</span><span class="bar-rate">40.0%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 54.5455%;"></span></span><span class="bar-count">6/11</span><span class="bar-rate">54.5%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 65.2174%;"></span></span><span class="bar-count">15/23</span><span class="bar-rate">65.2%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 36.3636%;"></span></span><span class="bar-count">12/33</span><span class="bar-rate">36.4%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 54.5455%;"></span></span><span class="bar-count">6/11</span><span class="bar-rate">54.5%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">5/5</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 75%;"></span></span><span class="bar-count">3/4</span><span class="bar-rate">75.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 64.7059%;"></span></span><span class="bar-count">11/17</span><span class="bar-rate">64.7%</span></a></li></ul>
-        </article>
-<article class="domain-chart" data-brand="claude">
-          <header><h4 id="domain-model-0"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/claude.svg" width="40" height="40" alt="Claude">
-              <span class="model-label">Claude Opus 5.5</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-0"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 55.8824%;"></span></span><span class="bar-count">19/34</span><span class="bar-rate">55.9%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 54.5455%;"></span></span><span class="bar-count">12/22</span><span class="bar-rate">54.5%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 40%;"></span></span><span class="bar-count">2/5</span><span class="bar-rate">40.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 34.4828%;"></span></span><span class="bar-count">10/29</span><span class="bar-rate">34.5%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 77.7778%;"></span></span><span class="bar-count">7/9</span><span class="bar-rate">77.8%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 25%;"></span></span><span class="bar-count">2/8</span><span class="bar-rate">25.0%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 40%;"></span></span><span class="bar-count">6/15</span><span class="bar-rate">40.0%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 45.4545%;"></span></span><span class="bar-count">5/11</span><span class="bar-rate">45.5%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60.8696%;"></span></span><span class="bar-count">14/23</span><span class="bar-rate">60.9%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 36.3636%;"></span></span><span class="bar-count">12/33</span><span class="bar-rate">36.4%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 54.5455%;"></span></span><span class="bar-count">6/11</span><span class="bar-rate">54.5%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">5/5</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 75%;"></span></span><span class="bar-count">3/4</span><span class="bar-rate">75.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 64.7059%;"></span></span><span class="bar-count">11/17</span><span class="bar-rate">64.7%</span></a></li></ul>
-        </article>
-<article class="domain-chart" data-brand="gemini">
-          <header><h4 id="domain-model-2"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/gemini.svg" width="40" height="40" alt="Gemini">
-              <span class="model-label">Gemini 4 Neon</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-2"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 58.8235%;"></span></span><span class="bar-count">20/34</span><span class="bar-rate">58.8%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 45.4545%;"></span></span><span class="bar-count">10/22</span><span class="bar-rate">45.5%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60%;"></span></span><span class="bar-count">3/5</span><span class="bar-rate">60.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 27.5862%;"></span></span><span class="bar-count">8/29</span><span class="bar-rate">27.6%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 33.3333%;"></span></span><span class="bar-count">3/9</span><span class="bar-rate">33.3%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 25%;"></span></span><span class="bar-count">2/8</span><span class="bar-rate">25.0%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60%;"></span></span><span class="bar-count">9/15</span><span class="bar-rate">60.0%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 36.3636%;"></span></span><span class="bar-count">4/11</span><span class="bar-rate">36.4%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60.8696%;"></span></span><span class="bar-count">14/23</span><span class="bar-rate">60.9%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 48.4848%;"></span></span><span class="bar-count">16/33</span><span class="bar-rate">48.5%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 45.4545%;"></span></span><span class="bar-count">5/11</span><span class="bar-rate">45.5%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 100%;"></span></span><span class="bar-count">5/5</span><span class="bar-rate">100.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 50%;"></span></span><span class="bar-count">2/4</span><span class="bar-rate">50.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 70.5882%;"></span></span><span class="bar-count">12/17</span><span class="bar-rate">70.6%</span></a></li></ul>
-        </article>
-<article class="domain-chart" data-brand="deepseek">
-          <header><h4 id="domain-model-3"><span class="model-identity">
-              <img class="model-logo" src="../benchmark/brands/deepseek.svg" width="40" height="40" alt="DeepSeek">
-              <span class="model-label">DeepSeek V4.1 Flash</span>
-            </span></h4></header>
-          <ul class="domain-bars" aria-labelledby="domain-model-3"><li data-domain="freight-delivery"><a class="category-jump" href="#cases-freight-delivery"><span class="bar-name">货运与配送调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 58.8235%;"></span></span><span class="bar-count">20/34</span><span class="bar-rate">58.8%</span></a></li>
-<li data-domain="warehouse-supply"><a class="category-jump" href="#cases-warehouse-supply"><span class="bar-name">仓储与供应链规划</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 36.3636%;"></span></span><span class="bar-count">8/22</span><span class="bar-rate">36.4%</span></a></li>
-<li data-domain="02_industrial_production_scheduling"><a class="category-jump" href="#cases-02_industrial_production_scheduling"><span class="bar-name">工业生产、作业调度</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 60%;"></span></span><span class="bar-count">3/5</span><span class="bar-rate">60.0%</span></a></li>
-<li data-domain="transit-shared-mobility"><a class="category-jump" href="#cases-transit-shared-mobility"><span class="bar-name">公交与共享出行运营</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 20.6897%;"></span></span><span class="bar-count">6/29</span><span class="bar-rate">20.7%</span></a></li>
-<li data-domain="road-control"><a class="category-jump" href="#cases-road-control"><span class="bar-name">道路规划与车辆控制</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 11.1111%;"></span></span><span class="bar-count">1/9</span><span class="bar-rate">11.1%</span></a></li>
-<li data-domain="04_urban_rail_transit"><a class="category-jump" href="#cases-04_urban_rail_transit"><span class="bar-name">城市轨道交通</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 0%;"></span></span><span class="bar-count">0/8</span><span class="bar-rate">0.0%</span></a></li>
-<li data-domain="05_aviation_rail_maritime_ports"><a class="category-jump" href="#cases-05_aviation_rail_maritime_ports"><span class="bar-name">民航、铁路与海运港口</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 33.3333%;"></span></span><span class="bar-count">5/15</span><span class="bar-rate">33.3%</span></a></li>
-<li data-domain="06_unmanned_aerial_vehicles"><a class="category-jump" href="#cases-06_unmanned_aerial_vehicles"><span class="bar-name">无人机</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 27.2727%;"></span></span><span class="bar-count">3/11</span><span class="bar-rate">27.3%</span></a></li>
-<li data-domain="07_energy_infrastructure"><a class="category-jump" href="#cases-07_energy_infrastructure"><span class="bar-name">能源与基础设施</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 39.1304%;"></span></span><span class="bar-count">9/23</span><span class="bar-rate">39.1%</span></a></li>
-<li data-domain="08_finance_business"><a class="category-jump" href="#cases-08_finance_business"><span class="bar-name">金融与商业</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 18.1818%;"></span></span><span class="bar-count">6/33</span><span class="bar-rate">18.2%</span></a></li>
-<li data-domain="09_healthcare"><a class="category-jump" href="#cases-09_healthcare"><span class="bar-name">医疗</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 36.3636%;"></span></span><span class="bar-count">4/11</span><span class="bar-rate">36.4%</span></a></li>
-<li data-domain="10_emergency_response"><a class="category-jump" href="#cases-10_emergency_response"><span class="bar-name">应急响应</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 80%;"></span></span><span class="bar-count">4/5</span><span class="bar-rate">80.0%</span></a></li>
-<li data-domain="11_information_quantum_technology"><a class="category-jump" href="#cases-11_information_quantum_technology"><span class="bar-name">信息与量子技术</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 75%;"></span></span><span class="bar-count">3/4</span><span class="bar-rate">75.0%</span></a></li>
-<li data-domain="12_general_optimization_network_modeling"><a class="category-jump" href="#cases-12_general_optimization_network_modeling"><span class="bar-name">通用优化与网络建模</span><span class="domain-bar-track" aria-hidden="true"><span class="domain-bar-fill" style="width: 47.0588%;"></span></span><span class="bar-count">8/17</span><span class="bar-rate">47.1%</span></a></li></ul>
-        </article></div>
       <div id="domain-heatmap-view">
         <h3 id="heatmap-metric">各模型的领域通过率排名</h3>
         <div class="domain-heatmap-scroll" tabindex="0" role="region" aria-labelledby="heatmap-metric">
@@ -707,12 +962,6 @@
 </tbody></table>
         </div>
       </div>
-      <template id="domain-chart-template">
-        <article class="domain-chart">
-          <header><h4></h4></header>
-          <ul class="domain-bars"></ul>
-        </article>
-      </template>
     </div>
     <section id="domain-coverage" aria-labelledby="domain-coverage-title">
       <header class="coverage-heading">
