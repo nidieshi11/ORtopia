@@ -4,7 +4,7 @@ Run the two evaluation steps on **one example**, the fixed-capacity operating ro
 
 ```sh
 docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0
-docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo
+docker run --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo
 ```
 
 **Image archive.** Alternatively, download the [release for your processor](https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0) and check SHA256SUMS.txt. From the download directory run `docker load -i ortopia-eval-1.0.0-linux-amd64.tar` (Intel/AMD) or `docker load -i ortopia-eval-1.0.0-linux-arm64.tar` (Apple silicon/ARM64). Then run the demo command above. To build from this directory, run `docker build -t ghcr.io/nidieshi11/ortopia-eval:1.0.0 .`.
@@ -27,7 +27,7 @@ For a numeric instance the solver must return concrete decisions. An independent
 Test the submission workflow in a terminal:
 
 ```sh
-docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -
+docker run --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -
 ```
 
 To score your own schedule for this case, replace the first command with `cat submission.json` on Linux/macOS or `Get-Content -Raw submission.json` in PowerShell. Use the output of `solve` as the format example. The expected recomputed optimum is about 15.786256, with zero deterioration from the published reference at its displayed precision.
