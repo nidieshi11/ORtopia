@@ -16,7 +16,7 @@
     const rows = Array.from(body.querySelectorAll('tr:not(.domain-heading)'), row => ({
       row,
       name: normalize(row.querySelector('th').textContent),
-      valid: Array.from(row.querySelectorAll('td'), cell => Boolean(cell.querySelector('.verdict.pass')))
+      valid: Array.from(row.querySelectorAll('td'), cell => cell.textContent.trim() === '1' || Boolean(cell.querySelector('.verdict.pass')))
     }));
     return { id: body.dataset.domain, body, rows };
   });
