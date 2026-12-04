@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
-  <title>Evaluation · ORtopia</title>
+  <title>Mathematical modeling and end-to-end solving · ORtopia</title>
   <script src="../../../language.js?v=4"></script><script src="../../../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../../language.css?v=2"><link rel="stylesheet" href="../../../theme/benchmark.css?v=compact-tabs-1">
@@ -26,115 +26,66 @@
 </div></header>
 <main class="wrap" id="content">
   <section id="local-evaluation" aria-labelledby="eval-title">
-<h1 id="eval-title">Methods and local evaluation</h1>
-<p>These two tests have separate submissions and scores.</p>
+<h1 id="eval-title">Mathematical modeling and end-to-end solving</h1>
 <div class="eval-methods">
-  <article>
-    <h3><a href="#modeling-test">Mathematical modeling</a></h3>
-    <dl>
-      <dt>Input</dt>
-      <dd>A problem description without mathematical notation</dd>
-      <dt>Capability assessed</dt>
-      <dd>The LLM’s mathematical modeling ability</dd>
-      <dt>Output</dt>
-      <dd>A mathematical model</dd>
-      <dt>Scoring</dt>
-      <dd>Verify the validity of the reformulation using Lean</dd>
-    </dl>
-  </article>
-  <article>
-    <h3><a href="#solving-test">End-to-end solving</a></h3>
-    <dl>
-      <dt>Input</dt>
-      <dd>A problem description with mathematical notation, an instance of the data</dd>
-      <dt>Capability assessed</dt>
-      <dd>The LLM’s end-to-end solving ability</dd>
-      <dt>Output</dt>
-      <dd>Solver code, objective value</dd>
-      <dt>Scoring</dt>
-      <dd>Feasible and gap below 1%</dd>
-    </dl>
-  </article>
+<article>
+<h3><a href="#modeling-test">Mathematical modeling</a></h3>
+<dl>
+<dt>Input</dt>
+<dd>A problem description without mathematical notation</dd>
+
+
+<dt>Output</dt>
+<dd>A mathematical model</dd>
+
+
+</dl>
+</article>
+<article>
+<h3><a href="#solving-test">End-to-end solving</a></h3>
+<dl>
+<dt>Input</dt>
+<dd>A problem description with mathematical notation, an instance of the data</dd>
+
+
+<dt>Output</dt>
+<dd>Solver code, objective value</dd>
+
+
+</dl>
+</article>
 </div>
 <div class="eval-download eval-guide" id="docker-guide">
-<h3>How to run the two tests</h3>
-<details><summary>Set up Docker for the P0012 examples</summary>
+<h3>Instructions</h3>
+<article id="modeling-test"><h4>1. Mathematical modeling</h4>
+<ol>
+<li>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</li>
+<li>Save the decision variables, objective function, and constraints in the resulting formulation.</li>
+<li>To obtain a numerical solution, give the formulation and instance data to the model and ask it to implement the formulation. Run the code to obtain the decision values and the objective value.</li>
+</ol></article>
+<article id="solving-test"><h4>2. End-to-end solving</h4>
+<ol>
+<li>Give the model the problem description file with mathematical notation and the numerical instance. Ask it to write solver code directly from those inputs.</li>
+<li>Save and run the solver code to output the solution and objective value for the instance.</li>
+</ol></article>
+<details><summary>Load the P0012 Docker image</summary>
 <p>Start Docker with Linux containers enabled. Download the image archive for your processor and <code>SHA256SUMS.txt</code> from the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>. Verify the archive’s SHA-256 checksum, then run the command for your architecture from the download directory.</p>
 <p>Intel / AMD 64-bit</p>
 <div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
 <p>Apple silicon / ARM64</p>
 <div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>You can run either test independently. To see the outputs of both built-in examples in one run, use:</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+
+
 </details>
-<article id="modeling-test">
-<h4>Test 1 · Mathematical modeling</h4>
-<ol>
-<li><strong>Give the model the problem.</strong> Provide the problem description file without mathematical notation and ask for a mathematical model.</li>
-<li><strong>Save the submission.</strong> Record the decision variables and their domains, the objective function, and the constraints exactly as the model supplied them.</li>
-<li><strong>Verify the reformulation in Lean.</strong> Formalize the reference and the candidate separately. For every admissible input, check that feasible plans can be mapped in both directions with the same objective value.</li>
-</ol>
-<details><summary>Run the P0012 modeling example in Docker</summary>
-<ol>
-<li>Start Docker and load the 1.0.0 image using “Set up Docker for the P0012 examples” above.</li>
-<li>Open a terminal and run the built-in instance check:
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
-<li>Read the JSON output. Check that <code>explicit_feasible_schedules</code> and <code>reduced_feasible_schedules</code> are both <code>252</code>, and that <code>same_schedules_and_costs</code> is <code>true</code>.</li>
-</ol>
-</details>
-<details><summary>Check the P0012 example proof with Lean</summary>
-<ol>
-<li>Install <a href="https://lean-lang.org/install/">Lean 4</a> outside the Docker image and create a file named <code>P0012.lean</code>.</li>
-<li>Copy the proof below into the file and save it.
-<div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
-    (start duration : Patient → Nat)
-    (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
-    (cost : (Patient → Nat) → (Patient → Nat) → Value)
-    (value : Value) :
-    (∃ recovery : Patient → Nat,
-      (∀ p, recovery p = start p + duration p) ∧
-      allowed start recovery ∧ cost start recovery = value) ↔
-    (allowed start (fun p =&gt; start p + duration p) ∧
-      cost start (fun p =&gt; start p + duration p) = value) := by
-  constructor
-  · intro explicit
-    obtain ⟨recovery, immediate, feasible, sameCost⟩ := explicit
-    have reconstruct : recovery = (fun p =&gt; start p + duration p) := by
-      funext p
-      exact immediate p
-    exact reconstruct ▸ And.intro feasible sameCost
-  · intro reduced
-    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
-<li>Open a terminal in the directory containing the file and run:
-<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div></li>
-<li>Check the exit code immediately afterward. Use <code>$LASTEXITCODE</code> in PowerShell or <code>echo $?</code> in Bash. A value of <code>0</code> means the example proof passed.</li>
-</ol>
-</details>
-</article>
-<article id="solving-test">
-<h4>Test 2 · End-to-end solving</h4>
-<ol>
-<li><strong>Give the model the problem and instance.</strong> Provide the problem description file with mathematical notation and the numerical instance. Ask the model to write solver code and run it to obtain the objective value for that instance.</li>
-<li><strong>Save the submission.</strong> Keep the solver code and the reported objective value. Save the decisions produced by the code in the problem’s submission format so the grader can check them.</li>
-<li><strong>Check feasibility and the gap.</strong> The grader checks the constraints, recomputes the objective from the decisions, and compares it with the reference for the same instance. A feasible solution passes if its gap is strictly below 1%. A feasible solution that matches or improves on the reference passes directly.</li>
-</ol>
-<p id="gurobi-license">If your solver uses Gurobi, install Gurobi in the solver container and configure a license valid for container use. A <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS license</a> requires the solver container to reach the Gurobi license service over the internet.</p>
-<details><summary>P0012 solving example: read the instance, solve, and grade</summary>
-<p>The first command displays the instance, including patient durations, time limits, and costs. The second runs the built-in solver and prints a JSON schedule.</p>
+<details><summary>Run solver code for P0012 in Docker</summary>
+<p>Run the following command in a terminal to read the P0012 instance data.</p>
 <div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>Run the built-in solver to print the schedule for this instance.</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>Pipe the schedule into the independent grader. The example returns <code>feasible: true</code>, <code>objective: "15.7862561634268304"</code>, <code>relative_gap: "0"</code>, and <code>quality_pass: true</code>.</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
+<p>To run generated code, save it as <code>solve.py</code>. Have the script read the instance file from its first argument and print the solution and objective value. For a script that uses only the Python standard library, run the following command from its directory in PowerShell or Bash.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
 </details>
-<details><summary>P0012 solving example: evaluate code generated by an LLM</summary>
-<p>Ask the model to save its code as <code>solve.py</code>, read the instance named by its first argument, and print only the JSON schedule to standard output. Include <code>problem</code> (set to <code>P0012</code>), <code>instance_sha256</code> (the SHA-256 of the original instance bytes), and <code>operations</code>. Submit one surgery and one recovery per patient, each with <code>patient_id</code>, <code>stage</code>, <code>room_id</code>, and an integer <code>start_slot</code>. Use <code>OR / OR_1</code> for surgery and <code>PACU / PACU_1</code> for recovery.</p>
-<p>If the solver uses the Python standard library only, run this command from its directory in PowerShell or Bash:</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>For solvers that require Gurobi or other libraries, run the code in an environment with those dependencies. Save the schedule as UTF-8 <code>submission.json</code>, then run this command from the same directory:</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade /work/submission.json</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>The grader exits with code 0 for a pass, 1 for a feasible solution outside the threshold, and 2 for a malformed or infeasible submission.</p>
-</details>
-</article>
-<p><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">Evaluator source and submission format for this release</a></p>
-</div></section>
+<p id="gurobi-license">If your solver uses Gurobi, install Gurobi in the solver container and configure a license valid for container use. A <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS license</a> requires the solver container to reach the Gurobi license service over the internet.</p>
+</div>
+</section>
 </main></body></html>

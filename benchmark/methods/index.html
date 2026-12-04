@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
-  <title>评估 · ORtopia</title>
+  <title>数学建模与端到端求解 · ORtopia</title>
   <script src="../../language.js?v=4"></script><script src="../../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=compact-tabs-1">
@@ -26,115 +26,66 @@
 </div></header>
 <main class="wrap" id="content">
   <section id="local-evaluation" aria-labelledby="eval-title">
-<h1 id="eval-title">实验方法与本地运行</h1>
-<p>数学建模和端到端求解是两项独立测试，分别提交、分别评分。</p>
+<h1 id="eval-title">数学建模与端到端求解</h1>
 <div class="eval-methods">
-  <article>
-    <h3><a href="#modeling-test">数学建模</a></h3>
-    <dl>
-      <dt>输入</dt>
-      <dd>无符号的问题描述</dd>
-      <dt>评测对象</dt>
-      <dd>大模型的数学建模能力</dd>
-      <dt>输出</dt>
-      <dd>数学模型</dd>
-      <dt>评分</dt>
-      <dd>借助Lean进行有效重构验证</dd>
-    </dl>
-  </article>
-  <article>
-    <h3><a href="#solving-test">端到端求解</a></h3>
-    <dl>
-      <dt>输入</dt>
-      <dd>有符号的问题描述，数据实例</dd>
-      <dt>评测对象</dt>
-      <dd>大模型的端到端求解能力</dd>
-      <dt>输出</dt>
-      <dd>求解代码，求解值</dd>
-      <dt>评分</dt>
-      <dd>可行并且gap小于1%</dd>
-    </dl>
-  </article>
+<article>
+<h3><a href="#modeling-test">数学建模</a></h3>
+<dl>
+<dt>输入</dt>
+<dd>无符号的问题描述</dd>
+
+
+<dt>输出</dt>
+<dd>数学模型</dd>
+
+
+</dl>
+</article>
+<article>
+<h3><a href="#solving-test">端到端求解</a></h3>
+<dl>
+<dt>输入</dt>
+<dd>有符号的问题描述，数据实例</dd>
+
+
+<dt>输出</dt>
+<dd>求解代码，求解值</dd>
+
+
+</dl>
+</article>
 </div>
 <div class="eval-download eval-guide" id="docker-guide">
-<h3>两项测试的操作指南</h3>
-<details><summary>准备 Docker 示例环境（P0012）</summary>
+<h3>运行步骤</h3>
+<article id="modeling-test"><h4>一、数学建模</h4>
+<ol>
+<li>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
+<li>保存模型给出的决策变量、目标函数和约束条件。</li>
+<li>需要数值解时，把这份数学模型和实例数据交给大模型，让它按模型编写求解代码。运行代码，读取决策变量的取值和目标值。</li>
+</ol></article>
+<article id="solving-test"><h4>二、端到端求解</h4>
+<ol>
+<li>把有符号的问题描述文件和数据实例给大模型，让它直接编写求解代码。</li>
+<li>保存并运行求解代码，输出该实例的解和目标值。</li>
+</ol></article>
+<details><summary>载入 P0012 的 Docker 镜像</summary>
 <p>启动支持 Linux 容器的 Docker。从<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>下载适合处理器架构的镜像文件和 <code>SHA256SUMS.txt</code>。核对文件的 SHA-256 后，在下载目录执行对应的一条命令。</p>
 <p>Intel / AMD 64 位</p>
 <div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 <p>Apple silicon / ARM64</p>
 <div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>下文两项测试可分别操作。要在同一次运行中查看两个内置示例的输出，可执行：</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+
+
 </details>
-<article id="modeling-test">
-<h4>测试一 · 数学建模</h4>
-<ol>
-<li><strong>提供题面。</strong>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
-<li><strong>保存提交。</strong>保存大模型给出的决策变量及其取值范围、目标函数和约束条件，以这份原始模型作为评测对象。</li>
-<li><strong>用 Lean 验证有效重构。</strong>分别形式化参考模型和候选模型。在相同的合法输入下，核验两边的可行方案能否双向转换，并保持目标值。</li>
-</ol>
-<details><summary>在 Docker 中运行 P0012 建模示例</summary>
-<ol>
-<li>启动 Docker，按上方「准备 Docker 示例环境（P0012）」中的说明载入 1.0.0 镜像。</li>
-<li>打开终端，运行内置实例检查：
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
-<li>查看输出的 JSON。确认 <code>explicit_feasible_schedules</code> 和 <code>reduced_feasible_schedules</code> 都是 <code>252</code>，且 <code>same_schedules_and_costs</code> 为 <code>true</code>。</li>
-</ol>
-</details>
-<details><summary>用 Lean 核验 P0012 示例证明</summary>
-<ol>
-<li>在镜像外安装 <a href="https://lean-lang.org/install/">Lean 4</a>，新建文件 <code>P0012.lean</code>。</li>
-<li>复制以下证明代码，粘贴到文件中并保存。
-<div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
-    (start duration : Patient → Nat)
-    (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
-    (cost : (Patient → Nat) → (Patient → Nat) → Value)
-    (value : Value) :
-    (∃ recovery : Patient → Nat,
-      (∀ p, recovery p = start p + duration p) ∧
-      allowed start recovery ∧ cost start recovery = value) ↔
-    (allowed start (fun p =&gt; start p + duration p) ∧
-      cost start (fun p =&gt; start p + duration p) = value) := by
-  constructor
-  · intro explicit
-    obtain ⟨recovery, immediate, feasible, sameCost⟩ := explicit
-    have reconstruct : recovery = (fun p =&gt; start p + duration p) := by
-      funext p
-      exact immediate p
-    exact reconstruct ▸ And.intro feasible sameCost
-  · intro reduced
-    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
-<li>在文件所在目录打开终端，执行：
-<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div></li>
-<li>检查退出码：PowerShell 中输入 <code>$LASTEXITCODE</code>，Bash 中输入 <code>echo $?</code>。返回 <code>0</code> 表示示例证明通过。</li>
-</ol>
-</details>
-</article>
-<article id="solving-test">
-<h4>测试二 · 端到端求解</h4>
-<ol>
-<li><strong>提供题面和实例。</strong>把有符号的问题描述文件和该题的数值实例给大模型，要求它编写求解代码，并运行代码得到该实例的求解值。</li>
-<li><strong>保存提交。</strong>保存求解代码和求解值。将代码生成的具体决策按该题的提交格式写入文件，供评分器检查。</li>
-<li><strong>检查可行性与 Gap。</strong>评分器逐项检查约束，并根据提交的决策重新计算目标值，与同一实例的参考值比较。可行且 Gap 严格小于 1% 才达标。达到或优于参考值的可行解直接通过。</li>
-</ol>
-<p id="gurobi-license">如果求解代码使用 Gurobi，需在求解容器中安装 Gurobi，并配置支持容器使用的有效许可证。使用 <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS 许可证</a>时，求解容器须能联网访问 Gurobi 许可服务。</p>
-<details><summary>P0012 求解示例：读取实例、求解并评分</summary>
-<p>第一条命令显示实例的患者时长、工作时限和成本参数。第二条运行内置求解器，输出排程 JSON。</p>
+<details><summary>在 Docker 中运行 P0012 求解代码</summary>
+<p>在终端运行以下命令，读取 P0012 的实例数据。</p>
 <div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>运行内置求解器，输出该实例的排程。</p>
 <div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>下面的命令将排程传给独立评分器。示例结果为 <code>feasible: true</code>、<code>objective: "15.7862561634268304"</code>、<code>relative_gap: "0"</code>、<code>quality_pass: true</code>。</p>
-<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
+<p>运行自己生成的代码时，将脚本保存为 <code>solve.py</code>，让脚本从第一个命令行参数读取实例文件并打印解和目标值。如果脚本只使用 Python 标准库，在脚本目录用 PowerShell 或 Bash 执行下面的命令。</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
 </details>
-<details><summary>P0012 求解示例：评测大模型生成的代码</summary>
-<p>让模型将代码保存为 <code>solve.py</code>，从第一个命令行参数读取实例文件，向标准输出写入 JSON 排程。提交包含 <code>problem</code>（取值 <code>P0012</code>）、<code>instance_sha256</code>（实例文件原始字节的 SHA-256）和 <code>operations</code>。每位患者各有一条手术记录和一条恢复记录，每条含 <code>patient_id</code>、<code>stage</code>、<code>room_id</code> 和整数 <code>start_slot</code>。手术使用 <code>OR / OR_1</code>，恢复使用 <code>PACU / PACU_1</code>。</p>
-<p>若代码仅使用 Python 标准库，在文件所在目录用 PowerShell 或 Bash 执行：</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>若代码需要 Gurobi 等第三方库，在配置好依赖的求解环境中运行，并将排程保存为 UTF-8 编码的 <code>submission.json</code>。在该文件所在目录执行：</p>
-<div class="eval-command"><pre><code>docker run --rm --network none --mount "type=bind,source=${PWD},target=/work,readonly" ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade /work/submission.json</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>评分器退出码 0 表示通过，1 表示可行但未达到质量阈值，2 表示提交格式错误或不可行。</p>
-</details>
-</article>
-<p><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">查看此版本的评测程序与提交格式</a></p>
-</div></section>
+<p id="gurobi-license">如果求解代码使用 Gurobi，需在求解容器中安装 Gurobi，并配置支持容器使用的有效许可证。使用 <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS 许可证</a>时，求解容器须能联网访问 Gurobi 许可服务。</p>
+</div>
+</section>
 </main></body></html>
