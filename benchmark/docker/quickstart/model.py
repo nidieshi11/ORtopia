@@ -248,7 +248,17 @@ def solver_source(response):
             else:
                 kept.append(stmt)
         module = ast.Module(body=kept, type_ignores=[])
-        return ast.unparse(module) + '\n\n\n' + SOLVER_DRIVER
+        solve = next(node for node in reversed(kept) if isinstance(node, ast.FunctionDef) and node.name == 'solve')
+        argument = (solve.args.posonlyargs + solve.args.args)[0].arg
+        # Some generators explicitly decode their argument before using it.
+        # Give those functions the original UTF-8 JSON text.
+        body = [node for node in solve.body if not isinstance(node, ast.Expr) or not isinstance(node.value, ast.Constant)]
+        first_value = getattr(body[0], 'value', None) if body else None
+        reads_text = (isinstance(first_value, ast.Call) and ast.unparse(first_value.func) == 'json.loads'
+                      and bool(first_value.args) and isinstance(first_value.args[0], ast.Name)
+                      and first_value.args[0].id == argument)
+        driver = SOLVER_DRIVER.replace('solve(json.load(source))', 'solve(source.read())') if reads_text else SOLVER_DRIVER
+        return ast.unparse(module) + '\n\n\n' + driver
     return source
 
 

@@ -11,12 +11,11 @@ def solver_reply(prompt):
     assert json.loads(instance) == {"d": 5, "c": 3}, "Changed solver instance"
     return """```python
 import json
-import sys
 
-with open(sys.argv[1], encoding="utf-8") as file:
-    instance = json.load(file)
-x = instance["d"]
-print(json.dumps({"solution": {"x": x}, "objective": instance["c"] * x}))
+def solve(instance):
+    data = json.loads(instance)
+    x = data["d"]
+    return {"solution": {"x": x}, "objective": data["c"] * x}
 ```"""
 
 
