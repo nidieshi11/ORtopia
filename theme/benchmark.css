@@ -347,27 +347,74 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   .solve-chart-logo { forced-color-adjust: none; }
 }
 
-/* Domain summary and problem browser */
-.category-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .7rem 1.25rem; }
-.category-heading h3 { margin: 0; }
+/* Per-model charts use the same zero-to-100% scale in every card. */
 .category-overview { margin-top: 1.45rem; }
-.category-model, .category-note { color: var(--muted); font-size: .9rem; }
-.category-model select, #problem-domain {
+.domain-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: .85rem;
+}
+.domain-chart {
+  min-width: 0;
+  padding: 1.05rem 1.1rem .75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  --bar-ink: #38766b;
+  --bar-track: #e1e7dd;
+}
+html[data-theme="ink"] .domain-chart { --bar-ink: #79bcaa; --bar-track: #34423c; }
+.domain-chart header { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .8rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+.domain-chart h4 { margin: 0; font: 650 1.02rem/1.25 var(--sans); color: var(--ink); }
+.domain-chart .model-identity { display: inline-flex; align-items: center; gap: .55rem; }
+.domain-chart .model-logo { display: block; flex: none; width: 2rem; height: 2rem; padding: .29rem; border: 1px solid #d6cfc4; border-radius: .45rem; background: #fffdf9; object-fit: contain; }
+.domain-chart .domain-chart-overall { margin: 0 0 0 auto; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.domain-chart-overall span { font-weight: 600; }
+.domain-chart table { margin: .45rem 0 0; table-layout: fixed; }
+.domain-chart col.chart-name-col { width: 39%; }
+.domain-chart col.chart-count-col { width: 4.6rem; }
+.domain-chart col.chart-rate-col { width: 3.5rem; }
+.domain-chart th, .domain-chart td { border: 0; padding: .35rem .22rem; line-height: 1.25; }
+.domain-chart thead th { background: transparent; color: var(--muted); font-size: .73rem; font-weight: 500; }
+.domain-chart tbody th { font-size: .83rem; font-weight: 500; padding-inline-end: .5rem; }
+.domain-chart th:first-child { padding-inline-start: 0; }
+.domain-chart tr > :nth-child(n+3) { text-align: end; }
+.domain-chart tr > :last-child { padding-inline-end: 0; }
+.domain-chart .category-jump { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: .17em; }
+.domain-chart .category-jump:hover { color: var(--accent); text-decoration-color: currentColor; }
+.domain-chart-track { display: block; height: .56rem; overflow: hidden; border-radius: .2rem; background: var(--bar-track); }
+.domain-chart-fill { display: block; height: 100%; background: var(--bar-ink); border-radius: inherit; }
+.domain-chart-count { color: var(--muted); font-size: .79rem; }
+.domain-chart-percent { color: var(--ink); font-weight: 650; font-size: .86rem; }
+@media (max-width: 58rem) {
+  .domain-chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 32rem) {
+  .domain-chart { padding: .8rem .85rem .6rem; }
+  .domain-chart header { align-items: start; flex-direction: column; }
+  .domain-chart .domain-chart-overall { margin: 0 0 0 2.55rem; }
+  .domain-chart table, .domain-chart tbody { display: block; }
+  .domain-chart colgroup { display: none; }
+  .domain-chart thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .domain-chart tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 3.55rem; grid-template-areas: "domain rate" "bar count"; align-items: center; gap: .22rem .65rem; padding: .35rem 0; }
+  .domain-chart tbody th, .domain-chart tbody td { padding: 0; }
+  .domain-chart tbody th { grid-area: domain; text-align: start; }
+  .domain-chart-bar { grid-area: bar; }
+  .domain-chart-count { grid-area: count; font-size: .73rem; }
+  .domain-chart-percent { grid-area: rate; }
+  .domain-chart-track { height: .42rem; }
+}
+@media (forced-colors: active) {
+  .domain-chart-track { outline: 1px solid CanvasText; }
+  .domain-chart-fill { forced-color-adjust: none; background: Highlight; }
+}
+
+#problem-domain {
   max-width: 100%; padding: .45rem .6rem; border-radius: .35rem; border: 1px solid var(--line);
   font: inherit; background: var(--surface); color: var(--ink);
 }
-.category-model select { margin-inline-start: .45rem; }
-.category-note { margin: .5rem 0 .85rem; }
-.category-summary { table-layout: fixed; }
-.category-summary thead th:first-child { width: 42%; }
-.category-summary thead th:nth-child(2) { width: 58%; }
-.category-summary thead th { text-wrap: balance; }
-.category-summary th, .category-summary td { padding-block: .48rem; }
-.category-jump { font-weight: 600; text-decoration-thickness: 1px; }
-.category-rate { display: flex; align-items: center; gap: .8rem; }
-.category-track { flex: 1; height: .38rem; background: var(--tint); border-radius: 1rem; overflow: hidden; }
-.category-track span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-.category-value { min-width: 5.4ch; color: var(--ink); text-align: end; font-weight: 650; }
 #case-list-title { margin-top: 2rem; scroll-margin-top: 1rem; }
 #problems .filter-tools { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: .6rem; }
 #problem-domain { margin-top: .35rem; }
@@ -376,13 +423,6 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   background: var(--tint); color: var(--ink); font-weight: 650; text-align: start;
 }
 @media (max-width: 42rem) {
-  .category-model { display: grid; gap: .25rem; }
-  .category-model select { margin: 0; }
-  .category-summary th, .category-summary td { padding: .48rem .35rem; }
-  .category-summary { font-size: .87rem; }
-  .category-summary thead th:first-child { width: 43%; }
-  .category-summary thead th:nth-child(2) { width: 57%; }
-  .category-rate { gap: .35rem; }
   #problems .filter-tools { align-items: stretch; }
   #problems .filter-tools > div { flex: 1 1 11rem; min-width: 0; }
   #problem-domain, #problem-search { width: 100%; }

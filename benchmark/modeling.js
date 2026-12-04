@@ -3,7 +3,6 @@
   if (!section) return;
   const search = section.querySelector('#problem-search');
   const domain = section.querySelector('#problem-domain');
-  const model = section.querySelector('#category-model');
   const previous = section.querySelector('#prev');
   const next = section.querySelector('#next');
   const pageLabel = section.querySelector('#result-range');
@@ -45,25 +44,57 @@
     next.disabled = first + pageSize >= matches;
   }
 
-  function updateRates() {
-    const selected = model.value === 'all' ? null : model.value.split(',').map(Number);
-    for (const summary of section.querySelectorAll('.category-summary tr[data-domain]')) {
-      const { rows } = byDomain.get(summary.dataset.domain);
-      let successes = 0;
-      let submissions = 0;
-      for (const entry of rows) {
-        entry.valid.forEach((valid, index) => {
-          if (selected && !selected.includes(index)) return;
-          successes += Number(valid);
-          submissions++;
-        });
+  function renderDomainCharts() {
+    const grid = section.querySelector('.domain-chart-grid');
+    const template = section.querySelector('#domain-chart-template');
+    const columns = Array.from(section.querySelectorAll('.case-results thead th[scope="col"]'))
+      .slice(1).map(cell => normalize(cell.textContent));
+    const cards = document.createDocumentFragment();
+    for (const identity of document.querySelectorAll('.model-scores tbody .model-identity')) {
+      const name = identity.querySelector('.model-label').textContent;
+      const column = columns.indexOf(normalize(name));
+      if (column === -1) continue;
+
+      const results = groups.map(({ body, rows }) => {
+        const passed = rows.filter(entry => entry.valid[column]).length;
+        return {
+          id: body.dataset.domain,
+          label: body.querySelector('.domain-heading th').textContent.trim(),
+          passed, total: rows.length, rate: rows.length ? passed / rows.length : 0
+        };
+      });
+      // Equal rates keep the domain order of the case table.
+      results.sort((a, b) => b.rate - a.rate);
+
+      const card = template.content.firstElementChild.cloneNode(true);
+      const heading = card.querySelector('h4');
+      heading.id = 'domain-model-' + column;
+      heading.append(identity.cloneNode(true));
+      card.querySelector('table').setAttribute('aria-labelledby', heading.id);
+
+      const total = results.reduce((sum, result) => sum + result.total, 0);
+      const passed = results.reduce((sum, result) => sum + result.passed, 0);
+      card.querySelector('.domain-chart-overall span').textContent =
+        total ? `${passed}/${total} · ${(100 * passed / total).toFixed(1)}%` : '—';
+
+      const body = card.querySelector('tbody');
+      const rowTemplate = body.firstElementChild;
+      rowTemplate.remove();
+      for (const result of results) {
+        const row = rowTemplate.cloneNode(true);
+        row.dataset.domain = result.id;
+        const link = row.querySelector('.category-jump');
+        link.href = '#cases-' + result.id;
+        link.textContent = result.label;
+        row.querySelector('.domain-chart-fill').style.width = (100 * result.rate) + '%';
+        row.querySelector('.domain-chart-count').textContent = result.passed + '/' + result.total;
+        row.querySelector('.domain-chart-percent').textContent =
+          result.total ? (100 * result.rate).toFixed(1) + '%' : '—';
+        body.append(row);
       }
-      const count = summary.querySelector('.category-count');
-      if (count) count.textContent = successes + '/' + submissions;
-      const rate = (100 * successes / submissions).toFixed(1) + '%';
-      summary.querySelector('.category-value').textContent = rate;
-      summary.querySelector('.category-track span').style.width = rate;
+      cards.append(card);
     }
+    if (cards.childElementCount) grid.replaceChildren(cards);
   }
 
   function resetPage() { page = 0; showPage(); }
@@ -75,7 +106,6 @@
   });
   previous.addEventListener('click', () => { page--; showPage(); });
   next.addEventListener('click', () => { page++; showPage(); });
-  model.addEventListener('change', updateRates);
 
   function selectLinkedDomain() {
     if (!location.hash.startsWith('#cases-')) return;
@@ -88,6 +118,7 @@
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: 'start' });
   }
+  renderDomainCharts();
   section.querySelectorAll('.category-jump').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -97,10 +128,8 @@
     });
   });
   window.addEventListener('hashchange', selectLinkedDomain);
-  model.closest('label').hidden = false;
   section.querySelector('.filter-tools').hidden = false;
   section.querySelector('.page-controls').hidden = false;
-  updateRates();
   showPage();
   selectLinkedDomain();
 })();
