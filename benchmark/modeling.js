@@ -157,11 +157,6 @@
       heading.append(identity.cloneNode(true));
       card.querySelector('table').setAttribute('aria-labelledby', heading.id);
 
-      const total = results.reduce((sum, result) => sum + result.total, 0);
-      const passed = results.reduce((sum, result) => sum + result.passed, 0);
-      card.querySelector('.domain-chart-overall span').textContent =
-        total ? `${passed}/${total} · ${(100 * passed / total).toFixed(1)}%` : '—';
-
       const body = card.querySelector('tbody');
       const rowTemplate = body.firstElementChild;
       rowTemplate.remove();
