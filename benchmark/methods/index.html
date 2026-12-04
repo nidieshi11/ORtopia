@@ -109,6 +109,7 @@
 <p>评分器检查每位患者的两阶段操作、房间冲突、立即转运和时间边界，再独立计算目标值。内置解应返回 <code>feasible: true</code>、<code>objective: "15.7862561634268304"</code>、<code>relative_gap: "0"</code> 和 <code>quality_pass: true</code>。退出码 0 表示通过，1 表示可行但未达到目标阈值，2 表示提交格式错误或排程不可行。</p>
 <h4>5. 提交自己的求解结果</h4>
 <p>将第 3 步的有符号题面、实例数据和下面的提交格式交给待测模型，请它编写 <code>solve.py</code>。脚本从第一个命令行参数读取实例文件，只向标准输出写入 JSON 排程。下面的命令适用于使用 Python 标准库的代码。</p>
+<p id="gurobi-license">如果求解代码使用 Gurobi，需在求解容器中安装 Gurobi，并配置支持容器使用的有效许可证。使用 <a href="https://support.gurobi.com/hc/en-us/articles/13232844297489-How-do-I-set-up-a-Web-License-Service-WLS-license">WLS 许可证</a>时，求解容器须能联网访问 Gurobi 许可服务。</p>
 <p>顶层字段为 <code>problem</code>（取值 <code>P0012</code>）、<code>instance_sha256</code>（实例文件原始字节的 SHA-256）和 <code>operations</code>。每位患者各提交一次手术和一次恢复。每条记录含 <code>patient_id</code>、<code>stage</code>、<code>room_id</code> 和整数 <code>start_slot</code>。手术使用 <code>OR</code> 和 <code>OR_1</code>，恢复使用 <code>PACU</code> 和 <code>PACU_1</code>。</p>
 <p>在保存 <code>solve.py</code> 的目录中用 PowerShell 或 Bash 运行下面的命令。第一个容器执行模型生成的代码，第二个容器为它返回的排程评分。</p>
 <div class="eval-command"><pre><code>docker run --rm --network none --mount &quot;type=bind,source=${PWD},target=/work,readonly&quot; --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
