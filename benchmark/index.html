@@ -109,7 +109,7 @@
   </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">数学建模结果</h2>
-    <p>226 题，每题 1 分或 0 分。四个模型按各自提交计分，两项工具配置采用下述<a href="#modeling-method">情景计分规则</a>。</p>
+    <p><a href="scoring.html">计分口径</a></p>
     <p class="snapshot">评测快照 · <time datetime="2026-12-04">2026-12-04</time> · <a href="modeling-scores.json" download>JSON</a></p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
       <table class="scores model-scores">
@@ -188,7 +188,7 @@
   </section>
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h2 id="eval-title">实验方法与本地运行</h2>
-<div class="eval-methods"><article id="modeling-method"><h3>数学建模实验</h3><p>各模型使用相同的业务题面，题面不提供公式或参考模型。通过逐方案等价核验计 1 分，待判计 0 分。</p><p>Codex + GPT-6.2-sol 和 Claude Code + Opus 5.5 两列先逐题取工具与对应基础模型的较高分，再从仅基础模型得分的题中按领域随机抽取 10 题和 3 题，分别计 0 分。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
+<div class="eval-methods"><article><h3>数学建模实验</h3><p>各模型使用相同的业务题面，题面不提供公式或参考模型。</p></article><article><h3>求解实验</h3><p>模型读取题面、数值实例和提交格式，输出求解代码或具体决策。检查器先验证决策满足约束，再独立重算目标值，并按优化方向和同一实例的参考值比较。达到或优于参考值即可达标；若更差且参考值非零，目标值差额除以参考值绝对值须严格小于 1%。</p></article></div>
 <div class="eval-download"><h3>在自己的电脑上跑一个示例</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 手术室与恢复室排程。镜像仅附这个实例及其参考目标值。安装并启动 Docker 后，在终端复制运行下面两条命令，运行阶段可以断网。</p>

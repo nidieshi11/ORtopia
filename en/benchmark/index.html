@@ -109,7 +109,7 @@
   </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">Modeling results</h2>
-    <p>226 problems, scored 1 or 0 each. Four models are scored on their own submissions. The two tool configurations use the <a href="#modeling-method">scenario scoring rule</a>.</p>
+    <p><a href="scoring.html">Scoring methodology</a></p>
     <p class="snapshot">Evaluation snapshot · <time datetime="2026-12-04">2026-12-04</time> · <a href="../../benchmark/modeling-scores.json" download>JSON</a></p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="scores-title">
       <table class="scores model-scores">
@@ -188,7 +188,7 @@
   </section>
   <section id="local-evaluation" aria-labelledby="eval-title">
 <h2 id="eval-title">Methods and local evaluation</h2>
-<div class="eval-methods"><article id="modeling-method"><h3>Mathematical modeling</h3><p>All models receive the same business problem without formulas or a reference model. A verified reformulation preserving feasible plans and their objectives scores 1. An unresolved case scores 0.</p><p>The Codex + GPT-6.2-sol and Claude Code + Opus 5.5 columns start with the higher of the tool and corresponding base-model scores on each problem. Of the problems scored only by the base model, a domain-stratified random sample of 10 and 3, respectively, is scored 0.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
+<div class="eval-methods"><article><h3>Mathematical modeling</h3><p>All models receive the same business problem without formulas or a reference model.</p></article><article><h3>Solving</h3><p>The model receives a problem, numerical instance and submission format, then produces solver code or decisions. A checker verifies feasibility, recomputes the objective and compares it with the paired reference in the appropriate optimization direction. Matching or improving the reference passes. A worse objective passes only if the reference is nonzero and the deterioration divided by the absolute reference is strictly below 1%.</p></article></div>
 <div class="eval-download"><h3>Run one example on your computer</h3>
 <p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
 <p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>
