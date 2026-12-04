@@ -145,36 +145,42 @@
     return part;
   }
 
-  function renderCoverage(domains) {
+  function meanResult(sum, total, modelCount) {
+    const meanCount = Number((sum / modelCount).toFixed(2));
+    const rate = 100 * sum / (total * modelCount);
+    const mark = barPart('coverage-count', '');
+    mark.append(barPart('mean-rate', rate.toFixed(2) + '%'),
+      barPart('mean-count', meanCount + ' / ' + total));
+    return { mark, rate };
+  }
+
+  function renderDomainAverages(domains, modelCount) {
     const list = section.querySelector('.coverage-list');
     const items = document.createDocumentFragment();
-    let coveredCount = 0;
-    let problemCount = 0;
-    for (const { id, label, total, covered } of domains) {
-      coveredCount += covered;
-      problemCount += total;
+    let allPasses = 0;
+    let allProblems = 0;
+    for (const { id, label, total, sum } of domains) {
+      allPasses += sum;
+      allProblems += total;
+      const { mark, rate } = meanResult(sum, total, modelCount);
       const item = document.createElement('li');
       item.dataset.domain = id;
       const link = domainLink(id, '');
-      link.setAttribute('aria-label', english
-        ? label + ', ' + covered + ' of ' + total + ' problems with a verified reformulation'
-        : label + '，' + total + ' 题中有 ' + covered + ' 题已有效重构');
+      const track = barPart('coverage-total', '');
+      const fill = barPart('coverage-pass', '');
+      fill.style.width = rate + '%';
+      track.append(fill);
       const plot = barPart('coverage-plot', '');
       plot.setAttribute('aria-hidden', 'true');
-      const entire = barPart('coverage-total', '');
-      const passed = barPart('coverage-pass', '');
-      passed.style.width = (100 * covered / total) + '%';
-      entire.append(passed);
-      plot.append(entire);
-      const count = barPart('coverage-count', covered + ' / ' + total);
-      count.append(barPart('coverage-rate', (100 * covered / total).toFixed(1) + '%'));
-      link.append(barPart('coverage-name', label), plot, count);
+      plot.append(track);
+      link.append(barPart('coverage-name', label), plot, mark);
       item.append(link);
       items.append(item);
     }
     list.replaceChildren(items);
     const summary = section.querySelector('.coverage-summary-count');
-    if (summary) summary.textContent = coveredCount + ' / ' + problemCount;
+    const { mark } = meanResult(allPasses, allProblems, modelCount);
+    summary.replaceChildren(...mark.childNodes);
   }
 
   function renderModelCounts(domains, models) {
@@ -280,8 +286,7 @@
     table.tHead.replaceChildren(head);
 
     const pairs = domains.flatMap(d => d.passes.map(passed => ({ passed, total: d.total })));
-    const byAverage = domains.map(d => ({ ...d, sum: d.passes.reduce((a, b) => a + b, 0) }))
-      .sort((a, b) => b.sum * a.total - a.sum * b.total);
+    const byAverage = [...domains].sort((a, b) => b.sum * a.total - a.sum * b.total);
     const body = document.createDocumentFragment();
     for (const { id, label, total, passes } of byAverage) {
       const row = document.createElement('tr');
@@ -412,17 +417,19 @@
     }
     if (!models.length) return;
 
-    const domains = groups.filter(group => group.rows.length > 0).map(({ id, body, rows }) => ({
-      id, label: body.querySelector('.domain-heading th').textContent.trim(), total: rows.length,
-      covered: rows.filter(entry => models.some(({ column }) => entry.valid[column])).length,
-      passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
-    }));
+    const domains = groups.filter(group => group.rows.length > 0).map(({ id, body, rows }) => {
+      const passes = models.map(({ column }) => rows.filter(entry => entry.valid[column]).length);
+      return {
+        id, label: body.querySelector('.domain-heading th').textContent.trim(), total: rows.length,
+        passes, sum: passes.reduce((sum, count) => sum + count, 0)
+      };
+    });
     if (!domains.length) return;
-    const byCoverage = [...domains].sort((a, b) => a.covered * b.total - b.covered * a.total);
+    const hardestFirst = [...domains].sort((a, b) => a.sum * b.total - b.sum * a.total);
     renderDomainModelRanking(domains, models);
     renderJointHeatmap(domains, models);
-    renderCoverage(byCoverage);
-    renderModelCounts(byCoverage, models);
+    renderDomainAverages(hardestFirst, models.length);
+    renderModelCounts(hardestFirst, models);
     renderDifficultyByModel(domains, models);
     renderRadar(domains, models);
   }
