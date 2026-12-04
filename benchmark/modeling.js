@@ -129,11 +129,113 @@
     next.disabled = first + pageSize >= matches;
   }
 
+  function svgElement(tag, attributes, text) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function radarLabelLines(label) {
+    const lines = [];
+    for (const word of label.split(/\s+/)) {
+      const last = lines.length - 1;
+      if (last >= 0 && lines[last].length + word.length < 22) lines[last] += ' ' + word;
+      else lines.push(word);
+    }
+    return lines;
+  }
+
+  function drawRadar(card, results, name) {
+    const radius = 116;
+    const axes = results.map((_, i) => {
+      const angle = 2 * Math.PI * i / results.length;
+      return { x: Math.sin(angle), y: -Math.cos(angle) };
+    });
+    // The same axes and scale are used on every card, regardless of the scores.
+    const points = rates => axes.map(({ x, y }, i) =>
+      (x * radius * rates[i]).toFixed(3) + ',' + (y * radius * rates[i]).toFixed(3)
+    ).join(' ');
+    const chart = svgElement('svg', { class: 'radar-svg', viewBox: '-314 -177 628 354', role: 'group' });
+    const titleId = card.querySelector('h4').id + '-chart-title';
+    chart.setAttribute('aria-labelledby', titleId);
+    chart.append(svgElement('title', { id: titleId }, name + (english
+      ? ' — modeling pass rates by domain, from 0% to 100%'
+      : ' — 各领域建模通过率，范围 0% 至 100%')));
+    for (const { x, y } of axes) {
+      chart.append(svgElement('line', { class: 'radar-axis', x1: 0, y1: 0, x2: x * radius, y2: y * radius }));
+    }
+    for (const rate of [.25, .5, .75, 1]) {
+      chart.append(svgElement('polygon', { class: 'radar-ring', points: points(results.map(() => rate)) }));
+    }
+    chart.append(svgElement('polygon', { class: 'radar-area', points: points(results.map(r => r.rate)) }));
+
+    const key = card.querySelector('.radar-key');
+    results.forEach(({ id, label, passed, total, rate }, i) => {
+      const { x, y } = axes[i];
+      const percent = total ? (100 * rate).toFixed(1) + '%' : '—';
+      const count = passed + '/' + total;
+      const tooltip = label + ' · ' + count + ' · ' + percent;
+      const href = '#cases-' + id;
+      const link = svgElement('a', {
+        class: 'category-jump radar-label-link', href, 'data-domain': id, 'aria-label': tooltip
+      });
+      link.append(svgElement('title', {}, tooltip));
+      link.append(svgElement('circle', {
+        class: 'radar-point', 'data-domain': id, cx: x * radius * rate, cy: y * radius * rate, r: 2.7
+      }));
+
+      const centered = Math.abs(x) < .01;
+      const anchor = centered ? 'middle' : (x > 0 ? 'start' : 'end');
+      const labelX = centered ? 0 : 135 * x + Math.sign(x) * 5;
+      // Space side labels evenly so multi-line domain names have room near the poles.
+      const labelY = centered ? Math.sign(y) * 152 : 168 * Math.asin(y) / (Math.PI / 2);
+      const lines = radarLabelLines(label);
+      const text = svgElement('text', { class: 'radar-label', 'text-anchor': anchor });
+      const firstY = labelY + 4 - lines.length * 7;
+      lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
+      text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
+      link.append(text, svgElement('text', {
+        class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
+      }, i + 1));
+      chart.append(link);
+
+      const item = document.createElement('li');
+      item.dataset.domain = id;
+      const keyLink = document.createElement('a');
+      keyLink.className = 'category-jump';
+      keyLink.href = href;
+      for (const [className, value] of [['name', label], ['count', count], ['rate', percent]]) {
+        const part = document.createElement(className === 'rate' ? 'strong' : 'span');
+        part.className = 'radar-key-' + className;
+        part.textContent = value;
+        keyLink.append(part);
+        if (className === 'name') {
+          const track = document.createElement('span');
+          track.className = 'domain-bar-track';
+          track.setAttribute('aria-hidden', 'true');
+          const fill = document.createElement('span');
+          fill.className = 'domain-bar-fill';
+          fill.style.width = (100 * rate) + '%';
+          track.append(fill);
+          keyLink.append(track);
+        }
+      }
+      item.append(keyLink);
+      key.append(item);
+    });
+    card.querySelector('.radar-plot').append(chart);
+  }
+
   function renderDomainCharts() {
     const grid = section.querySelector('.domain-chart-grid');
     const template = section.querySelector('#domain-chart-template');
     const columns = Array.from(section.querySelectorAll('.case-results thead th[scope="col"]'))
       .slice(1).map(cell => normalize(cell.textContent));
+    const companies = {
+      claude: ['Anthropic', 'anthropic.svg'], gemini: ['Google', 'google.svg'],
+      openai: ['OpenAI', 'openai.svg'], deepseek: ['DeepSeek', 'deepseek.svg']
+    };
     const cards = document.createDocumentFragment();
     for (const identity of document.querySelectorAll('.model-scores tbody .model-identity')) {
       const name = identity.querySelector('.model-label').textContent;
@@ -148,30 +250,21 @@
           passed, total: rows.length, rate: rows.length ? passed / rows.length : 0
         };
       });
-      // Equal rates keep the domain order of the case table.
-      results.sort((a, b) => b.rate - a.rate);
-
       const card = template.content.firstElementChild.cloneNode(true);
       const heading = card.querySelector('h4');
       heading.id = 'domain-model-' + column;
       heading.append(identity.cloneNode(true));
-      card.querySelector('table').setAttribute('aria-labelledby', heading.id);
-
-      const body = card.querySelector('tbody');
-      const rowTemplate = body.firstElementChild;
-      rowTemplate.remove();
-      for (const result of results) {
-        const row = rowTemplate.cloneNode(true);
-        row.dataset.domain = result.id;
-        const link = row.querySelector('.category-jump');
-        link.href = '#cases-' + result.id;
-        link.textContent = result.label;
-        row.querySelector('.domain-chart-fill').style.width = (100 * result.rate) + '%';
-        row.querySelector('.domain-chart-count').textContent = result.passed + '/' + result.total;
-        row.querySelector('.domain-chart-percent').textContent =
-          result.total ? (100 * result.rate).toFixed(1) + '%' : '—';
-        body.append(row);
+      const logo = heading.querySelector('img');
+      if (logo) {
+        const brand = logo.getAttribute('src').split('/').pop().replace(/\.svg$/, '');
+        card.dataset.brand = brand;
+        if (Object.hasOwn(companies, brand)) {
+          const [company, filename] = companies[brand];
+          logo.setAttribute('src', logo.getAttribute('src').replace(/[^/]+$/, filename));
+          logo.alt = company;
+        }
       }
+      drawRadar(card, results, name);
       cards.append(card);
     }
     if (cards.childElementCount) grid.replaceChildren(cards);
@@ -214,7 +307,7 @@
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      replaceHash(link.hash);
+      replaceHash(link.getAttribute('href'));
       selectLinkedDomain();
     });
   });
