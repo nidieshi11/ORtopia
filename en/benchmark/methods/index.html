@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../../theme/analytics.css">
 <script defer src="../../../analytics-consent.js"></script>
 <script defer src="../../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
-<link rel="stylesheet" href="../../../benchmark/local-eval.css?v=3"><script defer src="../../../benchmark/local-eval.js?v=1"></script>
+<link rel="stylesheet" href="../../../benchmark/local-eval.css?v=4"><script defer src="../../../benchmark/local-eval.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -55,13 +55,67 @@
     </dl>
   </article>
 </div>
-<div class="eval-download"><h3>Run one example on your computer</h3>
-<p class="eval-meta">Docker · v1.0.0 · Linux amd64 / arm64</p>
-<p>P0012 schedules patients through an operating room and recovery room. Only this instance and its reference objective are included. Start Docker, then run the following commands in a terminal. The evaluation runs offline.</p>
-<p class="eval-label">1. Pull the versioned image</p><div class="eval-command"><pre><code>docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
-<p class="eval-label">2. Run the modeling and solving example</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
-<p>Both formulations should produce 252 feasible schedules and agree on each cost. The solved schedule should pass feasibility, have an objective of about 15.786256 and report quality_pass as true.</p>
-<details><summary>Run solving and grading separately</summary><p>The first program emits a schedule. The second reads it from standard input and grades it. You can substitute your own JSON schedule for the same instance.</p><div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm -i --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div></details>
-<p class="eval-status">If anonymous registry pulls are unavailable, download the public image archive below.</p><p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">Download offline image and checksums</a><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">Source and submission format</a></p>
+<div class="eval-download eval-guide" id="docker-guide">
+<h3>Run mathematical modeling and end-to-end solving with Docker</h3>
+<p>This walkthrough uses P0012, operating and recovery room scheduling, on instance <code>small/I001</code>. The image includes one numerical instance and a deterministic solver. To evaluate your own LLM, have it produce the formulation or solver code, then follow the corresponding checks below.</p>
+<h4>1. Set up the image and run the complete example</h4>
+<p>Start Docker with Linux containers enabled. Download the image archive for your processor and <code>SHA256SUMS.txt</code> from the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>. Verify the archive’s SHA-256 checksum, then run the command for your architecture from the download directory.</p>
+<p>Intel / AMD 64-bit</p>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-amd64.tar</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>Apple silicon / ARM64</p>
+<div class="eval-command"><pre><code>docker load -i ortopia-eval-1.0.0-linux-arm64.tar</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>Once loaded, run the following command for the offline formulation comparison, solver, and grader. The output has two sections, <code>modeling</code> and <code>solving</code>.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<h4>2. Generate a mathematical model and verify the reformulation</h4>
+<p>Give the following plain-language problem to the LLM. Ask for the decision variables, constraints, and objective function. Save its formulation before comparing it with the reference.</p>
+<blockquote>Schedule surgery followed by recovery for every patient. Both durations are known. Each patient must enter recovery as soon as surgery ends. There is one room per stage, and each room serves one patient at a time. Each stage starts at an integer time slot and must finish within the planning horizon. Minimize the two fixed room costs plus the overtime cost of each room beyond its regular hours.</blockquote>
+<p>One built-in formulation chooses surgery and recovery starts separately. The other chooses surgery starts and reconstructs recovery starts by adding the surgery duration. Run the instance check for this pair.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 modeling</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>Expect <code>252</code> for both <code>explicit_feasible_schedules</code> and <code>reduced_feasible_schedules</code>, and <code>true</code> for <code>same_schedules_and_costs</code>. This means both formulations give the same feasible schedules and costs on this instance.</p>
+<details><summary>Verify the reformulation in Lean or assess your own candidate</summary>
+<p>In version 1.0.0, <code>modeling</code> checks only the built-in pair. To assess your own candidate, formalize the reference and the saved candidate separately. Use Lean outside this image to prove that for every admissible input, feasible plans map in both directions with the same objective value.</p>
+<p>The following proof eliminates the recovery start variable. Here <code>allowed</code> represents the remaining scheduling constraints and <code>cost</code> the objective. It verifies the substitution that retains those constraints and costs. A different candidate requires a proof for its actual formulation.</p>
+<p>Save the following as <code>P0012.lean</code>.</p>
+<div class="eval-command"><pre><code>theorem noWaitReformulation {Patient Value : Type}
+    (start duration : Patient → Nat)
+    (allowed : (Patient → Nat) → (Patient → Nat) → Prop)
+    (cost : (Patient → Nat) → (Patient → Nat) → Value)
+    (value : Value) :
+    (∃ recovery : Patient → Nat,
+      (∀ p, recovery p = start p + duration p) ∧
+      allowed start recovery ∧ cost start recovery = value) ↔
+    (allowed start (fun p =&gt; start p + duration p) ∧
+      cost start (fun p =&gt; start p + duration p) = value) := by
+  constructor
+  · intro explicit
+    obtain ⟨recovery, immediate, feasible, sameCost⟩ := explicit
+    have reconstruct : recovery = (fun p =&gt; start p + duration p) := by
+      funext p
+      exact immediate p
+    exact reconstruct ▸ And.intro feasible sameCost
+  · intro reduced
+    exact ⟨(fun p =&gt; start p + duration p), (fun _ =&gt; rfl), reduced⟩</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>In a terminal with <a href="https://lean-lang.org/install/">Lean 4</a> installed, run this command from the file’s directory. The example was checked with Lean 4.8.0. A successful check exits with code 0.</p>
+<div class="eval-command"><pre><code>lean P0012.lean</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+</details>
+<h4>3. Generate a schedule from the numerical instance</h4>
+<p>Give the solver a problem statement with notation. For patient i, let <code>sᵢ</code> and <code>rᵢ</code> be surgery and recovery start times, and let <code>dᵢ</code> be the surgery duration. Immediate transfer requires <code>rᵢ = sᵢ + dᵢ</code>. Starts are nonnegative integers. Operations in the same room cannot overlap, and each stage must finish by <code>K</code>. If the last operation in a room ends at <code>E</code>, overtime is <code>max(0, E − T)</code> slots. Minimize the fixed room costs plus per-slot overtime costs.</p>
+<p>The first command displays the instance, including patient durations, regular closing time <code>T</code>, planning horizon <code>K</code>, and cost parameters. The second runs the built-in solver and prints the schedule as a JSON submission.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --entrypoint cat ghcr.io/nidieshi11/ortopia-eval:1.0.0 /opt/ortopia/data/instance.json</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<h4>4. Grade the schedule and read the objective</h4>
+<p>Pipe the solver’s output into the grader. The <code>-i</code> flag enables container input and <code>grade -</code> reads the schedule from standard input.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 solve | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<p>The grader checks both operations for each patient, room conflicts, immediate transfers, and time limits. It then recomputes the objective. Expect <code>feasible: true</code>, <code>objective: "15.7862561634268304"</code>, <code>relative_gap: "0"</code>, and <code>quality_pass: true</code>. Exit code 0 means pass, 1 means feasible but outside the quality threshold, and 2 means malformed or infeasible.</p>
+<h4>5. Run your own solver</h4>
+<p>Give your LLM the problem statement and instance from step 3 and the submission format below. Ask it to write <code>solve.py</code> to read the instance file named by its first argument and print only the JSON schedule to standard output. The command below runs code that uses the Python standard library.</p>
+<p>Use the top-level fields <code>problem</code> (set to <code>P0012</code>), <code>instance_sha256</code> (the SHA-256 of the original instance file bytes), and <code>operations</code>. Include one surgery and one recovery per patient. Each record contains <code>patient_id</code>, <code>stage</code>, <code>room_id</code>, and integer <code>start_slot</code>. Use <code>OR</code> and <code>OR_1</code> for surgery, and <code>PACU</code> and <code>PACU_1</code> for recovery.</p>
+<p>In PowerShell or Bash, open the directory containing <code>solve.py</code> and run the following command. The first container runs the generated solver. The second grades its schedule.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount &quot;type=bind,source=${PWD},target=/work,readonly&quot; --entrypoint python3 ghcr.io/nidieshi11/ortopia-eval:1.0.0 /work/solve.py /opt/ortopia/data/instance.json | docker run --rm --network none -i ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade -</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<details><summary>Grade an existing submission.json</summary>
+<p>Save the schedule as UTF-8 <code>submission.json</code> and run this from its directory. If the solver needs third-party libraries, you can also produce this file in your own solver environment and use Docker for grading.</p>
+<div class="eval-command"><pre><code>docker run --rm --network none --mount &quot;type=bind,source=${PWD},target=/work,readonly&quot; ghcr.io/nidieshi11/ortopia-eval:1.0.0 grade /work/submission.json</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+</details>
+<p><a href="https://github.com/nidieshi11/ORtopia/tree/eval-v1.0.0/benchmark/docker">Evaluator source and submission format for this release</a></p>
 </div></section>
 </main></body></html>
