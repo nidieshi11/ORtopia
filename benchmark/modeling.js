@@ -58,6 +58,8 @@
           submissions++;
         });
       }
+      const count = summary.querySelector('.category-count');
+      if (count) count.textContent = successes + '/' + submissions;
       const rate = (100 * successes / submissions).toFixed(1) + '%';
       summary.querySelector('.category-value').textContent = rate;
       summary.querySelector('.category-track span').style.width = rate;
