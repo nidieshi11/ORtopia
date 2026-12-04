@@ -145,7 +145,7 @@
     return part;
   }
 
-  function renderCoverage(domains, largest) {
+  function renderCoverage(domains) {
     const list = section.querySelector('.coverage-list');
     const items = document.createDocumentFragment();
     let coveredCount = 0;
@@ -162,13 +162,13 @@
       const plot = barPart('coverage-plot', '');
       plot.setAttribute('aria-hidden', 'true');
       const entire = barPart('coverage-total', '');
-      entire.style.width = (100 * total / largest) + '%';
       const passed = barPart('coverage-pass', '');
       passed.style.width = (100 * covered / total) + '%';
       entire.append(passed);
       plot.append(entire);
-      link.append(barPart('coverage-name', label), plot,
-        barPart('coverage-count', covered + ' / ' + total));
+      const count = barPart('coverage-count', covered + ' / ' + total);
+      count.append(barPart('coverage-rate', (100 * covered / total).toFixed(1) + '%'));
+      link.append(barPart('coverage-name', label), plot, count);
       item.append(link);
       items.append(item);
     }
@@ -231,7 +231,7 @@
     for (const { id, label, total, passes } of domains) {
       const card = cardTemplate.cloneNode(true);
       card.dataset.domain = id;
-      const heading = card.querySelector('h3');
+      const heading = card.querySelector('h4');
       heading.id = 'rank-' + id;
       heading.querySelector('a').href = '#cases-' + id;
       heading.querySelector('use').setAttribute('href', '../dataset/domain-icons.svg#domain-' + id);
@@ -261,8 +261,145 @@
 
 
 
-  function renderDomainCharts() {
+  // Use integer counts to compare rates before rounding the labels.
+  function renderJointHeatmap(domains, models) {
     const table = section.querySelector('.domain-heatmap');
+    const head = document.createElement('tr');
+    const corner = document.createElement('th');
+    corner.scope = 'col';
+    corner.textContent = english ? 'Domain' : '领域';
+    head.append(corner);
+    for (const { identity } of models) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      const label = identity.cloneNode(true);
+      label.classList.add('heat-model');
+      th.append(label);
+      head.append(th);
+    }
+    table.tHead.replaceChildren(head);
+
+    const pairs = domains.flatMap(d => d.passes.map(passed => ({ passed, total: d.total })));
+    const byAverage = domains.map(d => ({ ...d, sum: d.passes.reduce((a, b) => a + b, 0) }))
+      .sort((a, b) => b.sum * a.total - a.sum * b.total);
+    const body = document.createDocumentFragment();
+    for (const { id, label, total, passes } of byAverage) {
+      const row = document.createElement('tr');
+      row.dataset.domain = id;
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.append(domainLink(id, label));
+      row.append(name);
+      for (const passed of passes) {
+        const rank = 1 + pairs.filter(other => other.passed * total > passed * other.total).length;
+        const rate = (100 * passed / total).toFixed(1) + '%';
+        const cell = document.createElement('td');
+        cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
+        const link = domainLink(id, '');
+        link.title = passed + '/' + total;
+        link.append(barPart('heat-rate', rate), barPart('heat-rank', '#' + rank));
+        cell.append(link);
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.tBodies[0].replaceChildren(body);
+  }
+
+  function renderDifficultyByModel(domains, models) {
+    const cards = document.createDocumentFragment();
+    models.forEach(({ identity }, index) => {
+      const card = document.createElement('article');
+      card.className = 'domain-chart';
+      card.dataset.brand = identity.querySelector('img').alt.toLowerCase();
+      const header = document.createElement('header');
+      const heading = document.createElement('h4');
+      heading.append(identity.cloneNode(true));
+      header.append(heading);
+      const list = document.createElement('ol');
+      list.className = 'domain-bars';
+      const ordered = [...domains].sort((a, b) => a.passes[index] * b.total - b.passes[index] * a.total);
+      for (const { id, label, total, passes } of ordered) {
+        const passed = passes[index];
+        const rate = 100 * passed / total;
+        const item = document.createElement('li');
+        const link = domainLink(id, '');
+        const track = barPart('domain-bar-track', '');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = barPart('domain-bar-fill', '');
+        fill.style.width = rate + '%';
+        track.append(fill);
+        link.append(barPart('bar-name', label), track, barPart('bar-count', passed + '/' + total),
+          barPart('bar-rate', rate.toFixed(1) + '%'));
+        item.append(link);
+        list.append(item);
+      }
+      card.append(header, list);
+      cards.append(card);
+    });
+    section.querySelector('#model-difficulty-cards').replaceChildren(cards);
+  }
+
+  function renderRadar(domains, models) {
+    const chart = section.querySelector('#difficulty-radar');
+    const svg = chart.querySelector('.radar-plot');
+    const ns = svg.namespaceURI;
+    function mark(tag, attrs, text) {
+      const node = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function point(index, radius) {
+      const angle = index * 2 * Math.PI / domains.length - Math.PI / 2;
+      return [220 + radius * Math.cos(angle), 220 + radius * Math.sin(angle)].map(n => n.toFixed(2));
+    }
+    const layer = document.createDocumentFragment();
+    for (const pct of [25, 50, 75, 100]) {
+      layer.append(mark('polygon', { class: 'radar-ring', points: domains.map((_, j) => point(j, 1.74 * pct).join(',')).join(' ') }));
+    }
+    const keys = document.createDocumentFragment();
+    domains.forEach(({ id, label }, i) => {
+      const [x, y] = point(i, 174);
+      const [lx, ly] = point(i, 198);
+      layer.append(mark('line', { class: 'radar-spoke', x1: 220, y1: 220, x2: x, y2: y }),
+        mark('text', {x: lx, y: ly, class: 'radar-index'}, i + 1));
+      const key = document.createElement('li');
+      key.append(domainLink(id, label));
+      keys.append(key);
+    });
+    const legend = document.createDocumentFragment();
+    models.forEach(({ identity }, i) => {
+      const name = identity.querySelector('.model-label').textContent;
+      const series = mark('g', { class: 'radar-series', 'data-series': i });
+      series.append(mark('title', {}, name));
+      const positions = domains.map((d, j) => point(j, 174 * (d.total - d.passes[i]) / d.total));
+      series.append(mark('polygon', { points: positions.map(p => p.join(',')).join(' ') }));
+      positions.forEach(([cx, cy], j) => {
+        const d = domains[j];
+        const invalid = d.total - d.passes[i];
+        const dot = mark('circle', {cx, cy, r: 2.4});
+        dot.append(mark('title', {}, name + ' · ' + d.label + ' · ' + invalid + '/' + d.total +
+          ' (' + (100 * invalid / d.total).toFixed(1) + '%)'));
+        series.append(dot);
+      });
+      layer.append(series);
+      const key = document.createElement('li');
+      key.dataset.series = i;
+      const sample = mark('svg', {viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true'});
+      sample.append(mark('line', {x1: 0, y1: 5, x2: 32, y2: 5}));
+      key.append(sample, document.createTextNode(name));
+      legend.append(key);
+    });
+    for (const pct of [25, 50, 75, 100]) {
+      layer.append(mark('text', { x: 226, y: 220 - 1.74 * pct + 4, class: 'radar-scale' }, pct + '%'));
+    }
+    svg.querySelector('.radar-drawing').replaceChildren(layer);
+    chart.querySelector('.radar-domains').replaceChildren(keys);
+    chart.querySelector('.radar-legend').replaceChildren(legend);
+  }
+
+  function renderDomainCharts() {
     const columns = Array.from(section.querySelectorAll('.case-results thead th[scope="col"]'))
       .slice(1).map(cell => normalize(cell.textContent));
     const models = [];
@@ -280,41 +417,14 @@
       covered: rows.filter(entry => models.some(({ column }) => entry.valid[column])).length,
       passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
     }));
-    const largest = Math.max(0, ...domains.map(domain => domain.total));
-    renderCoverage(domains, largest);
+    if (!domains.length) return;
+    const byCoverage = [...domains].sort((a, b) => a.covered * b.total - b.covered * a.total);
     renderDomainModelRanking(domains, models);
-    renderModelCounts(domains, models);
-    const header = document.createElement('tr');
-    for (const { identity } of models) {
-      const th = document.createElement('th');
-      th.scope = 'col';
-      identity.classList.add('heat-model');
-      th.append(identity);
-      header.append(th);
-    }
-    table.tHead.replaceChildren(header);
-    const ranked = models.map((_, index) =>
-      domains.map(({ id, label, total, passes }) => ({
-        id, label, total, passed: passes[index]
-      })).sort((a, b) => b.passed * a.total - a.passed * b.total)
-    );
-    const body = document.createDocumentFragment();
-    for (let i = 0; i < domains.length; i++) {
-      const row = document.createElement('tr');
-      for (const column of ranked) {
-        const { id, label, passed, total } = column[i];
-        const cell = document.createElement('td');
-        const link = domainLink(id, '');
-        const rate = 100 * passed / total;
-        cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
-        link.title = passed + '/' + total;
-        link.append(barPart('heat-domain', label), barPart('heat-rate', rate.toFixed(1) + '%'));
-        cell.append(link);
-        row.append(cell);
-      }
-      body.append(row);
-    }
-    table.tBodies[0].replaceChildren(body);
+    renderJointHeatmap(domains, models);
+    renderCoverage(byCoverage);
+    renderModelCounts(byCoverage, models);
+    renderDifficultyByModel(domains, models);
+    renderRadar(domains, models);
   }
 
   function resetPage() { page = 0; showPage(); }
