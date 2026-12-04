@@ -60,14 +60,10 @@
 <h3>Instructions</h3>
 <article id="modeling-test"><h4>1. Mathematical modeling</h4>
 <ol>
-<li>Choose a problem in the <a href="/en/dataset/#/domains">ORtopia dataset</a>. Under the problem description, select <strong>Plain language</strong>. Save the text as <code>statement.md</code> in UTF-8 in a new folder.</li>
-<li>Save the three modeling files in the same folder<div><a href="/benchmark/docker/modeling/submit.py" download="submit.py">submit.py</a> · <a href="/benchmark/docker/modeling/client.py" download="client.py">client.py</a> · <a href="/benchmark/docker/modeling/prompt.txt" download="prompt.txt">prompt.txt</a></div></li>
-<li>Start Docker and open a terminal in that folder. Run the command below and enter your DeepSeek API key when prompted. The container sends the statement to DeepSeek and saves the returned mathematical model.
-<div class="eval-command"><pre><code>docker run --rm -it --mount "type=bind,source=${PWD},target=/work" -w /work python:3.12-alpine python submit.py statement.md formulation.json python -IB client.py /tmp/model</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
-<small>On Linux, add <code>--user "$(id -u):$(id -g)"</code> after <code>docker run</code> to own the output file.</small></li>
-<li>Open <code>formulation.json</code> in the same folder to read the decision variables, objective and constraints.</li>
+<li>Choose a problem from the <a href="/en/dataset/#/domains">ORtopia dataset</a>. Under the problem description, select <strong>Plain language</strong> and save the statement as a text file.</li>
+<li>Start a Docker container configured to use your chosen model. Mount the folder containing the statement in the container.</li>
+<li>From the container, give the statement to the model. Ask it to define the parameters and decision variables and write the objective function and constraints. Save the resulting formulation in the mounted folder.</li>
 </ol>
-<p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/tree/main/benchmark/docker/modeling">Modeling code and prompt on GitHub</a></p>
 </article>
 <article id="solving-test"><h4>2. End-to-end solving</h4>
 <ol>
