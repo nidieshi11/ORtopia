@@ -147,7 +147,11 @@
   function renderCoverage(domains, largest) {
     const list = section.querySelector('.coverage-list');
     const items = document.createDocumentFragment();
+    let coveredCount = 0;
+    let problemCount = 0;
     for (const { id, label, total, covered } of domains) {
+      coveredCount += covered;
+      problemCount += total;
       const item = document.createElement('li');
       item.dataset.domain = id;
       const link = domainLink(id, '');
@@ -168,6 +172,8 @@
       items.append(item);
     }
     list.replaceChildren(items);
+    const summary = section.querySelector('.coverage-summary-count');
+    if (summary) summary.textContent = coveredCount + ' / ' + problemCount;
   }
 
   function renderModelCounts(domains, models, largest) {
