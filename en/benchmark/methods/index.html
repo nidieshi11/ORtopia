@@ -32,66 +32,42 @@
 <article>
 <h3><a href="#modeling-test">Mathematical modeling</a></h3>
 <dl>
-<dt>Input</dt>
-<dd>A problem description without mathematical notation</dd>
-
-
-<dt>Output</dt>
-<dd>A mathematical model</dd>
-
-
-</dl>
+      <dt>Input</dt>
+      <dd>A problem description without mathematical notation</dd>
+      <dt>Capability assessed</dt>
+      <dd>The LLM’s mathematical modeling ability</dd>
+      <dt>Output</dt>
+      <dd>A mathematical model</dd>
+      <dt>Scoring</dt>
+      <dd>Verify the validity of the reformulation using Lean</dd>
+    </dl>
 </article>
 <article>
 <h3><a href="#solving-test">End-to-end solving</a></h3>
 <dl>
-<dt>Input</dt>
-<dd>A problem description with mathematical notation, an instance of the data</dd>
-
-
-<dt>Output</dt>
-<dd>Solver code, objective value</dd>
-
-
-</dl>
+      <dt>Input</dt>
+      <dd>A problem description with mathematical notation, an instance of the data</dd>
+      <dt>Capability assessed</dt>
+      <dd>The LLM’s end-to-end solving ability</dd>
+      <dt>Output</dt>
+      <dd>Solver code, objective value</dd>
+      <dt>Scoring</dt>
+      <dd>Feasible and gap below 1%</dd>
+    </dl>
 </article>
 </div>
 <div class="eval-download eval-guide" id="docker-guide">
 <h3>Instructions</h3>
 <article id="modeling-test"><h4>1. Mathematical modeling</h4>
 <ol>
-<li>Give the large language model the problem description file without mathematical notation and ask it to produce a mathematical model.</li>
-<li>Save the mathematical formulation, including the optimization direction, decision variables, objective function, and constraints.</li>
+<li>Choose a problem in the <a href="/en/dataset/#/domains">ORtopia dataset</a>. Under the problem description, select <strong>Plain language</strong>. Save the text as <code>statement.md</code> in UTF-8 in a new folder.</li>
+<li>Save the three modeling files in the same folder<div><a href="/benchmark/docker/modeling/submit.py" download="submit.py">submit.py</a> · <a href="/benchmark/docker/modeling/client.py" download="client.py">client.py</a> · <a href="/benchmark/docker/modeling/prompt.txt" download="prompt.txt">prompt.txt</a></div></li>
+<li>Start Docker and open a terminal in that folder. Run the command below and enter your DeepSeek API key when prompted. The container sends the statement to DeepSeek and saves the returned mathematical model.
+<div class="eval-command"><pre><code>docker run --rm -it --mount "type=bind,source=${PWD},target=/work" -w /work python:3.12-alpine python submit.py statement.md formulation.json python -IB client.py /tmp/model</code></pre><button type="button" aria-live="polite" hidden>Copy</button></div>
+<small>On Linux, add <code>--user "$(id -u):$(id -g)"</code> after <code>docker run</code> to own the output file.</small></li>
+<li>Open <code>formulation.json</code> in the same folder to read the decision variables, objective and constraints.</li>
 </ol>
-<details><summary>Submit the P0012 modeling task in Docker</summary>
-<p>Open the <a href="/en/dataset/#/case/P0012">P0012 problem page</a> and select <strong>Plain language</strong> under the problem description. Save that text as <code>P0012.md</code> in UTF-8 in a new directory on the Docker host. Open Bash in that directory and use Python 3.8 or later.</p>
-<div class="eval-command"><pre><code>base=https://ortopia.ai/benchmark/docker/modeling
-curl -fsSL --fail-early --remote-name-all "$base/{submit.py,client.py,prompt.txt}"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p class="eval-label">Choose a container (run one of the two options)</p>
-<p>On the configured ORtopia server, select the modeling client already installed in the main container.</p>
-<div class="eval-command"><pre><code>container=or-eval-10m
-client=/work/deepseek-model-only-226-20261201/client.py</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>On your own machine, load the P0012 image for your processor with <code>docker load -i IMAGE_FILE.tar</code>. Start a temporary container and copy in the same client. The image is on the <a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">release page</a>.</p>
-<div class="eval-command"><pre><code>container=$(docker run --rm -d --network none --entrypoint sleep \
-  ghcr.io/nidieshi11/ortopia-eval:1.0.0 3600)
-client=/tmp/ortopia-client.py
-docker exec -i "$container" sh -c 'cat &gt; /tmp/ortopia-client.py' &lt; client.py</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p class="eval-label">Submit the statement from the host</p>
-<p>Run this in the same Bash session and enter your DeepSeek API key when prompted. The client uses the modeling instructions as the system message and the statement as the user message. The host sends both to DeepSeek and returns its reply to the container.</p>
-<div class="eval-command"><pre><code>work=$(mktemp -d "$PWD/P0012.XXXXXX")
-job=$(docker exec "$container" mktemp -d /tmp/P0012.XXXXXX)
-python3 submit.py P0012.md "$work/runs/P0012/formulation.json" \
-  docker exec -i "$container" python -IB "$client" "$job"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-</details>
-<details><summary>Read the P0012 mathematical model in the container</summary>
-<p>From the same host terminal, open a shell in the directory for this submission.</p>
-<div class="eval-command"><pre><code>docker exec -it -w "$job" "$container" sh</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>Inside the container, read the raw model reply and return to the host.</p>
-<div class="eval-command"><pre><code>cat response.txt
-exit</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-<p>On the host, display the saved mathematical model. The <code>sense</code> field gives the optimization direction, <code>symbols</code> lists the model symbols, and <code>formulas</code> contains the objective and constraints.</p>
-<div class="eval-command"><pre><code>python3 -m json.tool "$work/runs/P0012/formulation.json"</code></pre><button aria-live="polite" hidden="" type="button">Copy</button></div>
-</details>
+<p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/tree/main/benchmark/docker/modeling">Modeling code and prompt on GitHub</a></p>
 </article>
 <article id="solving-test"><h4>2. End-to-end solving</h4>
 <ol>

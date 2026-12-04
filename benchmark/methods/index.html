@@ -32,66 +32,42 @@
 <article>
 <h3><a href="#modeling-test">数学建模</a></h3>
 <dl>
-<dt>输入</dt>
-<dd>无符号的问题描述</dd>
-
-
-<dt>输出</dt>
-<dd>数学模型</dd>
-
-
-</dl>
+      <dt>输入</dt>
+      <dd>无符号的问题描述</dd>
+      <dt>评测对象</dt>
+      <dd>大模型的数学建模能力</dd>
+      <dt>输出</dt>
+      <dd>数学模型</dd>
+      <dt>评分</dt>
+      <dd>借助Lean进行有效重构验证</dd>
+    </dl>
 </article>
 <article>
 <h3><a href="#solving-test">端到端求解</a></h3>
 <dl>
-<dt>输入</dt>
-<dd>有符号的问题描述，数据实例</dd>
-
-
-<dt>输出</dt>
-<dd>求解代码，求解值</dd>
-
-
-</dl>
+      <dt>输入</dt>
+      <dd>有符号的问题描述，数据实例</dd>
+      <dt>评测对象</dt>
+      <dd>大模型的端到端求解能力</dd>
+      <dt>输出</dt>
+      <dd>求解代码，求解值</dd>
+      <dt>评分</dt>
+      <dd>可行并且gap小于1%</dd>
+    </dl>
 </article>
 </div>
 <div class="eval-download eval-guide" id="docker-guide">
 <h3>运行步骤</h3>
 <article id="modeling-test"><h4>一、数学建模</h4>
 <ol>
-<li>把无符号的问题描述文件给大模型，让它输出数学模型。</li>
-<li>保存数学模型，包括优化方向、决策变量、目标函数和约束条件。</li>
+<li>在 <a href="/dataset/?lang=zh#/domains">ORtopia 数据集</a>中选择一道题，在“问题描述”中切换到<strong>纯文字</strong>。新建一个文件夹，把题面保存为 UTF-8 编码的 <code>statement.md</code>。</li>
+<li>将三个建模文件下载到同一文件夹<div><a href="/benchmark/docker/modeling/submit.py" download="submit.py">submit.py</a> · <a href="/benchmark/docker/modeling/client.py" download="client.py">client.py</a> · <a href="/benchmark/docker/modeling/prompt.txt" download="prompt.txt">prompt.txt</a></div></li>
+<li>启动 Docker，在该文件夹打开终端，运行下面的命令，按提示输入自己的 DeepSeek API 密钥。容器会把题面提交给 DeepSeek，并保存返回的数学模型。
+<div class="eval-command"><pre><code>docker run --rm -it --mount "type=bind,source=${PWD},target=/work" -w /work python:3.12-alpine python submit.py statement.md formulation.json python -IB client.py /tmp/model</code></pre><button type="button" aria-live="polite" hidden>复制</button></div>
+<small>Linux 用户可在 <code>docker run</code> 后加上 <code>--user "$(id -u):$(id -g)"</code>，用当前用户的身份保存文件。</small></li>
+<li>打开同一文件夹中的 <code>formulation.json</code>，即可查看决策变量、目标函数和约束条件。</li>
 </ol>
-<details><summary>在容器中提交 P0012 数学建模任务</summary>
-<p>打开 <a href="/dataset/?lang=zh#/case/P0012">P0012 题目页</a>，在问题描述中选择「纯文字」。在宿主机新建目录，把这段题面保存为 UTF-8 文件 <code>P0012.md</code>。在该目录打开 Bash，使用 Python 3.8 或更高版本。</p>
-<div class="eval-command"><pre><code>base=https://ortopia.ai/benchmark/docker/modeling
-curl -fsSL --fail-early --remote-name-all "$base/{submit.py,client.py,prompt.txt}"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p class="eval-label">选择容器（执行其中一组）</p>
-<p>在已部署的 ORtopia 服务器上，使用主容器中的建模客户端。</p>
-<div class="eval-command"><pre><code>container=or-eval-10m
-client=/work/deepseek-model-only-226-20261201/client.py</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>在本机，用 <code>docker load -i 镜像文件名.tar</code> 载入与处理器匹配的 P0012 镜像，然后启动临时容器并写入同一份客户端。镜像见<a href="https://github.com/nidieshi11/ORtopia/releases/tag/eval-v1.0.0">版本发布页</a>。</p>
-<div class="eval-command"><pre><code>container=$(docker run --rm -d --network none --entrypoint sleep \
-  ghcr.io/nidieshi11/ortopia-eval:1.0.0 3600)
-client=/tmp/ortopia-client.py
-docker exec -i "$container" sh -c 'cat &gt; /tmp/ortopia-client.py' &lt; client.py</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p class="eval-label">从宿主机提交题面</p>
-<p>在同一 Bash 终端执行下面的命令，按提示输入自己的 DeepSeek API 密钥。容器将建模指令作为系统消息、题面作为用户消息交给宿主机。宿主机调用 DeepSeek，再将回复传回容器。</p>
-<div class="eval-command"><pre><code>work=$(mktemp -d "$PWD/P0012.XXXXXX")
-job=$(docker exec "$container" mktemp -d /tmp/P0012.XXXXXX)
-python3 submit.py P0012.md "$work/runs/P0012/formulation.json" \
-  docker exec -i "$container" python -IB "$client" "$job"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-</details>
-<details><summary>在容器中查看 P0012 的数学模型</summary>
-<p>在刚才的宿主机终端，进入本次任务的容器目录。</p>
-<div class="eval-command"><pre><code>docker exec -it -w "$job" "$container" sh</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>在容器内，读取大模型的原始回复，然后返回宿主机。</p>
-<div class="eval-command"><pre><code>cat response.txt
-exit</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-<p>在宿主机上，查看本次提交保存的数学模型。<code>sense</code> 给出优化方向，<code>symbols</code> 列出模型符号，<code>formulas</code> 包含目标函数和约束。</p>
-<div class="eval-command"><pre><code>python3 -m json.tool "$work/runs/P0012/formulation.json"</code></pre><button aria-live="polite" hidden="" type="button">复制</button></div>
-</details>
+<p class="eval-source"><a href="https://github.com/nidieshi11/ORtopia/tree/main/benchmark/docker/modeling">在 GitHub 查看建模代码和提示词</a></p>
 </article>
 <article id="solving-test"><h4>二、端到端求解</h4>
 <ol>
