@@ -6,6 +6,16 @@
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f0e6">
   <title>Benchmark · ORtopia</title>
   <script>
+    // Dataset result bookmarks now lead to a dedicated Benchmark page.
+    function openSolvingBookmark() {
+      if (['#solving', '#solve-title'].includes(location.hash) &&
+          new URLSearchParams(location.search).get('lang') !== 'zh') {
+        location.replace('solving/' + location.search);
+      }
+    }
+    openSolvingBookmark();
+    window.addEventListener('hashchange', openSolvingBookmark);
+
     // Preserve Dataset and Simulation bookmarks from the previous site.
     if (/^#(?:(?:\/problem\/)?P\d{4}(?:\/[1-9]\d*)?|scene\/.+|remaining|world20|lab20)$/.test(location.hash)) {
       location.replace('../simulation/' + location.search + location.hash);
@@ -15,7 +25,7 @@
   </script>
   <script src="../../language.js?v=3"></script><script src="../../theme/appearance.js?v=2"></script>
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
-  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=dataset-rates-8">
+  <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=benchmark-tabs-1">
 <link rel="stylesheet" href="../../theme/analytics.css">
 <script defer src="../../analytics-consent.js"></script>
 <script defer src="../../analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
@@ -31,82 +41,8 @@
 <main class="wrap" id="content">
   <header class="hero">
     <h1>Benchmark</h1>
-    <nav class="jump" aria-label="On this page"><a href="#solving">Solving results by dataset</a> <a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a> <a href="#local-evaluation">Methods and local evaluation</a></nav>
+    <nav class="jump benchmark-directory" aria-label="Benchmark sections"><a href="#scores-title">Modeling results</a> <a href="#problems">Results by problem</a> <a href="#local-evaluation">Methods and local evaluation</a> <a id="solving" href="solving/">Solving results by dataset</a></nav>
   </header>
-  <section id="solving" aria-labelledby="solve-title">
-    <h2 id="solve-title">Solving results by dataset</h2>
-    <p>All datasets shown here were evaluated using DeepSeek. The rate is the share of results with a gap below 1%. For EasyLP through ReSocratic, each value is the highest rate among the methods compared.</p>
-    <figure class="solve-chart">
-      <figcaption>Share of results (Gap &lt; 1%)</figcaption>
-      <div class="solve-chart-frame">
-        <div class="solve-chart-axis" aria-hidden="true">
-          <span class="solve-chart-tick" style="--tick:0%"><span>0%</span></span>
-          <span class="solve-chart-tick" style="--tick:25%"><span>25%</span></span>
-          <span class="solve-chart-tick" style="--tick:50%"><span>50%</span></span>
-          <span class="solve-chart-tick" style="--tick:75%"><span>75%</span></span>
-          <span class="solve-chart-tick" style="--tick:100%"><span>100%</span></span>
-        </div>
-        <ul class="solve-chart-data" role="list">
-          <li style="--rate:95.1%">
-            <span class="solve-chart-name">EasyLP</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">95.1%</span>
-            </span>
-          </li>
-          <li style="--rate:71.6%">
-            <span class="solve-chart-name">ComplexLP</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">71.6%</span>
-            </span>
-          </li>
-          <li style="--rate:73.3%">
-            <span class="solve-chart-name">ComplexOR</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">73.3%</span>
-            </span>
-          </li>
-          <li style="--rate:99.1%">
-            <span class="solve-chart-name">NL4Opt</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">99.1%</span>
-            </span>
-          </li>
-          <li style="--rate:93.2%">
-            <span class="solve-chart-name">NL4LP</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">93.2%</span>
-            </span>
-          </li>
-          <li style="--rate:82.5%">
-            <span class="solve-chart-name">ReSocratic</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">82.5%</span>
-            </span>
-          </li>
-          <li style="--rate:70.6%">
-            <span class="solve-chart-name">FrontierOR</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">70.6%</span>
-            </span>
-          </li>
-          <li class="solve-chart-home" style="--rate:52.6%">
-            <span class="solve-chart-name">ORtopia</span>
-            <span class="solve-chart-measure">
-              <span class="solve-chart-bar" aria-hidden="true"><img class="solve-chart-logo" src="../../benchmark/brands/deepseek.svg" width="28" height="28" alt=""></span>
-              <span class="solve-chart-value">52.6%</span>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </figure>
-  </section>
   <section aria-labelledby="scores-title">
     <h2 id="scores-title">Modeling results</h2>
     
