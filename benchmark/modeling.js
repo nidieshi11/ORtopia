@@ -162,7 +162,7 @@
     }
     if (!models.length) return;
 
-    const domains = groups.map(({ id, body, rows }) => ({
+    const domains = groups.filter(group => group.rows.length > 0).map(({ id, body, rows }) => ({
       id, label: body.querySelector('.domain-heading th').textContent.trim(), total: rows.length,
       passes: models.map(({ column }) => rows.filter(entry => entry.valid[column]).length)
     }));
@@ -196,10 +196,6 @@
     grid.replaceChildren(cards);
 
     const header = document.createElement('tr');
-    const domainHeader = document.createElement('th');
-    domainHeader.scope = 'col';
-    domainHeader.textContent = english ? 'Domain' : '领域';
-    header.append(domainHeader);
     for (const { identity } of models) {
       const th = document.createElement('th');
       th.scope = 'col';
@@ -208,21 +204,23 @@
       header.append(th);
     }
     table.tHead.replaceChildren(header);
+    const ranked = models.map((_, index) =>
+      domains.map(({ id, label, total, passes }) => ({
+        id, label, total, passed: passes[index]
+      })).sort((a, b) => b.passed * a.total - a.passed * b.total)
+    );
     const body = document.createDocumentFragment();
-    for (const { id, label, passes } of domains) {
+    for (let i = 0; i < domains.length; i++) {
       const row = document.createElement('tr');
-      row.dataset.domain = id;
-      const rowHeader = document.createElement('th');
-      rowHeader.scope = 'row';
-      rowHeader.append(domainLink(id, label));
-      row.append(rowHeader);
-      // The denominator is shared within a domain, so pass counts give exact tied ranks.
-      for (const passed of passes) {
-        const rank = 1 + passes.filter(other => other > passed).length;
+      for (const column of ranked) {
+        const { id, label, passed, total } = column[i];
         const cell = document.createElement('td');
-        cell.dataset.rank = rank;
-        cell.textContent = rank;
-        cell.setAttribute('aria-label', english ? 'Rank ' + rank : '第 ' + rank + ' 名');
+        const link = domainLink(id, '');
+        const rate = 100 * passed / total;
+        cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
+        link.title = passed + '/' + total;
+        link.append(barPart('heat-domain', label), barPart('heat-rate', rate.toFixed(1) + '%'));
+        cell.append(link);
         row.append(cell);
       }
       body.append(row);

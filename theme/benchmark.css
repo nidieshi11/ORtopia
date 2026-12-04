@@ -348,45 +348,9 @@ html[data-theme="ink"] .solve-chart { --bar-color: #6485a4; }
   .solve-chart-logo { forced-color-adjust: none; }
 }
 
-/* Domain views share the same model identities and domain order. */
+/* Per-model domain charts. */
 .category-overview { margin-top: 1.45rem; }
 .domain-chart-heading h3 { margin: 0; }
-.domain-chart-switch {
-  display: none;
-  gap: .125rem;
-  margin: .75rem 0 0;
-  padding: .14rem;
-  border: 1px solid var(--line);
-  border-radius: .6rem;
-  background: var(--surface);
-}
-.domain-chart-switch input, .domain-chart-switch .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.domain-chart-switch label {
-  display: grid;
-  place-items: center;
-  min-height: 2.5rem;
-  padding: .32rem .85rem;
-  border-radius: .42rem;
-  cursor: pointer;
-  color: var(--muted);
-  font: 600 .88rem/1.25 var(--sans);
-}
-.domain-chart-switch label:hover { color: var(--ink); }
-.domain-chart-switch input:checked + label { color: var(--accent-ink); background: var(--accent); }
-.domain-chart-switch input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
-@supports selector(:has(input:checked)) {
-  .domain-chart-switch { display: inline-flex; }
-  #domain-heatmap-view { display: none; }
-  .category-overview:has(#domain-view-heatmap:checked) #domain-bars-view { display: none; }
-  .category-overview:has(#domain-view-heatmap:checked) #domain-heatmap-view { display: block; }
-}
 .domain-chart-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
@@ -434,61 +398,54 @@ html[data-theme="ink"] .domain-chart[data-brand="deepseek"] { --model-color: #ba
 .bar-count { grid-area: count; color: var(--muted); font-size: .8rem; text-align: end; }
 .bar-rate { grid-area: rate; color: var(--model-color); text-align: end; font-weight: 650; }
 
-#domain-heatmap-view { margin-top: .85rem; }
-.heatmap-metric { margin: 0 0 .65rem; color: var(--muted); font-size: .88rem; }
+#domain-heatmap-view { margin-top: 2rem; }
+#heatmap-metric { margin: 0 0 .7rem; }
 .domain-heatmap-scroll { overflow-x: auto; }
 .domain-heatmap-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .domain-heatmap {
-  --rank-1: #19594a; --rank-2: #367563; --rank-3: #78a993;
-  --rank-4: #a6caba; --rank-5: #cde0d6; --rank-6: #e4ede6;
-  --rank-ink: #153528; --rank-strong-ink: #fff;
+  --heat-0: #e4ede6; --heat-1: #cde0d6; --heat-2: #a6caba;
+  --heat-3: #78a993; --heat-4: #367563; --heat-5: #19594a;
+  --heat-ink: #153528; --heat-strong-ink: #fff;
   width: 100%;
-  min-width: 47rem;
+  min-width: 55rem;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: .18rem;
+  border-spacing: .22rem;
 }
 html[data-theme="ink"] .domain-heatmap {
-  --rank-1: #abdfc6; --rank-2: #87bda5; --rank-3: #415f50;
-  --rank-4: #354f42; --rank-5: #304139; --rank-6: #303832;
-  --rank-ink: #f0f4eb; --rank-strong-ink: #102b21;
+  --heat-0: #303832; --heat-1: #304139; --heat-2: #354f42;
+  --heat-3: #415f50; --heat-4: #87bda5; --heat-5: #abdfc6;
+  --heat-ink: #f0f4eb; --heat-strong-ink: #102b21;
 }
-.domain-heatmap th, .domain-heatmap td { border: 0; }
+.domain-heatmap th, .domain-heatmap td { border: 0; text-align: center; }
 .domain-heatmap th {
-  padding: .4rem;
+  padding: .45rem;
+  vertical-align: bottom;
   background: var(--paper);
   color: var(--ink);
-  font-size: .84rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font: 600 .86rem/1.35 var(--sans);
 }
-.domain-heatmap tr > th:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  width: clamp(7.25rem, 18vw, 14rem);
-  padding-inline: .35rem .65rem;
-  text-align: start;
-  box-shadow: .18rem 0 var(--paper);
+.domain-heatmap .heat-model { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.domain-heatmap td { padding: 0; border-radius: .3rem; color: var(--heat-ink); }
+.domain-heatmap td[data-level="0"] { background: var(--heat-0); }
+.domain-heatmap td[data-level="1"] { background: var(--heat-1); }
+.domain-heatmap td[data-level="2"] { background: var(--heat-2); }
+.domain-heatmap td[data-level="3"] { background: var(--heat-3); }
+.domain-heatmap td[data-level="4"] { background: var(--heat-4); color: var(--heat-strong-ink); }
+.domain-heatmap td[data-level="5"] { background: var(--heat-5); color: var(--heat-strong-ink); }
+.domain-heatmap td a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  padding: .55rem .4rem;
+  color: inherit;
+  text-decoration: none;
 }
-.domain-heatmap .heat-model { display: flex; flex-direction: column; align-items: center; gap: .27rem; text-align: center; }
-.domain-heatmap thead th { vertical-align: bottom; }
-.domain-heatmap th a { color: inherit; text-decoration-color: var(--line); }
-.domain-heatmap th a:is(:hover, :focus-visible) { color: var(--accent); }
-.domain-heatmap td {
-  padding: .56rem .2rem;
-  border-radius: .28rem;
-  color: var(--rank-ink);
-  text-align: center;
-  font-size: 1rem;
-  font-weight: 650;
-}
-.domain-heatmap td[data-rank="1"] { color: var(--rank-strong-ink); background: var(--rank-1); }
-.domain-heatmap td[data-rank="2"] { color: var(--rank-strong-ink); background: var(--rank-2); }
-.domain-heatmap td[data-rank="3"] { background: var(--rank-3); }
-.domain-heatmap td[data-rank="4"] { background: var(--rank-4); }
-.domain-heatmap td[data-rank="5"] { background: var(--rank-5); }
-.domain-heatmap td[data-rank="6"] { background: var(--rank-6); }
+.domain-heatmap td a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.domain-heatmap td a:is(:hover, :focus-visible) .heat-domain { text-decoration: underline; }
+.heat-domain { font: 500 .8rem/1.25 var(--sans); overflow-wrap: anywhere; }
+.heat-rate { font: 700 1rem/1.25 var(--sans); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 32rem) {
   .domain-chart { padding: .8rem; }
@@ -499,7 +456,6 @@ html[data-theme="ink"] .domain-heatmap {
   }
 }
 @media (forced-colors: active) {
-  .domain-chart-switch input:checked + label { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .model-identity .model-logo { forced-color-adjust: none; background: white; }
   .domain-bar-track { outline: 1px solid CanvasText; }
   .domain-bar-fill { forced-color-adjust: none; background: Highlight; }
