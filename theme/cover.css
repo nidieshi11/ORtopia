@@ -16,7 +16,7 @@ main {
   align-content: center;
   width: min(calc(100% - var(--cover-gutter) * 2), 82rem);
   margin-inline: auto;
-  padding: clamp(5rem, 9vh, 6rem) 0 clamp(3.5rem, 6vh, 4rem);
+  padding: clamp(5rem, 9vh, 6rem) 0 7.25rem;
   background:
     linear-gradient(var(--cover-rule), var(--cover-rule)) center 4.5rem / 100% 1px no-repeat,
     linear-gradient(var(--cover-rule), var(--cover-rule)) center bottom 1.75rem / 100% 1px no-repeat,
@@ -111,3 +111,23 @@ html[data-theme="ink"] main > .cover {
     mask-image: radial-gradient(ellipse 45.6% 42.3% at 49.6% 43.5%, black 99%, transparent 99.6%);
   }
 }
+
+main > .project-credit {
+  position: absolute;
+  right: 0;
+  bottom: 2.5rem;
+  width: clamp(10rem, 13.5vw, 12rem);
+  aspect-ratio: 1521 / 435;
+  overflow: hidden;
+}
+/* Frame the printed mark inside the supplied PNG's transparent margins. */
+.project-credit img {
+  position: absolute;
+  left: -21.04%;
+  top: -31.72%;
+  width: 141.88%;
+  height: auto;
+  display: block;
+  filter: brightness(.48);
+}
+html[data-theme="ink"] .project-credit img { filter: none; }
