@@ -110,11 +110,22 @@
     // Set page context for subsequent engagement events as well as this view.
     gtag('set', gaPage);
     gtag('event', 'page_view', { ...gaPage, send_to: stream });
+    recordStatcounterView(page);
     previousPage = page;
   }
 
   function referralOrigin() {
     try { return new URL(document.referrer).origin; } catch { return ''; }
+  }
+
+  function recordStatcounterView(page) {
+    // Use the project's invisible pixel without sending or accepting third-party cookies.
+    const pixel = new URL('https://c.statcounter.com/13379754/0/1c1d008f/1/');
+    pixel.searchParams.set('u', page);
+    fetch(pixel, {
+      mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true,
+      referrer: page, referrerPolicy: 'no-referrer-when-downgrade'
+    }).catch(() => {});
   }
 
   function start() {
