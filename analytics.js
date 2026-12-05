@@ -4,9 +4,13 @@
   const script = document.currentScript;
   const stream = script.dataset.measurementId;
   const root = new URL('.', script.src);
-  if (!/^G-[A-Z0-9]+$/.test(stream || '') || root.href !== 'https://nidieshi11.github.io/ORtopia/'
+  if (!/^G-[A-Z0-9]+$/.test(stream || '') || root.href !== 'https://ortopia.ai/'
       || location.origin !== root.origin || window.top !== window
       || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  try {
+    if (localStorage.getItem('ortopia.ga4.consent.v1') === 'decline') return;
+  } catch { /* Cookieless measurement does not need storage. */ }
 
   // siteRoot is the site's directory URL, including the trailing slash.
   function analyticsPage(href, siteRoot, data = window) {
@@ -15,6 +19,16 @@
     if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return null;
     const path = url.pathname.slice(root.pathname.length);
     if (path === '' || path === 'index.html') return url.hash ? null : root.href;
+
+    const benchmark = /^(en\/)?benchmark\/(?:(?:(?:methods|end-to-end-solving|dataset-comparison)\/)?(?:index\.html)?|scoring\.html)$/.exec(path);
+    if (benchmark) {
+      const standalone = path.endsWith('/scoring.html');
+      const chinese = !benchmark[1];
+      if (!standalone && chinese !== (url.searchParams.get('lang') === 'zh')) return null;
+      const page = new URL(path.replace(/index\.html$/, ''), root);
+      if (chinese && !standalone) page.search = '?lang=zh';
+      return page.href;
+    }
 
     const entry = /^(en\/)?(dataset|simulation)\/(|index\.html|replay\.html)$/.exec(path);
     if (!entry) return null;
@@ -75,20 +89,15 @@
     return directory.href;
   }
 
-  let allowed = false;
   let initialized = false;
   let previousPage = '';
-  const disableFlag = 'ga-disable-' + stream;
-  const cookiePrefix = 'ortopia';
 
   function gtag() {
     window.dataLayer.push(arguments);
   }
 
-  function pageView() {
-    if (!allowed) return;
-    const page = analyticsPage(location.href, root);
-    if (!page || page === previousPage) return;
+  function pageView(page) {
+    if (page === previousPage) return;
 
     const url = new URL(page);
     const problem = /(?:^#|^#\/case\/)(P\d{4})$/.exec(url.hash);
@@ -108,60 +117,32 @@
     try { return new URL(document.referrer).origin; } catch { return ''; }
   }
 
-  function setConsent(next) {
-    if (allowed === next) return;
-    allowed = next;
-    window[disableFlag] = !allowed;
-    if (!allowed) {
-      previousPage = '';
-      if (initialized) gtag('consent', 'update', { analytics_storage: 'denied' });
-      for (const cookie of document.cookie.split(';')) {
-        const name = cookie.split('=')[0].trim();
-        if (name.startsWith(cookiePrefix + '_ga')) {
-          document.cookie = name + '=; Max-Age=0; Path=' + root.pathname + '; Secure; SameSite=Lax';
-        }
-      }
-      return;
-    }
-
+  function start() {
+    const page = analyticsPage(location.href, root);
+    if (!page) return;
     if (!initialized) {
       initialized = true;
       window.dataLayer = window.dataLayer || [];
-      // The linked Google tag can initialize its destination before our config runs.
-      // Set the shared defaults first so only the router sends page views.
-      const tagSettings = {
-        send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-        cookie_prefix: cookiePrefix, cookie_domain: 'none', cookie_path: root.pathname,
-        page_location: analyticsPage(location.href, root) || root.href, page_referrer: referralOrigin()
-      };
-      gtag('set', tagSettings);
       gtag('consent', 'default', {
         analytics_storage: 'denied', ad_storage: 'denied',
         ad_user_data: 'denied', ad_personalization: 'denied'
       });
-      gtag('consent', 'update', { analytics_storage: 'granted' });
+      const settings = {
+        send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+        page_location: page, page_referrer: referralOrigin()
+      };
+      gtag('set', settings);
       gtag('js', new Date());
-      gtag('config', stream, tagSettings);
+      gtag('config', stream, settings);
       const tag = document.createElement('script');
       tag.async = true;
       tag.referrerPolicy = 'strict-origin';
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + stream;
       document.head.append(tag);
-      window.addEventListener('hashchange', pageView);
-    } else {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
     }
-    pageView();
+    pageView(page);
   }
-
-  function start() {
-    if (!analyticsPage(location.href, root)) {
-      window.addEventListener('hashchange', start);
-      return;
-    }
-    window.removeEventListener('hashchange', start);
-    window.ortopiaAnalyticsPreferences(setConsent);
-  }
+  window.addEventListener('hashchange', start);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
