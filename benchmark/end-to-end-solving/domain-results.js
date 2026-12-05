@@ -13,6 +13,23 @@
     label: row.querySelector('.bar-name').textContent,
     link: row.querySelector('a').getAttribute('href')
   }));
+  function setDomainLabel(element, domain) {
+    const id = decodeURIComponent(domain.link.split('/domain/')[1]);
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'domain-icon');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '/dataset/domain-icons.svg#domain-' + id);
+    icon.append(use);
+    element.replaceChildren(icon, document.createTextNode(domain.label));
+  }
+  cards.forEach(card => {
+    card.querySelectorAll('.domain-bars > li').forEach((row, i) => {
+      setDomainLabel(row.querySelector('.bar-name'), domains[i]);
+    });
+  });
   function sumColumns(rows) {
     return rows[0].map((_, i) => rows.reduce((sum, row) => sum + row[i], 0));
   }
@@ -61,7 +78,7 @@
         link.setAttribute('href', domains[i].link);
         link.title = passed + '/' + total;
         cell.querySelector('.heat-count').textContent = passed + ' / ' + total;
-        cell.querySelector('.heat-domain').textContent = domains[i].label;
+        setDomainLabel(cell.querySelector('.heat-domain'), domains[i]);
         cell.querySelector('.heat-rate').textContent = rateLabel(passed, total);
         cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
       });
