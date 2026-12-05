@@ -427,13 +427,7 @@
       const firstY = labelY + 4 - lines.length * 7;
       lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
       text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
-      const iconX = centered ? -36 : (anchor === 'start' ? labelX - 18 : labelX + 3);
-      link.append(svgElement('use', {
-        class: 'radar-domain-icon',
-        href: '../dataset/domain-icons.svg#domain-' + id,
-        x: iconX, y: firstY + (centered ? lines.length * 14 : 0) - 11, width: 14, height: 14,
-        'aria-hidden': 'true'
-      }), text, svgElement('text', {
+      link.append(text, svgElement('text', {
         class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
       }, i + 1));
       chart.append(link);
@@ -508,13 +502,6 @@
         'aria-label': label
       });
       link.append(svgElement('title', {}, label));
-      link.append(svgElement('use', {
-        class: 'radar-domain-icon',
-        href: '../dataset/domain-icons.svg#domain-' + id,
-        x: centered ? -36 : (anchor === 'start' ? labelX - 18 : labelX + 3),
-        y: firstY + (centered ? lines.length * 14 : 0) - 11,
-        width: 14, height: 14, 'aria-hidden': 'true'
-      }));
       const name = svgElement('text', { class: 'radar-axis-name', 'text-anchor': anchor });
       lines.forEach((line, j) => name.append(svgElement('tspan', {
         x: labelX, y: firstY + j * 14
