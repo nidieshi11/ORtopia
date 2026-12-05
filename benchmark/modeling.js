@@ -517,7 +517,7 @@
       key.dataset.series = i;
       const sample = svgElement('svg', {viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true'});
       sample.append(svgElement('line', {x1: 0, y1: 5, x2: 32, y2: 5}));
-      key.append(sample, document.createTextNode(name));
+      key.append(sample, identity.cloneNode(true));
       legend.append(key);
     });
     for (const pct of [25, 50, 75, 100]) {
