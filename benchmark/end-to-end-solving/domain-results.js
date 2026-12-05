@@ -14,6 +14,12 @@
   });
 
   function render(size) {
+    const selectedOption = controls.querySelector('input:checked');
+    const sizeLabel = selectedOption.dataset.label;
+    for (const label of section.querySelectorAll('.current-scale')) label.textContent = sizeLabel;
+    for (const cell of section.querySelectorAll('.size-scores [data-size]')) {
+      cell.classList.toggle('selected-size', cell.dataset.size === size);
+    }
     const domains = rows.map(({ id, label, counts }) => {
       const [total, ...passes] = size === 'all'
         ? counts.large.map((value, i) => value + counts.medium[i] + counts.small[i])
