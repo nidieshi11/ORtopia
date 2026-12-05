@@ -31,7 +31,18 @@
     })).sort((a, b) => b.passed - a.passed);
     overall.replaceChildren(...ranking.map(({ row }) => row));
     const hardestFirst = [...domains].sort((a, b) => a.sum * b.total - b.sum * a.total);
-    charts.renderDomainModelRanking(domains, models);
+    // Each scale has its own ranks. Order the rows by the selected column.
+    for (const card of section.querySelectorAll('.domain-board')) {
+      const body = card.querySelector('tbody');
+      const modelRows = Array.from(body.rows);
+      const rank = row => Number(row.querySelector('[data-size="' + size + '"]').dataset.rank);
+      modelRows.sort((a, b) => rank(a) - rank(b) || Number(a.dataset.model) - Number(b.dataset.model));
+      body.replaceChildren(...modelRows);
+      for (const cell of card.querySelectorAll('[data-size]')) {
+        cell.classList.toggle('selected-size', cell.dataset.size === size);
+      }
+    }
+    for (const option of section.querySelectorAll('.chart-scale-picker input')) option.checked = option.value === size;
     charts.renderModelHeatmap(domains, models);
     // Show the per-domain denominator in each solve heatmap cell as well as its rate.
     section.querySelectorAll('.domain-heatmap td a').forEach(link => {
@@ -53,6 +64,13 @@
     charts.renderModelRadars(domains, models);
   }
   controls.addEventListener('change', event => render(event.target.value));
+  section.addEventListener('change', event => {
+    if (!event.target.matches('.chart-scale-picker input')) return;
+    const size = event.target.value;
+    controls.querySelector('input[value="' + size + '"]').checked = true;
+    render(size);
+  });
   render(controls.querySelector('input:checked').value);
+  for (const picker of section.querySelectorAll('.chart-scale-picker')) picker.hidden = false;
   controls.hidden = false;
 })();
