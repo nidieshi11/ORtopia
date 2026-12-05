@@ -1,7 +1,6 @@
 (() => {
   const section = document.getElementById('problems');
   if (!section) return;
-  const details = section.querySelector('.case-details');
   const search = section.querySelector('#problem-search');
   const domain = section.querySelector('#problem-domain');
   const previous = section.querySelector('#prev');
@@ -132,7 +131,9 @@
       group.body.hidden = !visible;
     }
     pageLabel.textContent = matches
-      ? (english ? `Page ${page + 1}` : `第 ${page + 1} 页`)
+      ? (english
+        ? `Showing ${first + 1}–${Math.min(first + pageSize, matches)} of ${matches} problems · Page ${page + 1} of ${Math.ceil(matches / pageSize)}`
+        : `显示第 ${first + 1}–${Math.min(first + pageSize, matches)} 题，共 ${matches} 题 · 第 ${page + 1}/${Math.ceil(matches / pageSize)} 页`)
       : (english ? 'No matching problems.' : '没有匹配的题目。');
     previous.disabled = page === 0;
     next.disabled = first + pageSize >= matches;
@@ -185,7 +186,6 @@
     const hash = location.hash;
     const id = hash.startsWith('#cases-') ? hash.slice('#cases-'.length) : '';
     const open = hash === '#case-list-title' || byDomain.has(id) || oldDomainNames.has(id);
-    details.classList.toggle('is-open', open);
     if (!open) return;
     const legacy = domain.querySelector('option[data-legacy]');
     if (legacy) legacy.remove();
