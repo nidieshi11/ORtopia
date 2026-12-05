@@ -356,7 +356,7 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
     const chart = section.querySelector('#difficulty-radar');
     const svg = chart.querySelector('.radar-plot');
     const radius = 116;
-    svg.setAttribute('viewBox', '-314 -177 628 354');
+    svg.setAttribute('viewBox', '-280 -162 560 324');
     function point(index, radius) {
       const angle = index * 2 * Math.PI / domains.length;
       return [radius * Math.sin(angle), -radius * Math.cos(angle)];
@@ -368,29 +368,43 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
         points: domains.map((_, j) => point(j, radius * pct / 100).join(',')).join(' ')
       }));
     }
+    const key = document.createElement('ul');
+    key.className = 'radar-axis-key';
     domains.forEach(({ id, label }, i) => {
       const [x, y] = point(i, 1);
       layer.append(svgElement('line', {
         class: 'radar-spoke', x1: 0, y1: 0, x2: x * radius, y2: y * radius
       }));
+      const cx = 132 * x;
+      const cy = 132 * y;
       const centered = Math.abs(x) < .01;
-      const anchor = centered ? 'middle' : (x > 0 ? 'start' : 'end');
-      const labelX = centered ? 0 : 135 * x + Math.sign(x) * 5;
-      const labelY = centered ? Math.sign(y) * 152 : 168 * Math.asin(y) / (Math.PI / 2);
+      const textX = centered ? cx : cx + Math.sign(x) * 13;
+      const textY = centered ? cy + Math.sign(y) * 16 : cy;
       const lines = radarLabelLines(label);
-      const firstY = labelY + 4 - lines.length * 7;
       const link = svgElement('a', {
-        class: 'category-jump radar-axis-link', href: domainHref(id),
-        'aria-label': label
+        class: 'category-jump radar-axis-link', href: domainHref(id), 'aria-label': label
       });
       link.append(svgElement('title', {}, label));
-      const name = svgElement('text', { class: 'radar-axis-name', 'text-anchor': anchor });
+      const icon = domainIcon(id, 'radar-axis-icon');
+      for (const [attr, value] of Object.entries({ x: cx - 5.7, y: cy - 5.7, width: 11.4, height: 11.4 })) {
+        icon.setAttribute(attr, value);
+      }
+      link.append(svgElement('circle', { class: 'radar-axis-badge', cx, cy, r: 8.4 }), icon);
+      const name = svgElement('text', {
+        class: 'radar-axis-name', 'text-anchor': centered ? 'middle' : (x > 0 ? 'start' : 'end')
+      });
       lines.forEach((line, j) => name.append(svgElement('tspan', {
-        x: labelX, y: firstY + j * 14
+        x: textX, y: textY + 3.1 + (j - (lines.length - 1) / 2) * 10.5
       }, line)));
       link.append(name);
       layer.append(link);
+      const item = document.createElement('li');
+      item.append(domainLink(id, domainLabel(id, label, 'radar-key-domain')));
+      key.append(item);
     });
+    const existingKey = chart.querySelector('.radar-axis-key');
+    if (existingKey) existingKey.replaceWith(key);
+    else chart.querySelector('.radar-layout').after(key);
     const legend = document.createDocumentFragment();
     models.forEach(({ identity }, i) => {
       const name = identity.querySelector('.model-label').textContent;

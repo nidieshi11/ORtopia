@@ -804,10 +804,16 @@ html[data-theme="ink"] .domain-heatmap {
 .radar-layout { overflow-x: auto; }
 .radar-plot { display: block; width: 100%; min-width: 40rem; max-width: 72rem; height: auto; margin: auto; }
 .radar-ring, .radar-spoke { fill: none; stroke: var(--line); stroke-width: 1; }
-.radar-axis-name, .radar-scale { fill: var(--ink); font: 500 13px var(--sans); }
+.radar-axis-name, .radar-scale { fill: var(--ink); font: 500 8.8px var(--sans); }
+.radar-axis-badge { fill: var(--surface); stroke: var(--line); stroke-width: .65; }
+.radar-axis-icon, .radar-key-domain .domain-icon { color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.radar-axis-link:is(:hover, :focus-visible) .radar-axis-badge { stroke: var(--accent); }
+.radar-axis-key { display: none; }
+#difficulty-radar .chart-title { font-size: 1.08rem; }
+#difficulty-radar .chart-note { font-size: .84rem; line-height: 1.45; margin-block: .35rem .75rem; max-width: 90ch; }
 .radar-axis-link { cursor: pointer; }
 .radar-axis-link:is(:hover, :focus-visible) .radar-axis-name { text-decoration: underline; }
-.radar-scale { font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.radar-scale { fill: var(--muted); font-size: 6.8px; paint-order: stroke; stroke: var(--surface); stroke-width: 1.8px; }
 #domain-variation [data-series="0"] { --series: #0057b8; }
 #domain-variation [data-series="1"] { --series: #a94700; }
 #domain-variation [data-series="2"] { --series: #006b47; }
@@ -831,7 +837,7 @@ html[data-theme="ink"] #domain-variation [data-series="5"] { --series: #d9d9d9; 
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .65rem 1rem;
-  max-width: 54rem;
+  max-width: 48rem;
   margin: .6rem auto;
   padding: 0;
   list-style: none;
@@ -843,7 +849,8 @@ html[data-theme="ink"] #domain-variation [data-series="5"] { --series: #d9d9d9; 
   gap: .3rem;
   min-width: 0;
 }
-.radar-legend li { margin: 0; padding: 0; color: var(--ink); font-size: .88rem; }
+.radar-legend li { margin: 0; padding: 0; color: var(--ink); font-size: .81rem; }
+.radar-legend .model-logo { width: 1.36rem; height: 1.36rem; }
 .radar-legend svg { flex: none; }
 .radar-legend .model-label { overflow-wrap: anywhere; }
 
@@ -858,6 +865,26 @@ html[data-theme="ink"] #domain-variation [data-series="5"] { --series: #d9d9d9; 
   .radar-legend .model-identity { display: contents; }
   .radar-legend svg { justify-self: end; width: 1.4rem; }
   .radar-legend .model-label { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .radar-layout { overflow: hidden; }
+  .radar-plot { min-width: 0; max-width: none; width: 190%; margin-inline-start: -45%; }
+  .radar-axis-name { display: none; }
+  .radar-axis-key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem .75rem;
+    padding: .9rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font: 500 .76rem/1.35 var(--sans);
+  }
+  .radar-axis-key li { margin: 0; padding: 0; }
+  .radar-axis-key a { color: var(--ink); text-decoration: none; }
+  .radar-key-domain { display: flex; gap: .4rem; align-items: flex-start; }
+  .radar-key-domain .domain-icon { width: 1rem; height: 1rem; flex: none; }
+  .radar-axis-key a:is(:hover, :focus-visible) { text-decoration: underline; }
 }
 @media (min-width: 40.001rem) {
   .benchmark-question .coverage-list a { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr) 6.5rem; }
