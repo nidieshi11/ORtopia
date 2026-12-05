@@ -170,7 +170,23 @@
   .rank-scale-option > input:checked + .rank-choice { outline: 2px solid Highlight; }
 }
 
-.solve-intro .question-links { margin-bottom: 1.1rem; }
+.solve-intro .question-links {
+  display: grid;
+  gap: .55rem;
+  margin-bottom: 1.1rem;
+}
+.solve-intro .question-links-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(.55rem, 2vw, 1.5rem);
+  text-align: center;
+}
+.solve-intro .question-links-row a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 #solving-domains .radar-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #solving-domains .heat-count { font-size: .8rem; }
 #solving-domains .model-counts-table { min-width: 34rem; }
