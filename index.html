@@ -40,7 +40,6 @@
       width: min(100%, 49rem, 77vh);
       height: auto;
       margin: 0 auto clamp(1rem, 3vh, 2rem);
-      mix-blend-mode: multiply;
     }
     h1 {
       margin: 0;
@@ -97,14 +96,44 @@
       .arrow { transition: none; }
     }
   </style>
-<link rel="stylesheet" href="theme/common.css?v=4"><link rel="stylesheet" href="theme/cover.css?v=ba7e348580eb">
+<link rel="stylesheet" href="theme/common.css?v=4"><link rel="stylesheet" href="theme/cover.css?v=13b51b23a0d0">
 <link rel="stylesheet" href="theme/analytics.css">
 <script defer src="analytics-consent.js"></script>
 <script defer src="analytics.js?v=2" data-measurement-id="G-D0FQHKH55F"></script>
 </head>
 <body>
   <main>
-    <img class="cover" src="ortopia-cover.jpg?v=0eb1e1f9" width="1448" height="1086" fetchpriority="high" alt="A laurel-crowned robot looks across the sea toward a city beneath an optimization landscape, with ORTOPIA beneath the oval.">
+    <svg class="cover" viewBox="0 0 1448 1086" width="1448" height="1086" role="img" aria-labelledby="cover-art-title">
+      <title id="cover-art-title">A laurel-crowned robot looks across the sea toward a city beneath an optimization landscape, with ORTOPIA beneath the oval.</title>
+      <defs>
+        <image id="cover-scan" href="ortopia-cover.jpg?v=0eb1e1f9" width="1448" height="1086"/>
+        <clipPath id="printed-area">
+          <ellipse cx="718" cy="473" rx="680" ry="467"/>
+          <ellipse cx="278" cy="668" rx="250" ry="175"/>
+          <ellipse cx="1150" cy="668" rx="256" ry="175"/>
+          <rect x="168" y="931" width="1110" height="132" rx="30"/>
+        </clipPath>
+        <clipPath id="engraved-oval"><ellipse cx="718.2" cy="472.4" rx="655.7" ry="456.6"/></clipPath>
+        <filter id="warm-engraving" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".961 0 0 0 0  0 .941 0 0 0  0 0 .902 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="paper-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".961 0 0 0 0  0 .941 0 0 0  0 0 .902 0 0  -4.252 -14.304 -1.444 0 19.608"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="gold-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0 0 0 0 .886  0 0 0 0 .733  0 0 0 0 .502  -.2169 -.7295 -.0736 0 1"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#printed-area)">
+        <use class="cover-paper-ink" href="#cover-scan" filter="url(#paper-ink)"/>
+        <use class="cover-gold-ink" href="#cover-scan" filter="url(#gold-ink)"/>
+      </g>
+      <g clip-path="url(#engraved-oval)">
+        <use class="cover-engraving" href="#cover-scan" filter="url(#warm-engraving)"/>
+      </g>
+    </svg>
     <h1>A Utopia for <em>AI-Native</em><br> Operations Research</h1>
     <nav aria-label="ORtopia">
       <a href="benchmark/">Benchmark<span class="arrow" aria-hidden="true"></span></a>
