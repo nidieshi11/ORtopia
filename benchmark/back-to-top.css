@@ -1,0 +1,43 @@
+.back-to-top {
+  --top-inset: clamp(.75rem, 1.8vw, 1.75rem);
+  position: fixed;
+  z-index: 5;
+  right: calc(var(--top-inset) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--top-inset) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 3px 10px rgb(32 24 15 / 18%);
+  cursor: pointer;
+}
+
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: .3;
+  pointer-events: none;
+}
+
+.back-to-top svg { width: 20px; height: 20px; }
+.back-to-top[hidden] { display: none; }
+.back-to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .back-to-top:hover::before { opacity: .7; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .back-to-top svg { transition: transform .15s ease-out; }
+  .back-to-top:hover svg { transform: translateY(-2px); }
+}
+@media print {
+  .back-to-top { display: none; }
+}
