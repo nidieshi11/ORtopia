@@ -141,15 +141,9 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
 #solving-domains .domain-heatmap { min-width: 37rem; }
 #solving-domains .model-label small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
 
-#domain-rank-scales {
-  margin: .65rem 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
 .rank-scale-options { display: flex; flex-wrap: wrap; gap: .4rem; }
 .rank-scale-option { position: relative; cursor: pointer; }
-.rank-scale-option > input, #domain-rank-scales legend {
+.rank-scale-option > input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -193,10 +187,6 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
 }
 
 .solve-intro .question-links { margin-bottom: 1.1rem; }
-.solve-intro #domain-rank-scales legend {
-  position: static; width: auto; height: auto; clip-path: none;
-  padding: 0; margin-bottom: .35rem; font-weight: 600;
-}
 .size-not-passed { display: block; margin-top: .25rem; color: var(--muted); font-size: .78rem; line-height: 1.35; }
 .size-scores .selected-size { background: var(--tint); }
 .size-scores thead .selected-size { box-shadow: inset 0 -2px var(--accent); }
@@ -205,14 +195,6 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
   font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-.current-scale {
-  display: inline-block;
-  vertical-align: middle;
-  margin-inline-start: .6rem;
-  color: var(--muted);
-  font: 500 .86rem/1.4 var(--sans);
-  letter-spacing: normal;
 }
 @media (forced-colors: active) {
   .size-scores thead .selected-size { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -260,3 +242,6 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
   .solve-domain-scores .model-identity { flex-wrap: wrap; }
   .solve-domain-scores .model-label { font-size: .8rem; }
 }
+
+.domain-board > .chart-scale-picker { margin: 0 .7rem .65rem; }
+.domain-chart header .chart-scale-picker { margin: .5rem 0 0; }

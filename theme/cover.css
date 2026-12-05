@@ -101,6 +101,8 @@ html[data-theme="ink"] main > .cover {
     mask-image: linear-gradient(black 0 0), url("../ortopia-cover.jpg?v=0eb1e1f9");
     mask-mode: alpha, luminance;
     mask-composite: subtract;
+    /* Keep fractional-pixel mask seams inside the engraving's blank margin. */
+    clip-path: inset(.4% 1.5%);
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     pointer-events: none;

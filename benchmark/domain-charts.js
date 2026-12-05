@@ -194,6 +194,26 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
     table.tBodies[0].replaceChildren(body);
   }
 
+  function renderDifficultyList(list, domains, index) {
+    list.replaceChildren();
+    const ordered = [...domains].sort((a, b) => a.passes[index] * b.total - b.passes[index] * a.total);
+    for (const { id, label, total, passes } of ordered) {
+      const passed = passes[index];
+      const rate = 100 * passed / total;
+      const item = document.createElement('li');
+      const link = domainLink(id, '');
+      const track = barPart('domain-bar-track', '');
+      track.setAttribute('aria-hidden', 'true');
+      const fill = barPart('domain-bar-fill', '');
+      fill.style.width = rate + '%';
+      track.append(fill);
+      link.append(domainLabel(id, label, 'bar-name'), track, barPart('bar-count', passed + '/' + total),
+        barPart('bar-rate', rate.toFixed(1) + '%'));
+      item.append(link);
+      list.append(item);
+    }
+  }
+
   function renderDifficultyByModel(domains, models) {
     const cards = document.createDocumentFragment();
     models.forEach(({ identity }, index) => {
@@ -206,22 +226,7 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
       header.append(heading);
       const list = document.createElement('ol');
       list.className = 'domain-bars';
-      const ordered = [...domains].sort((a, b) => a.passes[index] * b.total - b.passes[index] * a.total);
-      for (const { id, label, total, passes } of ordered) {
-        const passed = passes[index];
-        const rate = 100 * passed / total;
-        const item = document.createElement('li');
-        const link = domainLink(id, '');
-        const track = barPart('domain-bar-track', '');
-        track.setAttribute('aria-hidden', 'true');
-        const fill = barPart('domain-bar-fill', '');
-        fill.style.width = rate + '%';
-        track.append(fill);
-        link.append(domainLabel(id, label, 'bar-name'), track, barPart('bar-count', passed + '/' + total),
-          barPart('bar-rate', rate.toFixed(1) + '%'));
-        item.append(link);
-        list.append(item);
-      }
+      renderDifficultyList(list, domains, index);
       card.append(header, list);
       cards.append(card);
     });
@@ -316,6 +321,16 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
   }
 
 
+  function renderModelRadar(card, domains, modelIndex) {
+    card.querySelector('.model-radar-plot').replaceChildren();
+    card.querySelector('.radar-key').replaceChildren();
+    const name = card.querySelector('.model-label').textContent;
+    const results = domains.map(({ id, label, total, passes }) => ({
+      id, label, total, passed: passes[modelIndex], rate: passes[modelIndex] / total
+    }));
+    drawRadar(card, results, name);
+  }
+
   function renderModelRadars(domains, models) {
     const template = section.querySelector('#model-radar-template');
     const cards = document.createDocumentFragment();
@@ -325,11 +340,7 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
       heading.id = 'radar-model-' + i;
       heading.append(identity.cloneNode(true));
       card.dataset.series = i;
-      const name = identity.querySelector('.model-label').textContent;
-      const results = domains.map(({ id, label, total, passes }) => ({
-        id, label, total, passed: passes[i], rate: passes[i] / total
-      }));
-      drawRadar(card, results, name);
+      renderModelRadar(card, domains, i);
       cards.append(card);
     }
     section.querySelector('#model-radar-grid').replaceChildren(cards);
@@ -405,5 +416,5 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
   }
 
   return { domainLabel, renderDomainModelRanking, renderModelHeatmap, renderDomainAverages, renderModelCounts,
-    renderDifficultyByModel, renderModelRadars, renderRadar };
+    renderDifficultyByModel, renderDifficultyList, renderModelRadars, renderModelRadar, renderRadar };
 };
