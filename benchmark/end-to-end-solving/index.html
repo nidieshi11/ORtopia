@@ -9,7 +9,7 @@
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=08797ba4f63d">
 <script defer src="../../analytics.js?v=9bbe6d19929a" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="results.css?v=ede6e8aa897d">
+  <link rel="stylesheet" href="results.css?v=b20081b1739d">
 <script defer src="../domain-charts.js?v=cbb52253a800"></script>
 <script defer src="./domain-results.js?v=0b4c9820bc2b"></script>
 <link rel="stylesheet" href="../back-to-top.css?v=a967d052bc35">
@@ -453,31 +453,37 @@
 </section><section class="benchmark-question" aria-labelledby="hard-problems-title" id="hard-problems">
 <h2 id="hard-problems-title">在传统求解器无法直接求解的问题上评测大模型</h2>
 <p class="note" id="hard-pass-rule">我们的基准还包含一部分传统数学规划求解器通常无法直接完整求解的问题。一类问题是原问题太复杂，无法在不改变原问题本质的情况下，将其完整表达为 Gurobi 能够处理的数学模型。另一类问题则从理论上不存在精确求解的通用算法。</p>
-<h3 class="real-data-subheading" id="solver-examples-title">求解难点的数学来源</h3>
+<h3 class="real-data-subheading" id="solver-examples-title">求解难点的数学来源<span class="solver-selection">部分展示</span></h3>
 <ul class="source-groups solver-examples" aria-labelledby="solver-examples-title">
 <li>
-<a class="source-card" href="../../dataset/?lang=zh#/case/P0501">
-<span class="source-name">决策复杂</span>
-<p class="source-description">决策变量可能是依赖连续状态变化的策略函数，而非有限个固定决策变量。</p>
+<a class="source-card solver-task" href="../../dataset/?lang=zh#/case/S3004" aria-labelledby="solver-example-p0528-category solver-example-p0528-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="solver-task-icons.svg?v=6a6a39558723#route"></use></svg></span><span class="solver-task-category" id="solver-example-p0528-category">决策复杂</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0528-name"><span class="solver-task-code">P0528</span> 轨道枢纽接驳公交设计</span>
+<span class="source-description solver-task-why">公交线距和站距随位置变化，枢纽附近可以设站更密，外围可以更疏。设计方案是覆盖整个服务区域的空间函数。只优化网格点，还需证明网格之间的设计也达到原模型的最优水平。</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/?lang=zh#/case/P0519">
-<span class="source-name">目标函数复杂</span>
-<p class="source-description">目标可能涉及连续随机变量的期望、无限时域长期收益，或只能通过仿真环境获得的评价结果。</p>
+<a class="source-card solver-task" href="../../dataset/?lang=zh#/case/S3009" aria-labelledby="solver-example-p0533-category solver-example-p0533-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="solver-task-icons.svg?v=6a6a39558723#chart-no-axes-combined"></use></svg></span><span class="solver-task-category" id="solver-example-p0533-category">目标函数复杂</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0533-name"><span class="solver-task-code">P0533</span> 投资组合的最坏风险价值</span>
+<span class="source-description solver-task-why">即使投资组合已经固定，仍要求出所有允许的收益分布中最坏的损失分位数。这个风险值是一条积分方程的唯一根，而积分上限又取决于待求的风险值。</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/?lang=zh#/case/P0472">
-<span class="source-name">约束复杂</span>
-<p class="source-description">约束可能需要对连续状态空间中的所有状态成立，或涉及随机状态转移、无限期决策及复杂动态关系。</p>
+<a class="source-card solver-task" href="../../dataset/?lang=zh#/case/P0472" aria-labelledby="solver-example-p0472-category solver-example-p0472-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="solver-task-icons.svg?v=6a6a39558723#list-checks"></use></svg></span><span class="solver-task-category" id="solver-example-p0472-category">约束复杂</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0472-name"><span class="solver-task-code">P0472</span> 信息获取合同设计</span>
+<span class="source-description solver-task-why">合同要让每一种真实类型在面对每一种可能的虚报时都愿意如实报告。类型取遍整条实数轴，抽查一百种类型全部通过，仍需证明其余类型也没有虚报动机。</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/?lang=zh#/case/S3001">
-<span class="source-name">复杂耦合</span>
-<p class="source-description">决策、目标函数与约束条件相互影响，例如当前决策改变未来状态，进而影响后续决策、目标收益和约束条件。</p>
+<a class="source-card solver-task" href="../../dataset/?lang=zh#/case/P0509" aria-labelledby="solver-example-p0509-category solver-example-p0509-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="solver-task-icons.svg?v=6a6a39558723#repeat-2"></use></svg></span><span class="solver-task-category" id="solver-example-p0509-category">复杂耦合</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0509-name"><span class="solver-task-code">P0509</span> 顾客自选服务时长的等待定价</span>
+<span class="source-description solver-task-why">报价影响顾客选择的服务时长，服务时长改变队列等待时间，进而影响未来顾客面对的报价。评价一条报价规则的长期收益，必须同时求出这条规则自身造成的等待时间分布。</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/?lang=zh#/case/S4005">
-<span class="source-name">理论上不存在精确求解的通用算法</span>
+<a class="source-card solver-task" href="../../dataset/?lang=zh#/case/S4005" aria-labelledby="solver-example-p0538-category solver-example-p0538-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="solver-task-icons.svg?v=6a6a39558723#eye-off"></use></svg></span><span class="solver-task-category" id="solver-example-p0538-category">理论上不存在通用精确算法</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0538-name"><span class="solver-task-code">P0538</span> 状态不可见的长期收益控制</span>
+<span class="source-description solver-task-why">在论文研究的问题族上，判断最优长期平均收益是否严格超过 1/2 已被证明不可判定。即使允许按给定误差近似，也没有算法能对所有合法实例都保证终止并精确回答这个阈值问题。</span>
 </a></li>
 </ul>
 <h3 id="hard-performance-title" class="real-data-subheading">在这些数据集上，不同模型的性能如下：</h3>

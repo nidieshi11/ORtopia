@@ -9,7 +9,7 @@
   <link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../../language.css?v=2"><link rel="stylesheet" href="../../../theme/benchmark.css?v=08797ba4f63d">
 <script defer src="../../../analytics.js?v=9bbe6d19929a" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css?v=ede6e8aa897d">
+  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css?v=b20081b1739d">
 <script defer src="../../../benchmark/domain-charts.js?v=cbb52253a800"></script>
 <script defer src="../../../benchmark/end-to-end-solving/domain-results.js?v=0b4c9820bc2b"></script>
 <link rel="stylesheet" href="../../../benchmark/back-to-top.css?v=a967d052bc35">
@@ -454,31 +454,37 @@
 </section><section class="benchmark-question" aria-labelledby="hard-problems-title" id="hard-problems">
 <h2 id="hard-problems-title">Evaluating LLMs on Problems Beyond Conventional Solvers</h2>
 <p class="note" id="hard-pass-rule">Our benchmark also includes problems that conventional mathematical programming solvers generally cannot solve directly and in full. In one category, the original problem is too complex to formulate in full as a mathematical model that Gurobi can handle without changing the nature of the problem. In the other category, no general algorithm can solve every instance exactly, even in principle.</p>
-<h3 class="real-data-subheading" id="solver-examples-title">Sources of Mathematical Complexity</h3>
+<h3 class="real-data-subheading" id="solver-examples-title">Sources of Mathematical Complexity<span class="solver-selection">Selected Examples</span></h3>
 <ul class="source-groups solver-examples" aria-labelledby="solver-examples-title">
 <li>
-<a class="source-card" href="../../dataset/#/case/P0501">
-<span class="source-name">Complex Decision Structures</span>
-<p class="source-description">The decision variable can be a policy that specifies an action for every state in a continuous space.</p>
+<a class="source-card solver-task" href="../../dataset/#/case/S3004" aria-labelledby="solver-example-p0528-category solver-example-p0528-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../../benchmark/end-to-end-solving/solver-task-icons.svg?v=6a6a39558723#route"></use></svg></span><span class="solver-task-category" id="solver-example-p0528-category">Complex Decision Structures</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0528-name"><span class="solver-task-code">P0528</span> Feeder bus design for a rail hub</span>
+<span class="source-description solver-task-why">Routes and stops can be closer together near the hub and farther apart on its outskirts. The design specifies spacing at every location. Optimizing a grid still leaves optimality between grid points to be proved.</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/#/case/P0519">
-<span class="source-name">Complex Objective Functions</span>
-<p class="source-description">An objective may involve an expectation over continuous random variables, a long-run return over an infinite horizon, or a value that can only be evaluated through simulation.</p>
+<a class="source-card solver-task" href="../../dataset/#/case/S3009" aria-labelledby="solver-example-p0533-category solver-example-p0533-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../../benchmark/end-to-end-solving/solver-task-icons.svg?v=6a6a39558723#chart-no-axes-combined"></use></svg></span><span class="solver-task-category" id="solver-example-p0533-category">Complex Objective Functions</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0533-name"><span class="solver-task-code">P0533</span> Worst-case value-at-risk for a portfolio</span>
+<span class="source-description solver-task-why">Even for a fixed portfolio, evaluating risk requires finding the worst loss quantile across all admissible return distributions. The risk value is the unique root of an integral equation whose upper limit depends on that same value.</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/#/case/P0472">
-<span class="source-name">Complex Constraints</span>
-<p class="source-description">A constraint may have to hold for every state in a continuous space or account for random state transitions, decisions over an infinite horizon, and dynamic relationships.</p>
+<a class="source-card solver-task" href="../../dataset/#/case/P0472" aria-labelledby="solver-example-p0472-category solver-example-p0472-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../../benchmark/end-to-end-solving/solver-task-icons.svg?v=6a6a39558723#list-checks"></use></svg></span><span class="solver-task-category" id="solver-example-p0472-category">Complex Constraints</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0472-name"><span class="solver-task-code">P0472</span> Contract design for information acquisition</span>
+<span class="source-description solver-task-why">For every true type and every possible misreport, the contract must make truthful reporting worthwhile. Types range over the entire real line. Checking a hundred types leaves the incentive constraints for all remaining types to be proved.</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/#/case/S3001">
-<span class="source-name">Complex Interdependencies</span>
-<p class="source-description">A decision today can change tomorrow’s state, affecting which actions are feasible, which decisions follow, and what returns they yield.</p>
+<a class="source-card solver-task" href="../../dataset/#/case/P0509" aria-labelledby="solver-example-p0509-category solver-example-p0509-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../../benchmark/end-to-end-solving/solver-task-icons.svg?v=6a6a39558723#repeat-2"></use></svg></span><span class="solver-task-category" id="solver-example-p0509-category">Complex Interdependencies</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0509-name"><span class="solver-task-code">P0509</span> Wait-time pricing when customers choose service duration</span>
+<span class="source-description solver-task-why">A quoted price affects the service time a customer chooses. That changes the queue and the price quoted to the next customer. To evaluate a pricing rule’s long-run revenue, one must also determine the waiting-time distribution it creates.</span>
 </a></li>
 <li>
-<a class="source-card" href="../../dataset/#/case/S4005">
-<span class="source-name">No General Algorithm for an Exact Solution</span>
+<a class="source-card solver-task" href="../../dataset/#/case/S4005" aria-labelledby="solver-example-p0538-category solver-example-p0538-name">
+<span class="solver-task-header"><span class="solver-task-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../../benchmark/end-to-end-solving/solver-task-icons.svg?v=6a6a39558723#eye-off"></use></svg></span><span class="solver-task-category" id="solver-example-p0538-category">No General Exact Algorithm</span><span class="solver-task-open" aria-hidden="true">→</span></span>
+<span class="solver-task-name" id="solver-example-p0538-name"><span class="solver-task-code">P0538</span> Long-run reward control with unobserved states</span>
+<span class="source-description solver-task-why">For this problem family, deciding whether the optimal long-run average reward is strictly greater than 1/2 is undecidable. The value can be approximated to a given tolerance, but no algorithm can halt on every valid input and answer that threshold question exactly.</span>
 </a></li>
 </ul>
 <h3 id="hard-performance-title" class="real-data-subheading">The table below shows how each model performed on these datasets.</h3>
