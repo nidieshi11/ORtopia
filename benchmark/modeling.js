@@ -479,30 +479,55 @@
   function renderRadar(domains, models) {
     const chart = section.querySelector('#difficulty-radar');
     const svg = chart.querySelector('.radar-plot');
+    const radius = 116;
+    svg.setAttribute('viewBox', '-314 -177 628 354');
     function point(index, radius) {
-      const angle = index * 2 * Math.PI / domains.length - Math.PI / 2;
-      return [220 + radius * Math.cos(angle), 220 + radius * Math.sin(angle)].map(n => n.toFixed(2));
+      const angle = index * 2 * Math.PI / domains.length;
+      return [radius * Math.sin(angle), -radius * Math.cos(angle)];
     }
     const layer = document.createDocumentFragment();
     for (const pct of [25, 50, 75, 100]) {
-      layer.append(svgElement('polygon', { class: 'radar-ring', points: domains.map((_, j) => point(j, 1.74 * pct).join(',')).join(' ') }));
+      layer.append(svgElement('polygon', {
+        class: 'radar-ring',
+        points: domains.map((_, j) => point(j, radius * pct / 100).join(',')).join(' ')
+      }));
     }
-    const keys = document.createDocumentFragment();
     domains.forEach(({ id, label }, i) => {
-      const [x, y] = point(i, 174);
-      const [lx, ly] = point(i, 198);
-      layer.append(svgElement('line', { class: 'radar-spoke', x1: 220, y1: 220, x2: x, y2: y }),
-        svgElement('text', {x: lx, y: ly, class: 'radar-index'}, i + 1));
-      const key = document.createElement('li');
-      key.append(domainLink(id, domainLabel(id, label, 'radar-domain-label')));
-      keys.append(key);
+      const [x, y] = point(i, 1);
+      layer.append(svgElement('line', {
+        class: 'radar-spoke', x1: 0, y1: 0, x2: x * radius, y2: y * radius
+      }));
+      const centered = Math.abs(x) < .01;
+      const anchor = centered ? 'middle' : (x > 0 ? 'start' : 'end');
+      const labelX = centered ? 0 : 135 * x + Math.sign(x) * 5;
+      const labelY = centered ? Math.sign(y) * 152 : 168 * Math.asin(y) / (Math.PI / 2);
+      const lines = radarLabelLines(label);
+      const firstY = labelY + 4 - lines.length * 7;
+      const link = svgElement('a', {
+        class: 'category-jump radar-axis-link', href: '#cases-' + id,
+        'aria-label': label
+      });
+      link.append(svgElement('title', {}, label));
+      link.append(svgElement('use', {
+        class: 'radar-domain-icon',
+        href: '../dataset/domain-icons.svg#domain-' + id,
+        x: centered ? -36 : (anchor === 'start' ? labelX - 18 : labelX + 3),
+        y: firstY + (centered ? lines.length * 14 : 0) - 11,
+        width: 14, height: 14, 'aria-hidden': 'true'
+      }));
+      const name = svgElement('text', { class: 'radar-axis-name', 'text-anchor': anchor });
+      lines.forEach((line, j) => name.append(svgElement('tspan', {
+        x: labelX, y: firstY + j * 14
+      }, line)));
+      link.append(name);
+      layer.append(link);
     });
     const legend = document.createDocumentFragment();
     models.forEach(({ identity }, i) => {
       const name = identity.querySelector('.model-label').textContent;
       const series = svgElement('g', { class: 'radar-series', 'data-series': i });
       series.append(svgElement('title', {}, name));
-      const positions = domains.map((d, j) => point(j, 174 * d.passes[i] / d.total));
+      const positions = domains.map((d, j) => point(j, radius * d.passes[i] / d.total));
       series.append(svgElement('polygon', { points: positions.map(p => p.join(',')).join(' ') }));
       positions.forEach(([cx, cy], j) => {
         const d = domains[j];
@@ -521,10 +546,9 @@
       legend.append(key);
     });
     for (const pct of [25, 50, 75, 100]) {
-      layer.append(svgElement('text', { x: 226, y: 220 - 1.74 * pct + 4, class: 'radar-scale' }, pct + '%'));
+      layer.append(svgElement('text', { x: 5, y: -radius * pct / 100 + 4, class: 'radar-scale' }, pct + '%'));
     }
     svg.querySelector('.radar-drawing').replaceChildren(layer);
-    chart.querySelector('.radar-domains').replaceChildren(keys);
     chart.querySelector('.radar-legend').replaceChildren(legend);
   }
 
