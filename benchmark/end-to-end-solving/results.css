@@ -138,9 +138,6 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
   .size-rate { font-size: .74rem; }
 }
 
-#solving-domains .solve-domain-heading { display: flex; gap: .75rem 1.5rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-#solving-domains .solve-size-filter { font-size: .9rem; color: var(--muted); }
-#solving-domain-size { padding: .4rem .6rem; margin-inline-start: .4rem; border: 1px solid var(--line); border-radius: .35rem; font: inherit; color: var(--ink); background: var(--surface); }
 #solving-domains .domain-heatmap { min-width: 37rem; }
 #solving-domains .model-label small { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
 
@@ -193,4 +190,30 @@ strong.size-value, strong.size-value .size-rate { color: var(--accent); font-wei
 }
 @media (forced-colors: active) {
   .rank-scale-option > input:checked + .rank-choice { outline: 2px solid Highlight; }
+}
+
+.solve-intro .question-links { margin-bottom: 1.1rem; }
+.solve-intro #domain-rank-scales legend {
+  position: static; width: auto; height: auto; clip-path: none;
+  padding: 0; margin-bottom: .35rem; font-weight: 600;
+}
+#solve-size-breakdown { margin-top: 1rem; }
+#solve-size-breakdown summary { width: fit-content; cursor: pointer; font-weight: 600; }
+#solving-domains .radar-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#solving-domains .heat-count { font-size: .8rem; }
+#solving-domains .model-counts-table { min-width: 34rem; }
+#solve-cases > section { padding-block: .7rem 1.2rem; }
+#solve-cases > section > h3 { margin: 0; }
+@media (max-width: 42rem) {
+  #solving-domains .radar-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .overall-chart > .table-wrap .model-scores .model-col { width: 42%; }
+  .overall-chart > .table-wrap .model-scores .rate-col { width: 26%; }
+  .overall-chart > .table-wrap .model-scores thead th {
+    padding-inline: .3rem;
+    font-size: .82rem;
+    overflow-wrap: normal;
+  }
 }
