@@ -130,11 +130,31 @@
     next.disabled = first + pageSize >= matches;
   }
 
+  function domainIcon(id, className = 'domain-icon') {
+    const icon = svgElement('svg', {
+      class: className,
+      viewBox: '0 0 24 24',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    icon.append(svgElement('use', {
+      href: '../dataset/domain-icons.svg#domain-' + id
+    }));
+    return icon;
+  }
+
+  function domainLabel(id, label, className) {
+    const part = barPart(className, '');
+    part.append(domainIcon(id), document.createTextNode(label));
+    return part;
+  }
+
   function domainLink(id, label) {
     const link = document.createElement('a');
     link.className = 'category-jump';
     link.href = '#cases-' + id;
-    link.textContent = label;
+    if (typeof label === 'string') link.textContent = label;
+    else link.append(label);
     return link;
   }
 
@@ -173,7 +193,7 @@
       const plot = barPart('coverage-plot', '');
       plot.setAttribute('aria-hidden', 'true');
       plot.append(track);
-      link.append(barPart('coverage-name', label), plot, mark);
+      link.append(domainLabel(id, label, 'coverage-name'), plot, mark);
       item.append(link);
       items.append(item);
     }
@@ -206,7 +226,7 @@
       row.dataset.domain = id;
       const heading = document.createElement('th');
       heading.scope = 'row';
-      heading.append(domainLink(id, label));
+      heading.append(domainLink(id, domainLabel(id, label, 'domain-label')));
       row.append(heading);
 
       for (const passed of passes) {
@@ -296,7 +316,7 @@
         const rate = 100 * passed / total;
         cell.dataset.level = Math.min(5, Math.floor(6 * passed / total));
         link.title = passed + '/' + total;
-        link.append(barPart('heat-domain', label), barPart('heat-rate', rate.toFixed(1) + '%'));
+        link.append(domainLabel(id, label, 'heat-domain'), barPart('heat-rate', rate.toFixed(1) + '%'));
         cell.append(link);
         row.append(cell);
       }
@@ -328,7 +348,7 @@
         const fill = barPart('domain-bar-fill', '');
         fill.style.width = rate + '%';
         track.append(fill);
-        link.append(barPart('bar-name', label), track, barPart('bar-count', passed + '/' + total),
+        link.append(domainLabel(id, label, 'bar-name'), track, barPart('bar-count', passed + '/' + total),
           barPart('bar-rate', rate.toFixed(1) + '%'));
         item.append(link);
         list.append(item);
@@ -405,7 +425,13 @@
       const firstY = labelY + 4 - lines.length * 7;
       lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
       text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
-      link.append(text, svgElement('text', {
+      const iconX = centered ? -8 : (anchor === 'start' ? labelX - 18 : labelX + 3);
+      link.append(svgElement('use', {
+        class: 'radar-domain-icon',
+        href: '../dataset/domain-icons.svg#domain-' + id,
+        x: iconX, y: firstY - 15, width: 14, height: 14,
+        'aria-hidden': 'true'
+      }), text, svgElement('text', {
         class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
       }, i + 1));
       chart.append(link);
@@ -418,7 +444,8 @@
       for (const [className, value] of [['name', label], ['count', count], ['rate', percent]]) {
         const part = document.createElement(className === 'rate' ? 'strong' : 'span');
         part.className = 'radar-key-' + className;
-        part.textContent = value;
+        if (className === 'name') part.append(domainIcon(id, 'radar-domain-icon'), document.createTextNode(value));
+        else part.textContent = value;
         keyLink.append(part);
       }
       item.append(keyLink);
@@ -465,7 +492,7 @@
       layer.append(svgElement('line', { class: 'radar-spoke', x1: 220, y1: 220, x2: x, y2: y }),
         svgElement('text', {x: lx, y: ly, class: 'radar-index'}, i + 1));
       const key = document.createElement('li');
-      key.append(domainLink(id, label));
+      key.append(domainLink(id, domainLabel(id, label, 'radar-domain-label')));
       keys.append(key);
     });
     const legend = document.createDocumentFragment();
