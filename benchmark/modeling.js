@@ -96,6 +96,8 @@
   }
 
   const groups = Array.from(section.querySelectorAll('.case-results tbody[data-domain]'), body => {
+    const heading = body.querySelector('.domain-heading th');
+    heading.replaceChildren(domainLabel(body.dataset.domain, heading.textContent.trim(), 'domain-label'));
     const rows = Array.from(body.querySelectorAll('tr:not(.domain-heading)'), row => ({
       row,
       name: normalize(row.querySelector('th').textContent),
@@ -425,11 +427,11 @@
       const firstY = labelY + 4 - lines.length * 7;
       lines.forEach((line, j) => text.append(svgElement('tspan', { x: labelX, y: firstY + j * 14 }, line)));
       text.append(svgElement('tspan', { class: 'radar-percent', x: labelX, y: firstY + lines.length * 14 }, percent));
-      const iconX = centered ? -8 : (anchor === 'start' ? labelX - 18 : labelX + 3);
+      const iconX = centered ? -36 : (anchor === 'start' ? labelX - 18 : labelX + 3);
       link.append(svgElement('use', {
         class: 'radar-domain-icon',
         href: '../dataset/domain-icons.svg#domain-' + id,
-        x: iconX, y: firstY - 15, width: 14, height: 14,
+        x: iconX, y: firstY + (centered ? lines.length * 14 : 0) - 11, width: 14, height: 14,
         'aria-hidden': 'true'
       }), text, svgElement('text', {
         class: 'radar-number', x: 134 * x, y: 134 * y, 'text-anchor': 'middle', dy: '.34em', 'aria-hidden': true
