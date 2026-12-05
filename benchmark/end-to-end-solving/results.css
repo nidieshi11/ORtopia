@@ -10,12 +10,8 @@
   font-family: var(--sans);
   font-size: 1.08rem;
 }
-.source-groups .source-brand {
-  display: inline-flex;
-  flex: none;
-  border-radius: .45rem;
-}
 .source-groups .source-mark {
+  flex: none;
   box-sizing: border-box;
   display: block;
   width: 2.5rem;
@@ -39,6 +35,14 @@
   grid-column: span 3;
   min-width: 0;
   margin: 0;
+  padding: 0;
+  display: grid;
+}
+.source-groups .source-card {
+  display: block;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
   padding: .85rem 1rem;
   border: 1px solid var(--line);
   border-radius: .55rem;
@@ -60,15 +64,8 @@
   font-size: .9rem;
   line-height: 1.5;
 }
-.source-problem-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem 1rem;
-  margin: .65rem 0 0;
-  font-size: .875rem;
-}
-.source-problem-links a { text-underline-offset: .18em; }
-.source-groups a:hover { color: var(--ink); }
+.source-card:is(:hover, :focus-visible) { border-color: var(--accent); }
+.source-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 42rem) {
   .source-groups { grid-template-columns: minmax(0, 1fr); }
   .source-groups > li, .source-groups > .source-compact { grid-column: auto; }
