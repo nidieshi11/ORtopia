@@ -821,7 +821,12 @@ html[data-theme="ink"] #domain-variation [data-series="3"] { --series: #ff70a8; 
 html[data-theme="ink"] #domain-variation [data-series="4"] { --series: #c89bff; }
 html[data-theme="ink"] #domain-variation [data-series="5"] { --series: #d9d9d9; }
 .radar-series polygon, .radar-legend line { fill: none; stroke: var(--series); stroke-width: 1.35; stroke-dasharray: none; stroke-linejoin: round; }
-.radar-series circle { fill: var(--series); }
+.radar-series circle {
+  r: 1.5px;
+  fill: var(--series);
+  stroke: var(--surface);
+  stroke-width: .7px;
+}
 .radar-legend {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -933,7 +938,7 @@ html[data-theme="ink"] #domain-variation [data-series="5"] { --series: #d9d9d9; 
   .radar-svg { forced-color-adjust: none; }
   .model-radar :is(.radar-axis, .radar-ring) { stroke: GrayText; }
   .radar-area { fill: Highlight; fill-opacity: .15; stroke: Highlight; }
-  .radar-point { fill: Highlight; stroke: Canvas; }
+  .radar-series circle, .radar-point { fill: Highlight; stroke: Canvas; }
   .radar-label, .radar-number, .radar-percent { fill: LinkText; }
   .radar-label-link:focus-visible { outline-color: Highlight; }
   .radar-label-link:is(:focus-visible, :hover) .radar-point { stroke: CanvasText; }
