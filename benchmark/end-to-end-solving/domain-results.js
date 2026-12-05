@@ -11,24 +11,15 @@
     radarDescription: english ? 'solving pass rates by domain, from 0% to 100%' : '各领域求解通过率，范围 0% 至 100%'
   });
 
-  function domainResults(size) {
-    return rows.map(({ id, label, counts }) => {
-      const [total, ...passes] = size === 'all'
-        ? counts.large.map((value, i) => value + counts.medium[i] + counts.small[i])
-        : counts[size];
-      return { id, label, total, passes, sum: passes.reduce((sum, n) => sum + n, 0) };
-    });
+  function domainResult({ id, label, counts }, size) {
+    const [total, ...passes] = size === 'all'
+      ? counts.large.map((value, i) => value + counts.medium[i] + counts.small[i])
+      : counts[size];
+    return { id, label, total, passes, sum: passes.reduce((sum, n) => sum + n, 0) };
   }
 
-  function sortBoard(card, size) {
-    const body = card.querySelector('tbody');
-    const modelRows = Array.from(body.rows);
-    const rank = row => Number(row.querySelector('[data-size="' + size + '"]').dataset.rank);
-    modelRows.sort((a, b) => rank(a) - rank(b) || Number(a.dataset.model) - Number(b.dataset.model));
-    body.replaceChildren(...modelRows);
-    for (const cell of card.querySelectorAll('[data-size]')) {
-      cell.classList.toggle('selected-size', cell.dataset.size === size);
-    }
+  function domainResults(size) {
+    return rows.map(row => domainResult(row, size));
   }
 
   function renderHeatmap(domains) {
@@ -70,7 +61,12 @@
   }
 
   for (const card of section.querySelectorAll('.domain-board')) {
-    addCardPicker(card, card.querySelector('h4'), size => sortBoard(card, size));
+    const source = rows.find(row => row.id === card.dataset.domain);
+    const table = card.querySelector('table');
+    addCardPicker(card, card.querySelector('h4'), size => {
+      const { total, passes } = domainResult(source, size);
+      charts.renderBoardRows(table, total, passes, models);
+    });
   }
   for (const [i, card] of section.querySelectorAll('#model-difficulty-cards .domain-chart').entries()) {
     const heading = card.querySelector('h4');

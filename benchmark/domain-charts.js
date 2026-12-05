@@ -116,11 +116,32 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
     table.tBodies[0].replaceChildren(body);
   }
 
+  function renderBoardRows(table, total, passes, models) {
+    const ordered = models.map(({ identity }, i) => ({ identity, passed: passes[i] }))
+      .sort((a, b) => b.passed - a.passed);
+    const body = table.tBodies[0];
+    const template = body.rows[0];
+    const rows = document.createDocumentFragment();
+    let rank = 0;
+    ordered.forEach(({ identity, passed }, i) => {
+      if (i === 0 || passed !== ordered[i - 1].passed) rank = i + 1;
+      const row = template.cloneNode(true);
+      const percent = 100 * passed / total;
+      row.dataset.rank = rank;
+      row.querySelector('.board-place').textContent = '#' + rank;
+      row.querySelector('.model-identity').replaceWith(identity.cloneNode(true));
+      row.querySelector('.board-fill').style.width = percent + '%';
+      row.querySelector('.board-percent').textContent = percent.toFixed(2) + '%';
+      row.querySelector('.board-count').textContent = passed + '/' + total;
+      row.querySelector('.board-invalid').textContent = total - passed;
+      rows.append(row);
+    });
+    body.replaceChildren(rows);
+  }
+
   function renderDomainModelRanking(domains, models) {
     const grid = section.querySelector('#domain-bars-view');
     const cardTemplate = grid.querySelector('.domain-board').cloneNode(true);
-    const rowTemplate = cardTemplate.querySelector('tbody tr');
-    cardTemplate.querySelector('tbody').replaceChildren();
     const cards = document.createDocumentFragment();
 
     for (const { id, label, total, passes } of domains) {
@@ -133,22 +154,7 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
       heading.querySelector('.rank-domain-name').textContent = label;
       const table = card.querySelector('table');
       table.setAttribute('aria-labelledby', heading.id);
-      const ordered = models.map(({ identity }, i) => ({ identity, passed: passes[i] }))
-        .sort((a, b) => b.passed - a.passed);
-      let rank = 0;
-      ordered.forEach(({ identity, passed }, i) => {
-        if (i === 0 || passed !== ordered[i - 1].passed) rank = i + 1;
-        const row = rowTemplate.cloneNode(true);
-        const percent = 100 * passed / total;
-        row.dataset.rank = rank;
-        row.querySelector('.board-place').textContent = '#' + rank;
-        row.querySelector('.model-identity').replaceWith(identity.cloneNode(true));
-        row.querySelector('.board-fill').style.width = percent + '%';
-        row.querySelector('.board-percent').textContent = percent.toFixed(2) + '%';
-        row.querySelector('.board-count').textContent = passed + '/' + total;
-        row.querySelector('.board-invalid').textContent = total - passed;
-        table.tBodies[0].append(row);
-      });
+      renderBoardRows(table, total, passes, models);
       cards.append(card);
     }
     grid.replaceChildren(cards);
@@ -415,6 +421,6 @@ window.createBenchmarkDomainCharts = function ({ section, english, iconSheet, do
     chart.querySelector('.radar-legend').replaceChildren(legend);
   }
 
-  return { domainLabel, renderDomainModelRanking, renderModelHeatmap, renderDomainAverages, renderModelCounts,
+  return { domainLabel, renderBoardRows, renderDomainModelRanking, renderModelHeatmap, renderDomainAverages, renderModelCounts,
     renderDifficultyByModel, renderDifficultyList, renderModelRadars, renderModelRadar, renderRadar };
 };
