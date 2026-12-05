@@ -9,7 +9,7 @@
   <link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../../language.css?v=2"><link rel="stylesheet" href="../../../theme/benchmark.css?v=08797ba4f63d">
 <script defer src="../../../analytics.js?v=9bbe6d19929a" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css?v=da821b9af819">
+  <link rel="stylesheet" href="../../../benchmark/end-to-end-solving/results.css?v=ede6e8aa897d">
 <script defer src="../../../benchmark/domain-charts.js?v=cbb52253a800"></script>
 <script defer src="../../../benchmark/end-to-end-solving/domain-results.js?v=0b4c9820bc2b"></script>
 <link rel="stylesheet" href="../../../benchmark/back-to-top.css?v=a967d052bc35">
@@ -454,6 +454,33 @@
 </section><section class="benchmark-question" aria-labelledby="hard-problems-title" id="hard-problems">
 <h2 id="hard-problems-title">Evaluating LLMs on Problems Beyond Conventional Solvers</h2>
 <p class="note" id="hard-pass-rule">Our benchmark also includes problems that conventional mathematical programming solvers generally cannot solve directly and in full. In one category, the original problem is too complex to formulate in full as a mathematical model that Gurobi can handle without changing the nature of the problem. In the other category, no general algorithm can solve every instance exactly, even in principle.</p>
+<h3 class="real-data-subheading" id="solver-examples-title">Sources of Mathematical Complexity</h3>
+<ul class="source-groups solver-examples" aria-labelledby="solver-examples-title">
+<li>
+<a class="source-card" href="../../dataset/#/case/P0501">
+<span class="source-name">Complex Decision Structures</span>
+<p class="source-description">The decision variable can be a policy that specifies an action for every state in a continuous space.</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/#/case/P0519">
+<span class="source-name">Complex Objective Functions</span>
+<p class="source-description">An objective may involve an expectation over continuous random variables, a long-run return over an infinite horizon, or a value that can only be evaluated through simulation.</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/#/case/P0472">
+<span class="source-name">Complex Constraints</span>
+<p class="source-description">A constraint may have to hold for every state in a continuous space or account for random state transitions, decisions over an infinite horizon, and dynamic relationships.</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/#/case/S3001">
+<span class="source-name">Complex Interdependencies</span>
+<p class="source-description">A decision today can change tomorrow’s state, affecting which actions are feasible, which decisions follow, and what returns they yield.</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/#/case/S4005">
+<span class="source-name">No General Algorithm for an Exact Solution</span>
+</a></li>
+</ul>
 <div aria-labelledby="hard-problems-title" class="table-wrap" role="region" tabindex="0">
 <table aria-describedby="hard-pass-rule hard-sample-note" aria-labelledby="hard-problems-title" class="scores model-scores hard-scores">
 <colgroup><col class="model-col"/><col class="rate-col"/><col class="size-col" span="3"/></colgroup>

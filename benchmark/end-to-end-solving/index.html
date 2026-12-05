@@ -9,7 +9,7 @@
   <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../../theme/common.css?v=4">
   <link rel="stylesheet" href="../../language.css?v=2"><link rel="stylesheet" href="../../theme/benchmark.css?v=08797ba4f63d">
 <script defer src="../../analytics.js?v=9bbe6d19929a" data-measurement-id="G-D0FQHKH55F"></script>
-  <link rel="stylesheet" href="results.css?v=da821b9af819">
+  <link rel="stylesheet" href="results.css?v=ede6e8aa897d">
 <script defer src="../domain-charts.js?v=cbb52253a800"></script>
 <script defer src="./domain-results.js?v=0b4c9820bc2b"></script>
 <link rel="stylesheet" href="../back-to-top.css?v=a967d052bc35">
@@ -453,6 +453,33 @@
 </section><section class="benchmark-question" aria-labelledby="hard-problems-title" id="hard-problems">
 <h2 id="hard-problems-title">传统求解器无法求解的问题，如果让大模型去求解，能求解出来多少？</h2>
 <p class="note" id="hard-pass-rule">我们的基准还包含一部分传统数学规划求解器通常无法直接完整求解的问题。一类问题是原问题太复杂，无法在不改变原问题本质的情况下，将其完整表达为 Gurobi 能够处理的数学模型。另一类问题则从理论上不存在精确求解的通用算法。</p>
+<h3 class="real-data-subheading" id="solver-examples-title">求解难点的数学来源</h3>
+<ul class="source-groups solver-examples" aria-labelledby="solver-examples-title">
+<li>
+<a class="source-card" href="../../dataset/?lang=zh#/case/P0501">
+<span class="source-name">决策复杂</span>
+<p class="source-description">决策变量可能是依赖连续状态变化的策略函数，而非有限个固定决策变量。</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/?lang=zh#/case/P0519">
+<span class="source-name">目标函数复杂</span>
+<p class="source-description">目标可能涉及连续随机变量的期望、无限时域长期收益，或只能通过仿真环境获得的评价结果。</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/?lang=zh#/case/P0472">
+<span class="source-name">约束复杂</span>
+<p class="source-description">约束可能需要对连续状态空间中的所有状态成立，或涉及随机状态转移、无限期决策及复杂动态关系。</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/?lang=zh#/case/S3001">
+<span class="source-name">复杂耦合</span>
+<p class="source-description">决策、目标函数与约束条件相互影响，例如当前决策改变未来状态，进而影响后续决策、目标收益和约束条件。</p>
+</a></li>
+<li>
+<a class="source-card" href="../../dataset/?lang=zh#/case/S4005">
+<span class="source-name">理论上不存在精确求解的通用算法</span>
+</a></li>
+</ul>
 <div aria-labelledby="hard-problems-title" class="table-wrap" role="region" tabindex="0">
 <table aria-describedby="hard-pass-rule hard-sample-note" aria-labelledby="hard-problems-title" class="scores model-scores hard-scores">
 <colgroup><col class="model-col"/><col class="rate-col"/><col class="size-col" span="3"/></colgroup>
