@@ -271,9 +271,7 @@ function detailPage(id){
    panel('场景图','image',p.scene?zoomBtn('scene'):'',picBox('scene',sceneUrl(p),p.title+' 场景图'))+
    panel('数学模型','math',mp.length?zoomBtn('math'):'','<div class="panel-math">'+math+'</div>')+
    panel('问题描述','text',switcher,'<div class="descpanel" id="description-text"></div>')+'</div>'+
-   '<section class="paper-reference lean-check" id="lean-check"></section>'+
    '<div class="case-nav"><a href="'+param(route('domain',p.domainId))+'">返回'+esc(p.domain)+'目录</a></div>'+paperReference(p)+'</div>';
- window.ORTOPIA_LEAN.mount(p.id,E('lean-check'));
  descriptionMode('symbolic');
 }
 function miss(){currentProblem=null;main.innerHTML='<div class="wrap page"><h1>未找到此条目</h1><a class="route-link" href="#/">返回资料库</a></div>'}
