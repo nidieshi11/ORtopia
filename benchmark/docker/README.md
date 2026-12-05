@@ -1,6 +1,6 @@
 # ORtopia local evaluation · 1.0.0
 
-Run the two evaluation steps on **one example**, the fixed-capacity operating room and recovery room scheduling problem P0012, small/I001. Requires Docker running Linux containers. The image supports x86-64 and ARM64. No model key, solver license or network connection is required after downloading the image.
+Run the two evaluation steps on **one example**, the fixed-capacity operating room and recovery room scheduling problem P0012, small/I001. Requires Docker running Linux containers. The image supports x86-64 and ARM64. No LLM API key, solver license or network connection is required after downloading the image.
 
 ```sh
 docker pull ghcr.io/nidieshi11/ortopia-eval:1.0.0
@@ -11,7 +11,7 @@ docker run --network none ghcr.io/nidieshi11/ortopia-eval:1.0.0 demo
 
 ## Mathematical modeling
 
-In the benchmark, a direct model call or an agent submits a reformulation for a problem. The assessment examines its validity across allowed business inputs. It checks feasibility, objective value and attainment, and recovery of an optimal original decision from each candidate optimum. Encoding or decoding cannot depend on first solving the original optimization. Proofs, formal checks where available, and counterexamples inform the assessment. Passing sample instances alone cannot establish this claim.
+In the benchmark, a direct LLM call or an agent submits a reformulation for a problem. The assessment examines its validity across allowed business inputs. It checks feasibility, objective value and attainment, and recovery of an optimal original decision from each candidate optimum. Encoding or decoding cannot depend on first solving the original optimization. Proofs, formal checks where available, and counterexamples inform the assessment. Passing sample instances alone cannot establish this claim.
 
 `modeling` illustrates one check on the example. One formulation explicitly chooses OR and PACU start times, subject to an immediate transfer. A second chooses the OR start and derives the PACU start by adding operating time. Both are independently enumerated for the example. They produce the same 252 schedules with matching costs. This finite check is scoped to the included instance.
 

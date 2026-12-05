@@ -8,7 +8,7 @@
   const links = new Map(rows.map(row => [row.id, row.href]));
   const charts = window.createBenchmarkDomainCharts({
     section, english, iconSheet: '../../dataset/domain-icons.svg', domainHref: id => links.get(id),
-    radarDescription: english ? 'solving pass rates by domain, from 0% to 100%' : '各领域求解通过率，范围 0% 至 100%'
+    radarDescription: english ? 'pass rates by domain, from 0% to 100%' : '各领域求解通过率，范围 0% 至 100%'
   });
 
   function domainResult({ id, label, counts }, size) {
