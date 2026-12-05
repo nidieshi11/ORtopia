@@ -133,7 +133,22 @@
   letter-spacing: .035em;
   vertical-align: .1em;
 }
-.solver-task:is(:hover, :focus-visible) .solver-task-open { color: var(--accent); }
+a.solver-task:is(:hover, :focus-visible) .solver-task-open,
+.solver-task-link:is(:hover, :focus-visible) { color: var(--accent); }
+.solver-task-group:hover { border-color: var(--line); }
+.solver-task-link {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  padding-block: .25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.solver-task-link + .solver-task-link {
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+}
+.solver-task-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (min-width: 42.01rem) and (max-width: 56rem) {
   .solver-examples > li { grid-column: span 3; }
   .solver-examples > li:last-child { grid-column: 1 / -1; }
