@@ -170,6 +170,7 @@ function libraryPage(){
  shelves();
 }
 function paperFileLink(p){
+ if(p.pdf?.startsWith('https://'))return '<a href="'+param(p.pdf)+'" target="_blank" rel="noopener">查看 PDF</a>';
  if(p.pdf)return '<a href="'+param(p.pdf)+'" download="'+esc(p.pdfName||s(p.paperTitle)+'.pdf')+'">下载 PDF</a>';
  if(!p.doiUrl)return '';
  return '<a href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">期刊官网</a>';

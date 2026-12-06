@@ -171,6 +171,7 @@ function libraryPage(){
  shelves();
 }
 function paperFileLink(p){
+ if(p.pdf?.startsWith('https://'))return '<a href="'+param(p.pdf)+'" target="_blank" rel="noopener">View PDF</a>';
  if(p.pdf)return '<a href="'+param('../../dataset/'+p.pdf)+'" download="'+esc(p.pdfName||s(p.paperTitle)+'.pdf')+'">Download PDF</a>';
  if(!p.doiUrl)return '';
  return '<a href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">Publisher</a>';
@@ -336,7 +337,7 @@ function detailPage(id){
  const replay=replayIds.has(p.id)
    ? '<a class="primary replay-entry" href="../simulation/replay.html#'+param(p.id)+'">Open simulation <span aria-hidden="true">→</span></a>' : '';
  const paper=p.pdf
-   ? '<a class="tool" href="'+param('../../dataset/'+p.pdf)+'" target="_blank" rel="noopener">'+ico('pdf')+'View PDF</a>' : '';
+   ? '<a class="tool" href="'+param(p.pdf.startsWith('https://')?p.pdf:'../../dataset/'+p.pdf)+'" target="_blank" rel="noopener">'+ico('pdf')+'View PDF</a>' : '';
  const publisher=p.doiUrl?'<a class="tool" href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">Publisher</a>':'';
  const source=p.sourceUrl?'<a class="tool" href="'+param(p.sourceUrl)+'" target="_blank" rel="noopener" title="Private repository requiring GitHub access">Problem on GitHub</a>':'';
  const metadata='<strong>'+esc(p.journal||p.journalShort)+'</strong><span>'+esc(p.year)+'</span>'+
