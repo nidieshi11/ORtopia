@@ -328,6 +328,41 @@ async function loadModelImage(img) {
 }
 function mathList(p){return (Array.isArray(p.mathPages)?p.mathPages:[]).map(v=>typeof v==='string'?v:v.url||v.src).filter(Boolean)}
 function picBox(kind,url,desc){return url?'<button class="image-frame panel-'+kind+'" data-view="'+kind+'" aria-label="Enlarge '+desc+'"><img src="'+param(url)+'" alt="'+esc(desc)+'" decoding="async"></button>':'<div class="empty">Unavailable: '+desc+'.</div>'}
+// Column numbers follow the public numeric modeling-scores.json format.
+const scoreModels = [
+ ['Codex + GPT-6.2-sol', 6],
+ ['GPT-6.2-sol', 2],
+ ['Claude Code + Opus 5.5', 5],
+ ['Claude Opus 5.5', 1],
+ ['Gemini 4 Neon', 3],
+ ['DeepSeek V4.1 Flash', 4]
+];
+let modelingScores;
+
+function loadModelingScores(){
+ if(!modelingScores){
+  modelingScores = fetch('../../benchmark/modeling-scores.json?v=c27308189168')
+   .then(response=>{
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    return response.json();
+   })
+   .then(rows=>new Map(rows.map(row=>[row[0],row])))
+   .catch(error=>{modelingScores=undefined; throw error;});
+ }
+ return modelingScores;
+}
+
+async function showModelingScores(id, container){
+ try{
+  const row = (await loadModelingScores()).get(Number(id.slice(1)));
+  if(!row || !container.isConnected) return;
+  container.innerHTML = scoreModels.map(([name,column])=>
+   '<span class="badge">'+esc(name)+' <strong>'+esc(row[column])+'</strong></span>'
+  ).join('');
+ }catch{
+  // The heading still links to the benchmark if the score data is unavailable.
+ }
+}
 function detailPage(id){
  const p=byId.get(id);if(!p)return miss();currentProblem=p;document.title=p.title+' · ORtopia';const mp=mathList(p);
  const switcher='<div class="desc-switch" role="group" aria-label="Description format"><button data-description="symbolic" aria-pressed="true">With notation</button><button data-description="plain" aria-pressed="false">Plain language</button></div>';
@@ -350,7 +385,9 @@ function detailPage(id){
    panel('Scenario diagram','image',p.scene?zoomBtn('scene'):'',picBox('scene',sceneUrl(p),p.title+' scenario diagram'))+
    panel('Mathematical model','math',mp.length?zoomBtn('math'):'','<div class="panel-math">'+math+'</div>')+
    panel('Problem description','text',switcher,'<div class="descpanel" id="description-text"></div>')+'</div>'+
+   '<section class="paper-reference" aria-labelledby="modeling-score-title"><h2 id="modeling-score-title"><a href="../benchmark/#problems">Modeling results</a></h2><div class="pmeta" id="modeling-scores"></div></section>'+
    '<div class="case-nav"><a href="'+param(route('domain',p.domainId))+'">Back to '+esc(p.domain)+'</a></div>'+paperReference(p)+'</div>';
+ showModelingScores(id, E('modeling-scores'));
  main.querySelectorAll('img[data-model-src]').forEach(loadModelImage);
  descriptionMode('symbolic');
 }

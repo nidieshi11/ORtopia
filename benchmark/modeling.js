@@ -45,6 +45,11 @@
       }
     }
 
+    const labels = {};
+    for (const cls of ['pass', 'fail']) {
+      const exemplar = table.querySelector('.verdict.' + cls);
+      if (exemplar) labels[cls] = exemplar.textContent.trim();
+    }
     const buckets = new Map();
     function collect(id, label, row) {
       if (!buckets.has(id)) buckets.set(id, { label, rows: [] });
@@ -54,6 +59,14 @@
       sourceNames.set(problem.domainId, problem.domain);
       const entry = assessed.get(problem.id);
       if (!entry) continue;
+      const title = entry.row.querySelector('[data-catalog-title]');
+      if (title) title.textContent = problem.title;
+      for (const cell of entry.row.querySelectorAll('.verdict')) {
+        if (/^[01]$/.test(cell.textContent.trim())) {
+          const label = labels[cell.classList.contains('pass') ? 'pass' : 'fail'];
+          if (label) cell.textContent = label;
+        }
+      }
       const child = overrides.get(problem.id);
       collect(child?.key ?? problem.domainId, child?.label ?? problem.domain, entry.row);
       sourceDomainOf.set(entry.row, problem.domainId);
