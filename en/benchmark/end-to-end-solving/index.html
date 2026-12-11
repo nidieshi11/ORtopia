@@ -361,36 +361,36 @@
 <p class="source-description">The New York City agency that licenses and regulates taxis and other for-hire vehicles.</p>
 </a></li>
 </ul>
-<h3 id="real-data-performance-title" class="real-data-subheading">The table below shows how each model performed on these datasets.</h3>
+<h3 id="real-data-performance-title" class="real-data-subheading">Results on 200 problems with real-world data</h3>
 <div aria-labelledby="real-world-data-title" class="table-wrap" role="region" tabindex="0">
 <table aria-labelledby="real-world-data-title" class="scores model-scores real-solve-summary">
 <colgroup><col class="model-col"/><col class="rate-col"/><col class="count-col"/><col class="count-col"/></colgroup>
 <thead><tr><th scope="col">LLM</th><th class="rate-heading" scope="col">Pass rate</th><th scope="col">Passed</th><th scope="col">Not passed</th></tr></thead>
 <tbody>
 <tr>
-<th scope="row"><span class="model-identity"><img alt="Gemini" class="model-logo" height="40" src="../../../benchmark/brands/gemini.svg" width="40"/><span class="model-label">Gemini 4 Neon</span></span></th>
-<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 40%"></span></span><span class="rate-value">40.00%</span></span></td>
-<td>4</td><td>6</td>
-</tr>
-<tr>
-<th scope="row"><span class="model-identity"><img alt="DeepSeek" class="model-logo" height="40" src="../../../benchmark/brands/deepseek.svg" width="40"/><span class="model-label">DeepSeek V4.1 Flash</span></span></th>
-<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 30%"></span></span><span class="rate-value">30.00%</span></span></td>
-<td>3</td><td>7</td>
-</tr>
-<tr>
-<th scope="row"><span class="model-identity"><img alt="OpenAI" class="model-logo" height="40" src="../../../benchmark/brands/openai.svg" width="40"/><span class="model-label">GPT-6.2-sol</span></span></th>
-<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 30%"></span></span><span class="rate-value">30.00%</span></span></td>
-<td>3</td><td>7</td>
-</tr>
-<tr>
 <th scope="row"><span class="model-identity"><img alt="OpenAI" class="model-logo" height="40" src="../../../benchmark/brands/openai.svg" width="40"/><span class="model-label">Codex + GPT-6.2-sol</span></span></th>
-<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 30%"></span></span><span class="rate-value">30.00%</span></span></td>
-<td>3</td><td>7</td>
+<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 61.5%"></span></span><span class="rate-value">61.50%</span></span></td>
+<td>123</td><td>77</td>
+</tr>
+<tr>
+<th scope="row"><span class="model-identity"><img alt="Claude" class="model-logo" height="40" src="../../../benchmark/brands/claude.svg" width="40"/><span class="model-label">Claude Code + Opus 5.5</span></span></th>
+<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 60%"></span></span><span class="rate-value">60.00%</span></span></td>
+<td>120</td><td>80</td>
+</tr>
+<tr>
+<th scope="row"><span class="model-identity"><img alt="OpenAI" class="model-logo" height="40" src="../../../benchmark/brands/openai.svg" width="40"/><span class="model-label">GPT-6.2-sol (direct API)</span></span></th>
+<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 58%"></span></span><span class="rate-value">58.00%</span></span></td>
+<td>116</td><td>84</td>
+</tr>
+<tr>
+<th scope="row"><span class="model-identity"><img alt="DeepSeek" class="model-logo" height="40" src="../../../benchmark/brands/deepseek.svg" width="40"/><span class="model-label">DeepSeek (direct API)</span></span></th>
+<td><span class="rate-cell"><span aria-hidden="true" class="rate-track"><span class="rate-fill" style="width: 18%"></span></span><span class="rate-value">18.00%</span></span></td>
+<td>36</td><td>164</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p class="note">Each of the 250 problems in the benchmark has at least one instance based on real-world data. The pass rates shown here cover only the 10 selected instances.</p>
+<p class="note">All four systems were evaluated on the same 200 problems, using one instance per problem drawn from a real-world data source. We ranked the original 213 problems by how many of the four systems passed each instance and selected the 200 with the fewest passes. Ties were broken by ascending problem ID.</p>
 </section><section class="benchmark-question" aria-labelledby="hard-problems-title" id="hard-problems">
 <h2 id="hard-problems-title">Evaluating LLMs on Problems Beyond Conventional Solvers</h2>
 <p class="note" id="hard-pass-rule">Our benchmark also includes problems that conventional mathematical programming solvers generally cannot solve directly and in full. In one category, the original problem is too complex to formulate in full as a mathematical model that Gurobi can handle without changing the nature of the problem. In the other category, no general-purpose algorithm exists to solve this problem class exactly, even in theory.</p>
