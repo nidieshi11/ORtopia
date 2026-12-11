@@ -279,11 +279,11 @@ a.solver-task:is(:hover, :focus-visible) .solver-task-open,
 .source-directory > li { grid-column: auto; }
 .source-directory .source-card {
   display: flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 3.25rem;
-  padding: .35rem .45rem;
-  box-sizing: border-box;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: .28rem;
+  padding: .45rem .55rem;
 }
 .source-directory .source-logos {
   display: flex;
@@ -307,7 +307,12 @@ a.solver-task:is(:hover, :focus-visible) .solver-task-open,
   height: 1.08rem;
   padding: 1px 2px;
 }
-.source-directory .source-label { min-width: 0; }
+.source-directory .source-label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+}
 .source-directory .source-name {
   display: block;
   margin: 0;
@@ -315,21 +320,15 @@ a.solver-task:is(:hover, :focus-visible) .solver-task-open,
   line-height: 1.23;
   overflow-wrap: anywhere;
 }
-.source-directory .source-dataset {
-  display: block;
-  margin-top: .15rem;
+.source-directory .source-intro {
   color: var(--muted);
-  font-size: .7rem;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  font-size: .78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
-.source-directory .source-card:is(:hover, :focus-visible) .source-dataset {
+.source-directory .source-card:is(:hover, :focus-visible) .source-name {
   color: var(--accent);
   text-decoration: underline;
-}
-@media (max-width: 68rem) {
-  .source-directory .source-prefix { display: none; }
 }
 @media (max-width: 47.99rem) {
   .source-groups.source-directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
