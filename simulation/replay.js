@@ -31,6 +31,7 @@ const decisionUI=window.ORTOPIA_DECISIONS;
 const updatedPreviews = new Set(['P0509', 'P0512', 'P0513', 'P0515', 'P0516', 'P0517', 'P0518', 'P0522']);
 const inventoryPreviews = new Set(['P0514', 'P0519', 'P0523']);
 function thumbnailVersion(id) {
+ if(/^P05(?:4[4-9]|5\d|6[0-3])$/.test(id))return '?v=field270-2';
  if (inventoryPreviews.has(id)) return '?v=inventory3';
  return updatedPreviews.has(id) ? '?v=pricing8' : '';
 }

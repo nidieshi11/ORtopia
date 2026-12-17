@@ -57,17 +57,18 @@ function mount(host,p,pack,step){
  const baseline=[{at:0,choice:0}];
  let history=baseline.slice(),mode=0,f=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,last=0,raf=0;
  // Multi-camera scenes register their follow view first and their panorama second.
- let viewIndex=lab.views?.length>1?1:0,chapterSelect,chapterMode;
+ let viewIndex=lab.world?0:lab.views?.length>1?1:0,chapterSelect,chapterMode;
  if(lab.views){
   article.classList.add('district-world');
   q('h1').textContent=lab.title;
-  q('.atlas-proof p').textContent=p.title+'.'+lab.scope;
+  q('.atlas-proof p').textContent=p.title+'. '+lab.scope;
   heading.querySelector('h2').remove();
   const cameras=el('div','lab-views');cameras.setAttribute('role','group');cameras.setAttribute('aria-label','Camera views');
   for(const [i,label] of lab.views.entries()){
    const button=el('button','',label);button.type='button';button.setAttribute('aria-pressed',String(i===viewIndex));
    on(button,'click',()=>{
     viewIndex=i;
+    if(lab.world)map.toggleAttribute("data-wide",viewIndex===1);
     Array.from(cameras.children).forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
     paint();
    });
@@ -91,7 +92,13 @@ function mount(host,p,pack,step){
    if(lab.live){
     if(f===1){f=0;history=[];playing=true;}
     history=history.filter(h=>h.at<f);history.push({at:f,choice:i});
-   }else mode=i;
+    }else{
+    if(lab.world&&playing&&mode!==i&&lab.branchStep!=null){
+     const size=Math.max(...data.tracks.map(track=>track.length));
+     f=lab.branchStep/size;
+    }
+    mode=i;
+   }
    start();
   });return b;
  });
