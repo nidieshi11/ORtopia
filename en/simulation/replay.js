@@ -258,7 +258,7 @@ function showDetailTopic(problem){
  const proof=document.createElement('a');
  proof.className='sim-topic';proof.style.marginInlineStart='.5rem';
  proof.href='../dataset/index.html#/case/'+encodeURIComponent(problem.id)+'/lean';
- proof.textContent='Lean check';titleBlock.append(proof);
+ proof.textContent='Verification result';titleBlock.append(proof);
 }
 function sceneRenderer(id){
  if(id==='P0020' && window.ORTOPIA_FACTORY)return window.ORTOPIA_FACTORY;
