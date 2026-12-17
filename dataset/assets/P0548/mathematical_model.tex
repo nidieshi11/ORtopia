@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Infinite-horizon Markov decision problem with expected utility}
+For every decision time $t=0,1,\ldots$ and every history $h_t\in H_t$, the objective is
+\begin{align*}
+ f_t(h_t)&:=\sup_{\pi\in\Pi}v_t(\pi,h_t),\\
+ v_t(\pi,h_t)&:=E^\pi\!\left[U(r)\mid h_t\right],\qquad r=(r_1,r_2,\ldots).
+\end{align*}
+The decision is a strategy $\pi\in\Pi$. Starting from the specified $h_t$, at each $k=t,t+1,\ldots$ the action, next state, and realized reward obey
+\begin{align*}
+ a_k&=\pi(h_k)\in A_k(x_k(h_k)),\\
+ P^\pi[x_{k+1}=y\mid h_k]&=p_k(x_k(h_k),a_k,y),\qquad y\in X_{k+1},\\
+ r_{k+1}&=r_{k+1}(x_k(h_k),a_k,x_{k+1}).
+\end{align*}
+Here $r_{k+1}$ on the left is the reward coordinate of the sequence, and $r_{k+1}(\cdot,\cdot,\cdot)$ is the given reward function.
+
+\paragraph{Chain data (Definition 1.1).} For each $t=0,1,\ldots$, the state space $X_t$ is finite. For each $x_t\in X_t$, the feasible-action set $A_t(x_t)$ is finite. For every such $t,x_t$ and every $a_t\in A_t(x_t)$, the given transition probabilities and finite-valued rewards satisfy
+\begin{align*}
+ 0&\le p_t(x_t,a_t,x_{t+1})\le 1 &&(x_{t+1}\in X_{t+1}),\\
+ \sum_{x_{t+1}\in X_{t+1}}p_t(x_t,a_t,x_{t+1})&=1,\\
+ r_{t+1}(x_t,a_t,x_{t+1})&\in\mathbb R &&(x_{t+1}\in X_{t+1}).
+\end{align*}
+The finite range of each reward function is
+\[
+ R_{t+1}:=\{r_{t+1}(x,a,y)\mid x\in X_t,\ a\in A_t(x),\ y\in X_{t+1}\},\qquad t=0,1,\ldots .
+\]
+
+\paragraph{Histories and strategies.} The history spaces and their generic elements are
+\begin{align*}
+ H_0&=X_0,\\
+ H_t&:=R_1\times\cdots\times R_t\times X_0\times\cdots\times X_t &&(t\ge 1),\\
+ h_t&=(r_1,\ldots,r_t,x_0,\ldots,x_t) &&(t\ge 1).
+\end{align*}
+The coordinates are $r_k(h_t)$ for $1\le k\le t$ and $x_k(h_t)$ for $0\le k\le t$. Physical page~6 abbreviates the tuple as $h_t=(r_1,\ldots,x_0,\ldots,x_t)$. Its preceding product ends the reward block at $R_t$, and the tuple on physical page~3 explicitly includes $r_t$. Histories record only rewards and states. The full Cartesian products include histories inconsistent with the transitions or rewards.
+\[
+ \Pi:=\prod_{t=0}^{\infty}\left(\prod_{h_t\in H_t} A_t(x_t(h_t))\right).
+\]
+The component $\pi(h_t)$ prescribes one feasible action at each history. For every $\pi\in\Pi$ and $h_t\in H_t$, $P^\pi[\,\cdot\mid h_t]$ is the law on the sequence of histories obtained by fixing the prefix $h_t$ and using $\pi$ and the transition probabilities from time $t$ onward. The same construction applies at an inconsistent $h_t$. The associated expectation is $E^\pi[\,\cdot\mid h_t]$.
+
+\paragraph{Utility and expectation (Definition 1.3 and following prose).} The problem consists of the given chain and a utility function for that chain, with
+\[
+ R:=\prod_{k=1}^{\infty}R_k,\qquad U:R\longrightarrow[-\infty,+\infty].
+\]
+The function $U$ is defined on every $r\in R$, including inconsistent reward sequences. Its argument in $v_t(\pi,h_t)$ is the entire sequence, with its first $t$ rewards fixed by $h_t$. For every $\pi\in\Pi$, $t=0,1,\ldots$, and $h_t\in H_t$, the conditional Lebesgue expectation defining $v_t(\pi,h_t)$ is assumed well defined. Quasi-integrability under each such continuation law suffices. The expectation may equal $+\infty$ or $-\infty$.
+
+\paragraph{Optimality.} A strategy $\pi\in\Pi$ is optimal precisely when
+\[
+ v_t(\pi,h_t)=f_t(h_t)\qquad\text{for every }t=0,1,\ldots\text{ and every }h_t\in H_t.
+\]
+If $f_t(h_t)=+\infty$, strategies attaining $+\infty$ at that history are equally optimal there.
+
+\paragraph{One-step equations.} For every $t=0,1,\ldots$ and $h_t\in H_t$, the conditional values satisfy
+\begin{align}
+ v_t(\pi,h_t)&=E^\pi\!\left[v_{t+1}(\pi,h_{t+1})\mid h_t\right] \qquad(\pi\in\Pi),\tag{2.1}\\
+ f_t(h_t)&=\max_{\pi\in\Pi}E^\pi\!\left[f_{t+1}(h_{t+1})\mid h_t\right].\tag{2.2}
+\end{align}
+The maximum in (2.2) is attained because the one-step law depends on $\pi$ only through its action $\pi(h_t)$ in the finite set $A_t(x_t(h_t))$.
+\end{document}

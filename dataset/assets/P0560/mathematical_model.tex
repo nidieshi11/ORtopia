@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{General zero-sum stochastic game with perfect observation}
+
+\paragraph{Objectives (Assumption 2, pp.~7--8).}
+For every initial state $k_1\in K$, discount parameter $\lambda\in(0,1]$ and horizon $n\in\mathbb N^*=\{1,2,\ldots\}$, determine the two real values separately. Player 1 maximizes over $\sigma\in\Sigma$ and Player 2 minimizes over $\tau\in\mathcal T$. Assumption 2 asserts that the games have values satisfying
+\begin{align*}
+v_\lambda(k_1)
+&=\sup_{\sigma\in\Sigma}\inf_{\tau\in\mathcal T}
+  \gamma^{k_1}_\lambda(\sigma,\tau)
+ =\inf_{\tau\in\mathcal T}\sup_{\sigma\in\Sigma}
+  \gamma^{k_1}_\lambda(\sigma,\tau),\\
+v_n(k_1)
+&=\sup_{\sigma\in\Sigma}\inf_{\tau\in\mathcal T}
+  \gamma^{k_1}_n(\sigma,\tau)
+ =\inf_{\tau\in\mathcal T}\sup_{\sigma\in\Sigma}
+  \gamma^{k_1}_n(\sigma,\tau).
+\end{align*}
+The functions $v_\lambda,v_n:K\to\mathbb R$ are Borel measurable and satisfy the Shapley equations below.
+
+\paragraph{Fixed game data (Section 2.2).}
+For a Borel subset $(C,\mathcal C)$ of a Polish space, $\Delta(C)$ denotes the set of probability measures on $C$, equipped with the weak$^*$ topology. The state space $K$ and the respective action sets $I$ and $J$ of Players 1 and 2 are Borel subsets of Polish spaces. The transition function and stage payoff are given by
+\begin{align*}
+q &:K\times I\times J\longrightarrow\Delta(K),
+   &&\text{Borel measurable},\\
+g &:K\times I\times J\longrightarrow\mathbb R,
+   &&\text{bounded and Borel measurable}.
+\end{align*}
+
+\paragraph{Admissible behavioral strategies.}
+For each $m\geq1$, the set of public histories before stage $m$ is
+\[
+H_m:=(K\times I\times J)^{m-1}\times K,
+\qquad
+h_m=(k_1,i_1,j_1,\ldots,k_{m-1},i_{m-1},j_{m-1},k_m)\in H_m.
+\]
+The two strategy sets are
+\begin{align*}
+\Sigma&:=\left\{\sigma:\bigcup_{m\geq1}H_m\longrightarrow\Delta(I)
+                 \ \middle|\ \sigma\text{ is Borel measurable}\right\},\\
+\mathcal T&:=\left\{\tau:\bigcup_{m\geq1}H_m\longrightarrow\Delta(J)
+                 \ \middle|\ \tau\text{ is Borel measurable}\right\}.
+\end{align*}
+
+\paragraph{Play and induced probability law.}
+The game $\Gamma(k_1)$ starts in state $k_1\in K$. At each stage $m\geq1$, given $h_m$, the players choose their actions simultaneously and independently according to their behavioral strategies. The stage payoff and subsequent state are specified by
+\begin{align*}
+(i_m,j_m)\mid h_m&\sim\sigma(h_m)\otimes\tau(h_m),
+  & (i_m,j_m)&\in I\times J,\\
+g_m&:=g(k_m,i_m,j_m),\\
+k_{m+1}\mid(h_m,i_m,j_m)&\sim q(k_m,i_m,j_m),
+  & k_{m+1}&\in K.
+\end{align*}
+The triple $(k_{m+1},i_m,j_m)$ is publicly announced to both players. Each $(k_1,\sigma,\tau)\in K\times\Sigma\times\mathcal T$ induces the probability measure $\mathbb P^{k_1}_{\sigma,\tau}$ on
+\[
+H_\infty:=(K\times I\times J)^{\mathbb N^*}.
+\]
+Write $\mathbb E^{k_1}_{\sigma,\tau}$ for expectation under this law.
+
+\paragraph{Normal forms and expected payoffs (pp.~1, 7).}
+For $\lambda\in(0,1]$ and $n\in\mathbb N^*$, respectively, the normal forms are
+\[
+\Gamma_\lambda(k_1)=(\Sigma,\mathcal T,\gamma^{k_1}_\lambda),
+\qquad
+\Gamma_n(k_1)=(\Sigma,\mathcal T,\gamma^{k_1}_n).
+\]
+For every $(\sigma,\tau)\in\Sigma\times\mathcal T$, the expected Abel and Ces\`aro payoffs are
+\begin{align*}
+\gamma^{k_1}_\lambda(\sigma,\tau)
+&=\mathbb E^{k_1}_{\sigma,\tau}\left(
+  \sum_{m\geq1}\lambda(1-\lambda)^{m-1}g_m\right),\\
+\gamma^{k_1}_n(\sigma,\tau)
+&:=\mathbb E^{k_1}_{\sigma,\tau}\left(
+  \frac{1}{n}\sum_{m=1}^{n}g_m\right).
+\end{align*}
+\emph{Printed notation.} The discounted-payoff display on p.~7 literally reads
+\[
+\gamma^{k_1}\lambda(\sigma,\tau):=
+\mathbb E^{k_1}_{\sigma,\tau}\left(
+\sum_{m\geq1}\lambda(1-\lambda)^{m-1}g_m\right).
+\]
+The immediately preceding normal form and both occurrences in Assumption 2 use $\gamma^{k_1}_\lambda$.
+
+\paragraph{Mixed actions and one-step expectation.}
+Let $f:K\to\mathbb R$ be bounded and Borel measurable. For $(k,x,y)\in K\times\Delta(I)\times\Delta(J)$, define
+\begin{align*}
+\mathbb E^k_{x,y}(f)
+&:=\int_{(k',i,j)\in K\times I\times J}
+ f(k')\,dq(k,i,j)(k')\,dx(i)\,dy(j),\\
+g(k,x,y)
+&:=\int_{(i,j)\in I\times J}g(k,i,j)\,dx(i)\,dy(j).
+\end{align*}
+The introductory tuple on p.~7 is printed as $(k_1,x,y)$, while both defining integrals use $k$. The operator on p.~8 quantifies over every $k\in K$, and the Shapley equations evaluate these integrals at $k=k_1$.
+
+\paragraph{Shapley equations (Assumption 2).}
+For every $k_1\in K$ and $\lambda\in(0,1]$,
+\begin{align*}
+v_\lambda(k_1)
+&=\sup_{x\in\Delta(I)}\inf_{y\in\Delta(J)}
+ \left\{\lambda g(k_1,x,y)+(1-\lambda)\mathbb E^{k_1}_{x,y}(v_\lambda)\right\}\\
+&=\inf_{y\in\Delta(J)}\sup_{x\in\Delta(I)}
+ \left\{\lambda g(k_1,x,y)+(1-\lambda)\mathbb E^{k_1}_{x,y}(v_\lambda)\right\}.
+\end{align*}
+For every $k_1\in K$, the finite-stage equations are printed under the quantifier $n\in\mathbb N^*$ as
+\begin{align*}
+v_n(k_1)
+&=\sup_{x\in\Delta(I)}\inf_{y\in\Delta(J)}
+ \left\{n^{-1}g(k_1,x,y)+(1-n^{-1})\mathbb E^{k_1}_{x,y}(v_{n-1})\right\}\\
+&=\inf_{y\in\Delta(J)}\sup_{x\in\Delta(I)}
+ \left\{n^{-1}g(k_1,x,y)+(1-n^{-1})\mathbb E^{k_1}_{x,y}(v_{n-1})\right\}.
+\end{align*}
+\emph{Printed endpoint.} At $n=1$ the displayed continuation term is $(1-1^{-1})\mathbb E^{k_1}_{x,y}(v_0)$. The paper does not define $v_0$. The continuation recursion applies directly for $n\geq2$, with the one-stage boundary derived below.
+
+\paragraph{Shapley operator and Assumption 3.}
+The Banach space and its uniform norm are
+\[
+X:=\{f:K\to\mathbb R\mid f\text{ is bounded and Borel measurable}\},
+\qquad \|f\|:=\sup_{k\in K}|f(k)|.
+\]
+For every $(f,k)\in X\times K$, define
+\[
+\Psi(f)(k):=\sup_{x\in\Delta(I)}\inf_{y\in\Delta(J)}
+ \left\{g(k,x,y)+\mathbb E^k_{x,y}(f)\right\}.
+\]
+Assumption 3 requires
+\[
+\forall f\in X,\qquad \Psi(f)\text{ is Borel measurable}.
+\]
+Thus $\Psi:X\to X$. The proof of Theorem 2.2 identifies this operator as nonexpansive and satisfying Assumption 1, namely
+\[
+\forall (f,h)\in X^2,\qquad
+\|\Psi(f)-\Psi(h)\|\leq\|f-h\|,
+\]
+\[
+\exists C>0\quad\forall\lambda,\lambda'\in(0,1]\quad\forall f\in X,
+\qquad
+\left\|\lambda\Psi(\lambda^{-1}f)
+-\lambda'\Psi((\lambda')^{-1}f)\right\|
+\leq C|\lambda-\lambda'|.
+\]
+In the notation of Remark 1.1, the specialization is $S=\Delta(I)$, $T=\Delta(J)$ and $P_{k,x,y}(f)=\mathbb E^k_{x,y}(f)$. The remark describes its general linear forms as having ``norm smaller than 1'' for every $(k,s,t)\in K\times S\times T$. A strict reading $\|P_{k,s,t}\|<1$ conflicts with the probability expectation specified in Section 2.2.
+
+\paragraph{Linked value identities (Section 1 and Theorem 2.2).}
+The bounded families of values satisfy
+\begin{equation}
+v_\lambda=\lambda\Psi\big((1-\lambda)\lambda^{-1}v_\lambda\big),
+\qquad \lambda\in(0,1],
+\tag{1.1}
+\end{equation}
+\begin{equation}
+v_n:=n^{-1}\Psi^n(0),\qquad n\in\mathbb N^*,
+\tag{1.2}
+\end{equation}
+where $\Psi^n$ is the $n$-th iterate of $\Psi$ and $0$ is the zero function in $X$.
+
+\paragraph{Source-derived identity}
+The following equalities are consequences of the printed definitions. For every $(k,x,y)\in K\times\Delta(I)\times\Delta(J)$, the three measures in the one-step integral are probability measures. Hence
+\[
+|P_{k,x,y}(f)|\leq\|f\|\quad(f\in X),\qquad
+P_{k,x,y}(\mathbf 1)=1,\qquad \|\mathbf 1\|=1,
+\quad\Longrightarrow\quad \|P_{k,x,y}\|=1,
+\]
+where $\mathbf 1$ is the constant unit function. This fixes the norm of the Section 2.2 expectation.
+
+For every $(k_1,\sigma,\tau)\in K\times\Sigma\times\mathcal T$ and $\lambda\in(0,1]$, the normal form names the payoff $\gamma^{k_1}_\lambda$. Taking expectation of the Abel mean on p.~1 and separating its first term gives
+\[
+\gamma^{k_1}_\lambda(\sigma,\tau)
+=\mathbb E^{k_1}_{\sigma,\tau}\left(
+ \lambda g_1+\sum_{m\geq2}\lambda(1-\lambda)^{m-1}g_m\right).
+\]
+Thus the baseline $\lambda$ in the printed left-hand side indexes the payoff. The coefficient of $g_m$ is already $\lambda(1-\lambda)^{m-1}$. At $\lambda=1$ the tail vanishes, and the Ces\`aro payoff at $n=1$ also equals $g_1$. Consequently
+\[
+\left.\gamma^{k_1}_\lambda(\sigma,\tau)\right|_{\lambda=1}
+=\left.\gamma^{k_1}_n(\sigma,\tau)\right|_{n=1}
+=\mathbb E^{k_1}_{\sigma,\tau}(g_1).
+\]
+Substituting $n=1$ in (1.2) and $\lambda=1$ in (1.1) gives $\Psi(0)$ in both cases. Since $\mathbb E^{k_1}_{x,y}(0)=0$, the operator definition and both discounted Shapley equalities at $\lambda=1$ yield the one-stage boundary for every $k_1\in K$,
+\begin{align*}
+\left.v_n(k_1)\right|_{n=1}
+&=\left.v_\lambda(k_1)\right|_{\lambda=1}=\Psi(0)(k_1)\\
+&=\sup_{x\in\Delta(I)}\inf_{y\in\Delta(J)}g(k_1,x,y)\\
+&=\inf_{y\in\Delta(J)}\sup_{x\in\Delta(I)}g(k_1,x,y).
+\end{align*}
+This determines the boundary without assigning a value to $v_0$.
+
+\paragraph{Uniform convergence (Theorem 2.2).}
+Under Assumptions 2 and 3, the following statements are equivalent:
+\[
+\begin{gathered}
+(v_n)_{n\geq1}\text{ converges uniformly on }K\text{ as }n\to+\infty\\
+\Longleftrightarrow\\
+(v_\lambda)_{\lambda\in(0,1]}\text{ converges uniformly on }K\text{ as }\lambda\to0.
+\end{gathered}
+\]
+When these statements hold, the limits satisfy
+\[
+\lim_{n\to+\infty}v_n=\lim_{\lambda\to0}v_\lambda.
+\]
+
+\end{document}

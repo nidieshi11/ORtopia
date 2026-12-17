@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+\section*{Infinite-horizon POMDP multiarmed-bandit scheduling in information states}
+
+\begin{equation}
+\begin{aligned}
+\mu^* &= \operatorname*{arg\,max}_{\mu\in\mathcal U} J_\mu,\\
+J_\mu &= \mathbf E\!\left[\sum_{k=0}^{\infty}\beta^k R'(u_k)x_k^{(u_k)}\right],\\
+u_k &= \mu\!\left(x_k^{(1)},\ldots,x_k^{(P)}\right)\in\{1,\ldots,P\},\qquad k=0,1,\ldots .
+\end{aligned}\tag{8}
+\end{equation}
+The decision is a stationary policy $\mu\in\mathcal U$ mapping $\prod_{p=1}^P\mathcal X^{(p)}$ to $\{1,\ldots,P\}$. It selects exactly one of the $P$ independent projects at each time. The expectation is under this policy and the specified initial laws. A prime denotes transpose.
+
+\paragraph{Information-state dynamics} For each $p=1,\ldots,P$, the initial belief $x_0^{(p)}\in\mathcal X^{(p)}$ is given, with $s_0^{(p)}\sim x_0^{(p)}$. At each $k=0,1,\ldots$, the beliefs are subject to
+\begin{align}
+x_{k+1}^{(p)} &= T^{(p)}\!\left(x_k^{(p)},y_{k+1}^{(p)}\right) &&\text{if }u_k=p,\tag{4}\\
+x_{k+1}^{(q)} &= x_k^{(q)} &&\text{if }u_k=p,\quad q\in\{1,\ldots,P\},\ q\ne p.\tag{6}
+\end{align}
+Project $p$ has $\mathcal N_p$ states. Its belief $x_k^{(p)}$ lies in the $(\mathcal N_p-1)$-dimensional simplex
+\begin{equation}
+\mathcal X^{(p)}=\left\{x^{(p)}\in\mathbb R^{\mathcal N_p}\;\middle|\;
+\begin{aligned}
+&\mathbf 1_{\mathcal N_p}'x^{(p)}=1,\\[-2pt]
+&0\le x^{(p)}(i)\le 1\quad\text{for all }i\in\{1,\ldots,\mathcal N_p\}
+\end{aligned}\right\},\qquad p=1,\ldots,P .\tag{7}
+\end{equation}
+Here $\mathbf 1_{\mathcal N_p}$ is the $\mathcal N_p$-dimensional column vector of ones.
+
+\paragraph{Project dynamics and observation laws} For each project $p$, the hidden state $s_k^{(p)}$ takes values in $\{1,\ldots,\mathcal N_p\}$. When $u_k=p$, it evolves according to the homogeneous Markov transition matrix
+\begin{equation}
+A^{(p)}=(a_{ij}^{(p)})_{1\le i,j\le\mathcal N_p},\qquad
+a_{ij}^{(p)}=\Pr\!\left(s_{k+1}^{(p)}=j\mid s_k^{(p)}=i,\ u_k=p\right).\tag{1}
+\end{equation}
+The printed connective in (1) is ``where $=a_{ij}^{(p)}=P(s_{k+1}^{(p)}=j\mid s_k^{(p)}=i)$,'' followed by the condition that project $p$ is worked on at time $k$. The first equality sign has no left operand. The idle states satisfy
+\[
+s_{k+1}^{(q)}=s_k^{(q)}\qquad\bigl(u_k=p,\ q\in\{1,\ldots,P\},\ q\ne p\bigr).
+\]
+Only the active project produces a measurement $y_{k+1}^{(p)}$ of its new state $s_{k+1}^{(p)}$. Section~2 uses $\mathcal M_p$ for the finite observation alphabet and also for the upper label in $m^{(p)}=1,\ldots,\mathcal M_p$. Writing $m$ for a symbol label, the observation probability matrix and its associated diagonal matrices are
+\[
+\begin{aligned}
+B^{(p)}&=(b_{im}^{(p)})_{1\le i\le\mathcal N_p,\ 1\le m\le\mathcal M_p},\\
+b_{im}^{(p)}&\triangleq\Pr\!\left(y_{k+1}^{(p)}=m\mid s_{k+1}^{(p)}=i,\ u_k=p\right),\\
+B^{(p)}(m)&=\operatorname{diag}\!\left[b_{1m}^{(p)},\ldots,b_{\mathcal N_p,m}^{(p)}\right],\qquad m=1,\ldots,\mathcal M_p .
+\end{aligned}
+\]
+The fixed probability matrices have nonnegative entries and satisfy, for every $p$ and $i=1,\ldots,\mathcal N_p$,
+\[
+\sum_{j=1}^{\mathcal N_p}a_{ij}^{(p)}=1,\qquad \sum_{m=1}^{\mathcal M_p}b_{im}^{(p)}=1.
+\]
+
+\paragraph{Histories and posterior} The observation and action histories are
+\[
+Y_k=\left(y_1^{(u_0)},\ldots,y_k^{(u_{k-1})}\right),\qquad U_k=(u_0,\ldots,u_k).
+\]
+For every project $p$, the information state is the posterior column vector
+\begin{equation}
+x_k^{(p)}=\bigl(x_k^{(p)}(i)\bigr)_{i=1}^{\mathcal N_p},\qquad
+x_k^{(p)}(i)\triangleq\Pr\!\left(s_k^{(p)}=i\mid Y_k,U_{k-1}\right),\quad i=1,\ldots,\mathcal N_p .\tag{3}
+\end{equation}
+At $k=0$ the specified initial distributions give these beliefs. After observing $y_{k+1}^{(u_k)}$, the history rule $u_{k+1}=\mu(Y_{k+1},U_k)$ has the equivalent information-state representation $u_{k+1}=\mu(x_{k+1}^{(1)},\ldots,x_{k+1}^{(P)})$.
+
+\paragraph{Active-project filter} For $x^{(p)}\in\mathcal X^{(p)}$ and symbol $m=1,\ldots,\mathcal M_p$, the observation likelihood and the update for an observation of positive likelihood are
+\begin{equation}
+\begin{aligned}
+d^{(p)}(x^{(p)},m)&\triangleq\mathbf 1_{\mathcal N_p}'B^{(p)}(m)(A^{(p)})'x^{(p)},\\
+T^{(p)}(x^{(p)},m)&=\frac{B^{(p)}(m)(A^{(p)})'x^{(p)}}{d^{(p)}(x^{(p)},m)}\qquad\bigl(d^{(p)}(x^{(p)},m)>0\bigr).
+\end{aligned}\tag{5}
+\end{equation}
+In the printed quotient for $T^{(p)}(x^{(p)},y^{(p)})$, the denominator reads $d(x^{(p)},y^{(p)})$. The same line defines the scalar with the project superscript $d^{(p)}(x^{(p)},y^{(p)})$.
+
+\paragraph{Source-derived identity} On the branch $u_k=p$, put $x=x_k^{(p)}$. By (1) and the observation law, symbol $m$ has conditional probability
+\[
+\Pr(y_{k+1}^{(p)}=m\mid Y_k,U_{k-1},u_k=p)
+=\sum_{j=1}^{\mathcal N_p}b_{jm}^{(p)}\sum_{i=1}^{\mathcal N_p}a_{ij}^{(p)}x(i)
+=d^{(p)}(x,m).
+\]
+For any such $m$ of positive probability, (3), (4), and (7) require that the updated posterior sum to one. Applying this requirement to the printed quotient gives
+\[
+1=\mathbf 1_{\mathcal N_p}'T^{(p)}(x,m)
+=\frac{\mathbf 1_{\mathcal N_p}'B^{(p)}(m)(A^{(p)})'x}{d(x,m)}
+\quad\Longrightarrow\quad d(x,m)=d^{(p)}(x,m).
+\]
+Thus the equality of the two denominator symbols follows from normalization. For a zero-likelihood symbol the quotient is undefined.
+
+\paragraph{Rewards} The fixed discount factor satisfies $0\le\beta<1$. For every project $p$ and state $i=1,\ldots,\mathcal N_p$, the reward satisfies $0\le R(i,p)<\infty$. Activating $p$ at time $k$ earns $\beta^k R(s_k^{(p)},p)$. With $p=u_k$, the reward column in (8) is
+\[
+R(u_k)=\bigl[R(s_k^{(p)}=1,u_k),\ldots,R(s_k^{(p)}=\mathcal N_{u_k},u_k)\bigr]'\in\mathbb R^{\mathcal N_{u_k}}.
+\]
+The original reward functional for the same policy is
+\begin{equation}
+J_\mu=\mathbf E\!\left[\sum_{k=0}^{\infty}\beta^k R(s_k^{(u_k)},u_k)\right],\qquad u_k=\mu(Y_k,U_{k-1}).\tag{2}
+\end{equation}
+Conditioning each time-$k$ reward on the history in (3) gives $\mathbf E[R(s_k^{(u_k)},u_k)\mid Y_k,U_{k-1}]=R'(u_k)x_k^{(u_k)}$, yielding (8).
+
+\end{document}

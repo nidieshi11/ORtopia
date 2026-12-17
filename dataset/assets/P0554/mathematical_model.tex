@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\section*{Nonanticipatory stochastic scheduling on unrelated machines with machine-dependent release dates}
+
+\begin{equation*}
+\begin{aligned}
+\min_{\Pi}\quad & \mathbb{E}\!\left[\sum_{j\in J}w_j C_j\right] \\
+\text{subject to}\quad
+& \Pi\text{ is a nonanticipatory scheduling policy}, \\
+& \bigl|\{(i,t):(i,j,t)\in\mathcal{S}_{\Pi}\}\bigr|=1
+&& \forall j\in J, \\
+& t\ge r_{ij}
+&& \forall (i,j,t)\in\mathcal{S}_{\Pi}, \\
+& C_j=t+P_{ij}
+&& \forall (i,j,t)\in\mathcal{S}_{\Pi}, \\
+& \bigl|\{(j,t):(i,j,t)\in\mathcal{S}_{\Pi},\ t\le s<C_j\}\bigr|\le 1
+&& \forall i\in M,\ s\ge 0.
+\end{aligned}
+\end{equation*}
+
+\paragraph{Policy and realized schedule.}
+The decision is the scheduling policy $\Pi$. For compactness, let
+\[
+\mathcal{S}_{\Pi}\subseteq M\times J\times\mathbb{Z}_{\ge 0}
+\]
+denote the set of actual starts in a realization of the policy. A triple $(i,j,t)\in\mathcal{S}_{\Pi}$ means that $\Pi$ starts job $j$ on idle machine $i$ at time $t$. Each job is processed exactly once, nonpreemptively on its chosen machine, from its start until its completion $C_j$. The scheduling conditions above hold in each realized schedule. The machine choices, start times and completion times are outcomes of the policy. The expectation accounts for the random processing times and any randomization of the policy. By linearity of expectation,
+\[
+\mathbb{E}\!\left[\sum_{j\in J}w_j C_j\right]
+=\sum_{j\in J}w_j\mathbb{E}[C_j].
+\]
+
+\paragraph{Fixed data and domains (Sections 1, 2 and 5).}
+The set of jobs is $J$ and the set of unrelated parallel machines is $M$, with
+\[
+|J|=n,\qquad |M|=m,\qquad
+w_j\in\mathbb{Z}_{>0}\quad\forall j\in J.
+\]
+For every $i\in M$ and $j\in J$, the machine-dependent release date $r_{ij}$ is deterministic and $P_{ij}$ is the random processing time of job $j$ on machine $i$. The paper's integral, finite-expectation setting has
+\[
+\begin{aligned}
+r_{ij}&\in\mathbb{Z}_{\ge 0} &&\forall i\in M,\ j\in J,\\
+\Pr\!\left[P_{ij}\in\mathbb{Z}_{>0}\right]&=1 &&\forall i\in M,\ j\in J,\\
+\mathbb{E}[P_{ij}]&<\infty &&\forall i\in M,\ j\in J.
+\end{aligned}
+\]
+The processing times are stochastically independent across jobs. Independence between the processing times of the same job on different machines is not assumed. The processing-time distributions are part of the prior information. Section~2 also describes the more general case in which $\mathbb{E}[P_{ij}]=\infty$ for certain pairs, meaning that job $j$ cannot be processed on machine $i$.
+
+\paragraph{Decision times and feasible actions (Section 2).}
+The first decision is at $t=0$. At each decision time $t\ge 0$, the policy chooses a possibly empty set of unstarted jobs to start on distinct idle machines, respecting $t\ge r_{ij}$ for each selected pair. It also chooses a tentative next decision time
+\[
+t^*>t.
+\]
+Deliberate idling is allowed even when unscheduled jobs remain. Given integral processing times, the paper takes all actual start times to satisfy $t\in\mathbb{Z}_{\ge 0}$ without further loss of generality.
+
+Let $J_t$ be the set of jobs in process or newly started at $t$. An oracle with access to the realized processing times computes the next completion time, when $J_t\ne\varnothing$, as
+\[
+t':=\min_{j\in J_t}C_j.
+\]
+The printed oracle description before accounting for release events gives
+\[
+t^{\mathrm{next}}:=\min\{t',t^*\}.
+\]
+For the selected model with release dates, Section~2 specifies that the next decision occurs at the earliest of $t^*$, the next job completion and the next job release under the dates $r_{ij}$, considering events that occur. The paper gives no separate empty-set minimum convention.
+
+\paragraph{Information and nonanticipation (Sections 1 and 2).}
+The oracle reveals $t^{\mathrm{next}}$ and the set of jobs finishing at that time. The actual processing time of a job is revealed upon its completion. At time $t$, the policy may use the input data and the observed history through $t$. For unfinished jobs it has access only to distributional information about their remaining processing times conditioned on the observed state of the schedule. For a fixed state at time $t$, the action cannot depend on future realizations. A randomized policy may use a lottery among feasible actions independent of the future.
+
+Section~2 describes the analytic representation of a scheduling policy as a mapping
+\[
+\Pi\colon\mathbb{R}^{n}\longrightarrow\mathbb{R}^{n}
+\]
+from processing times to completion times of jobs. The full analytic definition in M\"ohring, Radermacher and Weiss~[17] is unverified because that reference was not supplied.
+
+\paragraph{Scope of discretization (Lemma 1).}
+For any fixed $\varepsilon>0$, the paper states that an arbitrary instance can be modified to have positive integral processing times with a loss of at most a factor $1+\varepsilon$ in the objective value. Before this conversion, if $\mathbb{E}[P_{ij}]=0$ and $r_{ij}=0$ for some pair $(i,j)$, job $j$ can be processed on machine $i$ at time zero at no further cost and omitted. For the remaining pairs the proof assumes $\mathbb{E}[P_{ij}]>0$ or $r_{ij}>0$. Its scaling and rounding argument concerns the conversion of arbitrary instances and imposes no additional bounds on the integral scheduling model above.
+
+\end{document}

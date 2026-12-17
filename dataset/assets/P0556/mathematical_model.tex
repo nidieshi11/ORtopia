@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\section*{Extended set-partitioning VRPSD with optimal restocking}
+
+\subsection*{Objective and constraints}
+
+The extended formulation of Florio, Hartl and Minner (2018, \S3.2, pp.~5--6) is
+\begin{align}
+\text{minimize}\quad & \sum_{r\in\mathcal R} c_r\theta_r \notag\\
+\text{subject to}\quad & \sum_{r\in\mathcal R}a_{ir}\theta_r=1
+&& \forall i\in\{1,\ldots,N\}, \tag{2}\\
+& \theta_r\in\{0,1\}
+&& \forall r\in\mathcal R. \notag
+\end{align}
+The decision variable $\theta_r$ equals one when route $r$ is selected and zero otherwise. The coefficient $c_r$ is the expected transportation cost of route $r$ under optimal restocking.
+
+If the number of routes is fixed to a prescribed value $U$, the additional constraint is
+\[
+\sum_{r\in\mathcal R}\theta_r=U.
+\]
+
+For the rounded capacity cuts added to the extended formulation, impose
+\begin{equation}
+\sum_{r\in\mathcal R}\sum_{v_i\in S_k}\sum_{v_j\notin S_k}
+ b_r^{i,j}\theta_r
+\geq
+\left\lceil\frac{\displaystyle\sum_{v_i\in S_k}E[D_i]}{fQ}\right\rceil
+\qquad \forall k\in\{1,\ldots,C\}.
+\tag{3}
+\end{equation}
+Here $C$ is the number of cuts added, and their defining customer sets satisfy
+\[
+S_k\subset\{v_1,\ldots,v_N\},\qquad k\in\{1,\ldots,C\}.
+\]
+The sum over $v_j\notin S_k$ ranges over the graph nodes outside $S_k$, including the depot. Section~4.2 (p.~11) specifies that potentially violated rounded capacity cuts are separated and added before each pricing iteration.
+
+\subsection*{Input data and feasible routes}
+
+The graph has $N+1$ nodes $\{v_0,\ldots,v_N\}$, with depot $v_0$ and customers $v_1,\ldots,v_N$. The transportation cost from $v_i$ to $v_j$ is $d_{ij}$. These costs satisfy the triangle inequality
+\[
+d_{ij}\leq d_{ih}+d_{hj},\qquad i,j,h\in\{0,\ldots,N\}.
+\]
+Vehicles available at the depot have common capacity $Q$, and $f$ is the load factor, with
+\[
+Q\in\mathbb Z_{>0},\qquad f\in\mathbb R_{>0}.
+\]
+The customer demands $D_i$, $i\in\{1,\ldots,N\}$, are independent discrete random variables with nonnegative integer support. Their probability mass functions and expectations are
+\[
+p_{D_i}(d)=\Pr(D_i=d),\qquad d\in\mathbb Z_{\geq 0},
+\qquad E[D_i]=\sum_{d=0}^{\infty}d\,p_{D_i}(d).
+\]
+The demand distributions may differ across customers and may be unbounded. In particular, $p_{D_i}(d)>0$ is permitted for $d>Q$.
+
+The set $\mathcal R$ consists of all feasible a priori route sequences
+\[
+r=\{v_0,v_{s_1},\ldots,v_{s_l},v_0\}
+\]
+satisfying
+\begin{align*}
+&l\in\mathbb Z,\qquad l\geq 1,\\
+&s_i\in\{1,\ldots,N\} &&\forall i\in\{1,\ldots,l\},\\
+&s_i\ne s_j &&\forall i,j\in\{1,\ldots,l\},\ i\ne j,\\
+&\sum_{\substack{v_i\in r\\v_i\ne v_0}}E[D_i]\leq fQ.
+\end{align*}
+The load summation, indexed by $v_i:r,\,v_i\ne v_0$ on p.~5, covers every element of the sequence except the depot. Thus the route load is $\sum_{t=1}^{l}E[D_{s_t}]$.
+
+For each $r\in\mathcal R$, the fixed binary incidence coefficients are
+\[
+a_{ir}=\begin{cases}
+1,&\text{if }v_i\in r,\\
+0,&\text{otherwise},
+\end{cases}
+\qquad i\in\{1,\ldots,N\},
+\]
+\[
+b_r^{i,j}=\begin{cases}
+1,&\text{if }v_j\text{ immediately follows }v_i\text{ in }r,\\
+0,&\text{otherwise},
+\end{cases}
+\qquad i,j\in\{0,\ldots,N\}.
+\]
+These coefficients refer to the elementary a priori sequence.
+
+\subsection*{Expected route cost under optimal restocking}
+
+A customer's demand is disclosed only upon arrival. If the remaining inventory is insufficient, the vehicle delivers the available quantity and makes replenishment trips to the depot until the customer's entire demand is satisfied. After completing service, the vehicle may replenish at the depot before visiting the next customer in the prescribed sequence. Restocking decisions minimize the expected remaining cost.
+
+For every $r\in\mathcal R$, define $s_0=0$. The route cost is
+\[
+c_r=\nu^r(0,Q).
+\]
+For $i\in\{0,\ldots,l\}$ and $q\in\{0,\ldots,Q\}$, $\nu^r(i,q)$ denotes the expected remaining cost with $q$ units in the vehicle after satisfying the entire demand of $v_{s_i}$, or at the depot ready to depart when $i=0$. The initial state is $(0,Q)$. The inventory range and terminal cost are also given by Table~1 and the recursion in (6) on pp.~7--8.
+
+The route-cost recursion of \S3.2 is
+\[
+\nu^r(i,q)=
+\begin{cases}
+\min\bigl\{\nu^r_{dir}(i,q),\nu^r_{rep}(i)\bigr\},&\text{if }i<l,\\[2pt]
+d_{s_l0},&\text{if }i=l.
+\end{cases}
+\]
+For $i\in\{0,\ldots,l-1\}$ and $q\in\{0,\ldots,Q\}$, the expected costs of proceeding directly and replenishing before visiting the next customer, respectively, are
+\begin{align*}
+\nu^r_{dir}(i,q)
+&=d_{s_i s_{i+1}}+\sum_{k=0}^{\infty}\Bigl[
+(d_{s_{i+1}0}+d_{0s_{i+1}})\Psi(k,q)\\
+&\hspace{6em}{}+\nu^r\bigl(i+1,Q\Psi(k,q)+q-k\bigr)
+\Bigr]p_{D_{s_{i+1}}}(k),\\[6pt]
+\nu^r_{rep}(i)
+&=d_{s_i0}+d_{0s_{i+1}}+\sum_{k=0}^{\infty}\Bigl[
+(d_{s_{i+1}0}+d_{0s_{i+1}})\Psi(k,Q)\\
+&\hspace{6em}{}+\nu^r\bigl(i+1,Q\Psi(k,Q)+Q-k\bigr)
+\Bigr]p_{D_{s_{i+1}}}(k).
+\end{align*}
+The printed branch $i<l$ includes $i=0$. With $s_0=0$, the term $d_{s_i0}$ in the replenishment branch then reads $d_{00}$. Section~3 specifies no separate numerical value for this entry.
+
+For a realized demand $k\in\mathbb Z_{\geq 0}$ and remaining quantity $q$, the number of replenishment trips necessary to satisfy that demand is defined recursively by
+\[
+\Psi(k,q)=
+\begin{cases}
+0,&\text{if }k\leq q,\\
+1+\Psi(k,q+Q),&\text{otherwise}.
+\end{cases}
+\]
+The equivalent closed form printed on p.~5 is
+\[
+\Psi(k,q)=\left\lceil\frac{k-q}{Q}\right\rceil^{+},
+\qquad x^{+}=\max\{0,x\}.
+\]
+The argument $q+Q$ in the recursive definition of $\Psi$ accounts for a further replenishment trip. The inventory state of $\nu^r$ remains in $\{0,\ldots,Q\}$.
+
+\end{document}

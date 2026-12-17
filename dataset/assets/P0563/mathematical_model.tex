@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\section*{Uniform value of the fully observed two-player zero-sum commutative stochastic game $\Gamma(z_1)$}
+
+\subsection*{Objective and uniform guarantees (Definition 2.7)}
+For each fixed initial distribution $z_1\in\Delta_f(X)$, determine the common uniform value $v=v^*(z_1)\in\mathbb R$ of $\Gamma(z_1)$. Player 1 maximizes and player 2 minimizes the expected average payoff to player 1, given for every positive integer $n$ by
+\[
+\gamma_n(z_1,\sigma,\tau)
+=\mathbb E_{z_1,\sigma,\tau}\left(
+\frac{1}{n}\sum_{t=1}^{n}g(x_t,i_t,j_t)\right).
+\]
+The same real number $v$ must satisfy both guarantee conditions
+\begin{align*}
+&\forall\varepsilon>0\quad\exists\sigma^*\in\Sigma\quad
+\liminf_{n\to\infty}\inf_{\tau\in\mathcal T}
+\gamma_n(z_1,\sigma^*,\tau)\geq v-\varepsilon,\\
+&\forall\varepsilon>0\quad\exists\tau^*\in\mathcal T\quad
+\limsup_{n\to\infty}\sup_{\sigma\in\Sigma}
+\gamma_n(z_1,\sigma,\tau^*)\leq v+\varepsilon.
+\end{align*}
+The first condition means that player 1 can guarantee $v$, and the second that player 2 can guarantee $v$. The respective strategies $\sigma^*$ and $\tau^*$ guarantee $v-\varepsilon$ and $v+\varepsilon$ and are chosen independently of the horizon $n$.
+
+For a fixed strategy and $w\in\mathbb R$, the guarantee conditions of Section~1 are
+\begin{align*}
+\sigma\text{ guarantees }w
+&\iff \forall\eta>0\quad\exists n_0\geq1\quad
+\forall n\geq n_0\quad\forall\tau\in\mathcal T,\\[-2pt]
+&\hspace{35mm}\gamma_n(z_1,\sigma,\tau)>w-\eta,\\
+\tau\text{ guarantees }w
+&\iff \forall\eta>0\quad\exists n_0\geq1\quad
+\forall n\geq n_0\quad\forall\sigma\in\Sigma,\\[-2pt]
+&\hspace{35mm}\gamma_n(z_1,\sigma,\tau)<w+\eta,
+\end{align*}
+where $n_0$ and $n$ are positive integers. For $\varepsilon\geq0$, a strategy of player 1 guaranteeing $v^*(z_1)-\varepsilon$, or a strategy of player 2 guaranteeing $v^*(z_1)+\varepsilon$, is called $\varepsilon$-optimal. The uniform value conditions require existence for every $\varepsilon>0$.
+
+\subsection*{Game data and hypotheses (Sections 2.1, 3.2 and 5.4)}
+The fixed game is
+\[
+\Gamma=(X,I,J,q,g),\qquad
+\varnothing\neq X\subseteq\mathbb R^m,\qquad X\text{ compact},
+\qquad 0<\sharp I<\infty,\quad 0<\sharp J<\infty.
+\]
+The action sets $I$ and $J$ are available in full at every state. Finite sets have the discrete topology. The state space $X$ is equipped with a $\sigma$-algebra $\mathcal X$ containing every countable subset of $X$. The Borel $\sigma$-algebra suffices for the metric space $X$.
+
+Write $\Delta_f(X)$ for the probabilities on $X$ with finite support, $z(x)=z(\{x\})$ for the mass at $x$, and $\delta_x$ for the Dirac probability at $x$. For a nonempty finite set $A$, write
+\[
+\Delta(A)=\left\{p\in[0,1]^A:\sum_{a\in A}p(a)=1\right\}.
+\]
+The reward and transition functions satisfy
+\begin{align*}
+&g:X\times I\times J\longrightarrow[0,1],\qquad g\text{ continuous},\\
+&q:X\times I\times J\longrightarrow\Delta_f(X),\\
+&\forall x\in X\quad\forall i\in I\quad\forall j\in J\quad
+\exists y\in X\quad q(x,i,j)=\delta_y.
+\end{align*}
+The last condition is determinism.
+
+\paragraph{Linear extensions and commutativity (Definition 2.1).}
+For every $i\in I$, $j\in J$ and $z\in\Delta_f(X)$, the linear extensions are
+\begin{align*}
+\widetilde q(z,i,j)&=\sum_{x\in X}z(x)q(x,i,j),\\
+\widetilde g(z,i,j)&=\sum_{x\in X}z(x)g(x,i,j).
+\end{align*}
+The transition is commutative on $X$ if, for all $x\in X$, all $i,i'\in I$ and all $j,j'\in J$,
+\[
+\widetilde q\bigl(q(x,i,j),i',j'\bigr)
+=\widetilde q\bigl(q(x,i',j'),i,j\bigr).
+\]
+
+\paragraph{Transition notation.}
+Section~5.2 (p.~31) prints $q_{i,j}(x)=q(x,i,j)$ for an operator $q_{i,j}:X\to X$, identifying a deterministic transition with its successor state. Section~2.1 (p.~5) gives $q(x,i,j)$ as a probability measure.
+
+\paragraph{Source-derived identity}
+For the deterministic transitions of Theorem~5.13, the two uses of $q$ imply the following identity for every $x\in X$ and $(i,j)\in I\times J$,
+\[
+q(x,i,j)=\delta_{q_{i,j}(x)}.
+\]
+Indeed, determinism gives a unique point $y$ with $q(x,i,j)=\delta_y$, and the state operator of Section~5.2 sends $x$ to this point. Consequently, substituting the Dirac laws into the linear extension and using Definition~2.1 gives, for every $x\in X$, $i,i'\in I$ and $j,j'\in J$,
+\begin{align*}
+\delta_{q_{i',j'}(q_{i,j}(x))}
+&=\widetilde q\bigl(q(x,i,j),i',j'\bigr)\\
+&=\widetilde q\bigl(q(x,i',j'),i,j\bigr)\\
+&=\delta_{q_{i,j}(q_{i',j'}(x))}.
+\end{align*}
+Equality of the Dirac laws implies equality of their supporting points,
+\[
+q_{i',j'}(q_{i,j}(x))=q_{i,j}(q_{i',j'}(x)).
+\]
+
+\paragraph{Common polyhedral norm (Definition 5.11 and Theorem 5.13).}
+There exists a norm $N$ on $\mathbb R^m$ whose unit ball
+\[
+B_N=\{u\in\mathbb R^m:N(u)\leq1\}
+\]
+has finitely many extreme points. For this same polyhedral norm, each deterministic transition is $1$-Lipschitz,
+\[
+\forall(i,j)\in I\times J\quad\forall x,x'\in X,\qquad
+N\bigl(q_{i,j}(x)-q_{i,j}(x')\bigr)\leq N(x-x').
+\]
+
+\subsection*{Initial law, observations and admissible strategies (Sections 2.1--2.2)}
+The initial state $x_1\sim z_1$, with $z_1\in\Delta_f(X)$, is announced to both players. For a Dirac initial distribution the notation is
+\[
+\Gamma(x_1)=\Gamma(\delta_{x_1}),\qquad x_1\in X.
+\]
+The space of histories at stage $t$ and the space of infinite plays, both with the product topology, are
+\[
+H_t=(X\times I\times J)^{t-1}\times X\quad(t\geq1),
+\qquad H_\infty=(X\times I\times J)^\infty.
+\]
+At stage $t$, both players know the history
+\[
+h_t=(x_1,i_1,j_1,\ldots,x_{t-1},i_{t-1},j_{t-1},x_t)\in H_t,
+\qquad h_1=x_1.
+\]
+The decision variables are the behavioral strategies in the respective sets
+\begin{align*}
+\Sigma&=\{\sigma=(\sigma_t)_{t\geq1}:\ 
+\sigma_t:H_t\longrightarrow\Delta(I)\text{ for every }t\geq1\},\\
+\mathcal T&=\{\tau=(\tau_t)_{t\geq1}:\ 
+\tau_t:H_t\longrightarrow\Delta(J)\text{ for every }t\geq1\}.
+\end{align*}
+At each stage $t\geq1$, the players simultaneously choose $i_t\in I$ and $j_t\in J$ independently according to their respective distributions $\sigma_t(h_t)$ and $\tau_t(h_t)$. Player 2 pays player 1 the amount $g(x_t,i_t,j_t)$. The next state is drawn according to
+\[
+q(x_t,i_t,j_t)=\delta_{q_{i_t,j_t}(x_t)},
+\qquad x_{t+1}=q_{i_t,j_t}(x_t)\quad\text{almost surely}.
+\]
+Both players then observe $(i_t,j_t)$ and $x_{t+1}$ before stage $t+1$.
+
+No additional measurability condition is imposed on the strategies. Finite action sets and finite support of the initial and transition laws give only finitely many reachable histories at each finite stage. Each triplet
+\[
+(z_1,\sigma,\tau)\in\Delta_f(X)\times\Sigma\times\mathcal T
+\]
+therefore induces probabilities on the history spaces that extend to a unique probability $\mathbb P_{z_1,\sigma,\tau}$ on $H_\infty$. The expectation in $\gamma_n$ is $\mathbb E_{z_1,\sigma,\tau}$ with respect to this probability.
+
+\subsection*{Existence and finite-horizon values (Theorem 5.13 and Remark 2.8)}
+Under the preceding hypotheses, Theorem~5.13 establishes the existence of the common uniform value for every $z_1\in\Delta_f(X)$. For each $n\geq1$, the strategic-form game has value
+\[
+v_n(z_1)=\operatorname{val}\bigl(\Sigma,\mathcal T,
+\gamma_n(z_1,\cdot,\cdot)\bigr).
+\]
+Remark~2.8 prints $\Gamma(z)$ in its convergence clause while indexing the payoff and both values by $z_1$. For the initial law of Definition~2.7 its convergence statement is
+\[
+\forall z_1\in\Delta_f(X),\qquad
+\lim_{n\to\infty}v_n(z_1)=v^*(z_1).
+\]
+
+\end{document}

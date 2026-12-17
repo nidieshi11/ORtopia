@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+\section*{Section 5. Discounted occupation-measure linear program}
+For fixed initial state $x\in\mathbf X$ and $0<\beta<1$, the objective of $\mathrm{LP}_{\beta}$ is
+\[
+  \inf_z\,\mathcal C(z),\qquad
+  \mathcal C(z):=\sum_{y\in\mathbf X}\sum_{a\in\mathbf A(y)}c(y,a)z(y,a),
+\]
+subject to
+\begin{align}
+ \sum_{y,a}z(y,a)\bigl[\delta_v(y)-\beta P_{yav}\bigr]
+   &=(1-\beta)\delta_v(x) && v\in\mathbf X, \tag{14}\\
+ \mathcal D^k(z):=\sum_{y,a}d^k(y,a)z(y,a)
+   &\le V_k && 1\le k\le K, \tag{15}\\
+ \sum_{y,a}z(y,a)&=1, \tag{16}\\
+ z(y,a)&\ge 0 && y\in\mathbf X,\ a\in\mathbf A(y). \tag{17}
+\end{align}
+The decision variables are the entries $z(y,a)$ of the normalized discounted state-action occupation measure. Throughout, $\sum_{y,a}$ means $\sum_{y\in\mathbf X}\sum_{a\in\mathbf A(y)}$.
+
+\paragraph{Fixed data and admissible policies.}
+In Section 2.1, $\mathbf X$ and $\mathbf A$ are countable, and the set $\mathbf A(y)\subseteq\mathbf A$ of available actions is finite for each $y\in\mathbf X$. The paper writes $\mathbf X\times\mathbf A$ for $\{(y,a):y\in\mathbf X,\ a\in\mathbf A(y)\}$. The coefficient $P_{yav}$ in (14) denotes the given transition probability $\mathcal P_{yav}$ of Section 2.1: from state $y$, using action $a$, the next state is $v$ with this probability. Thus $\mathcal P_{yav}\ge0$ and $\sum_{v\in\mathbf X}\mathcal P_{yav}=1$ for each admissible $(y,a)$. The Kronecker delta is $\delta_v(y)=\mathbf 1\{v=y\}$, and $\delta_x=(\delta_x(v))_{v\in\mathbf X}$ denotes a row vector.
+
+The policy space $U$ consists of sequences $u=(u_0,u_1,\ldots)$. At integer time $t\ge0$, $u_t$ gives a distribution on the available actions conditional on $(X_0,A_0,\ldots,X_{t-1},A_{t-1},X_t)$. The initial state $X_0=x$ and $u$ determine the law $P_x^u$ and its expectation $E_x^u$. For a stationary policy $g\in U(S)$, with $M(B)$ denoting the probability measures on $B$, Section 2.1 gives
+\[
+ U(S)=\prod_{y\in\mathbf X}M(\mathbf A(y)),\qquad
+ p^g_{\cdot\mid y}:=g(\cdot\mid X_t=y),\qquad
+ P^g_{yv}:=\sum_{a\in\mathbf A(y)}p^g_{a\mid y}\mathcal P_{yav}.
+\]
+The instantaneous costs $c(y,a)\in\mathbb R$ and $d(y,a)=(d^1(y,a),\ldots,d^K(y,a))\in\mathbb R^K$ are given on admissible pairs. The bound vector $V=(V_1,\ldots,V_K)\in\mathbb R^K$ is fixed. For every $u\in U$, $x\in\mathbf X$, and integer $s\ge0$, the paper assumes that $E_x^u c(X_s,A_s)$ and $E_x^u d^k(X_s,A_s)$ exist for $1\le k\le K$. Theorem 5.1 assumes that $c$ and $d^k$, $1\le k\le K$, are bounded from below or from above. Section 2 allows $0<\beta\le1$ in the finite-horizon definitions. The selected discounted formulation uses $0<\beta<1$.
+
+\paragraph{Discounted criteria (Section 2.2).}
+At initial state $x$, a policy $u\in U$ is feasible for $\mathrm{COP}_\beta$ if
+\begin{equation}
+ D_\beta^k(x,u)\le V_k,\qquad k=1,\ldots,K. \tag{1}
+\end{equation}
+Its objective cost is $C_\beta(x,u)$. The general COP line on page 5 prints ``Find a feasible $v\in U$ that minimizes $C(x,u)$.'' The definitions on either side of that line and Theorem 5.1 evaluate the objective and all constraint costs at the same policy. For integers $t\ge0$ the normalized costs and their upper limits are
+\begin{equation}
+\begin{aligned}
+ C_\beta^t(x,u)&:=\left(\sum_{r=0}^t\beta^r\right)^{-1}E_x^u\!\left[\sum_{r=0}^t\beta^r c(X_r,A_r)\right],\\
+ D_\beta^{k,t}(x,u)&:=\left(\sum_{r=0}^t\beta^r\right)^{-1}E_x^u\!\left[\sum_{r=0}^t\beta^r d^k(X_r,A_r)\right],\qquad 1\le k\le K.
+\end{aligned}\tag{2}
+\end{equation}
+\begin{equation}
+ C_\beta(x,u):=\overline{\lim}_{t\to\infty}C_\beta^t(x,u),\qquad
+ D_\beta^k(x,u):=\overline{\lim}_{t\to\infty}D_\beta^{k,t}(x,u),\quad 1\le k\le K. \tag{3}
+\end{equation}
+The relation to the standard expected discounted costs fixes the scale of (15):
+\begin{equation}
+ \widetilde C_\beta(x,u):=E_x^u\!\left[\sum_{r=0}^\infty\beta^r c(X_r,A_r)\right],\qquad
+ \widetilde D_\beta^k(x,u):=E_x^u\!\left[\sum_{r=0}^\infty\beta^r d^k(X_r,A_r)\right]. \tag{4}
+\end{equation}
+For the stated one-sided bounds, (5) and its counterpart for each $1\le k\le K$ give
+\begin{equation}
+\begin{aligned}
+ C_\beta(x,u)&=(1-\beta)\widetilde C_\beta(x,u)=(1-\beta)\sum_{r=0}^\infty\beta^r E_x^u c(X_r,A_r),\\
+ D_\beta^k(x,u)&=(1-\beta)\widetilde D_\beta^k(x,u)=(1-\beta)\sum_{r=0}^\infty\beta^r E_x^u d^k(X_r,A_r).
+\end{aligned}\tag{5}
+\end{equation}
+
+\paragraph{Occupation measures (Sections 2.3 and 3).}
+For $u\in U$, the finite-horizon state-action and state occupations are
+\begin{align}
+ \bar f_{sa}^{t,\beta}(x,u;y,a)&:=\left(\sum_{r=0}^t\beta^r\right)^{-1}\sum_{r=0}^t\beta^r P_x^u(X_r=y,A_r=a), \tag{6}\\
+ \bar f_s^{t,\beta}(x,u;y)&:=\left(\sum_{r=0}^t\beta^r\right)^{-1}\sum_{r=0}^t\beta^r P_x^u(X_r=y). \tag{7}
+\end{align}
+For $0<\beta<1$ their respective accumulation points are unique, with components
+\begin{align}
+ \bar f_{sa}^{\beta}(x,u;y,a)&=(1-\beta)\sum_{t=0}^\infty\beta^tP_x^u(X_t=y,A_t=a), \tag{8}\\
+ \bar f_s^{\beta}(x,u;y)&=(1-\beta)\sum_{t=0}^\infty\beta^tP_x^u(X_t=y). \tag{9}
+\end{align}
+Here $\bar f_{sa}^{\beta}(x,u)$ is the array indexed by admissible pairs, and $\bar f_s^{\beta}(x,u)$ is its state marginal. In particular,
+\[
+ \bar f_s^{\beta}(x,u;y)=\sum_{a\in\mathbf A(y)}\bar f_{sa}^{\beta}(x,u;y,a),\qquad
+ \sum_{y,a}\bar f_{sa}^{\beta}(x,u;y,a)=\sum_{y\in\mathbf X}\bar f_s^{\beta}(x,u;y)=1.
+\]
+Under the stated cost bounds, Lemma 3.1 gives the cost identity for $c$ and, on applying it to each $d^k$, the corresponding constraint-cost identity:
+\begin{equation}
+\begin{aligned}
+ C_\beta(x,u)&=\sum_{y,a}c(y,a)\bar f_{sa}^{\beta}(x,u;y,a),\\
+ D_\beta^k(x,u)&=\sum_{y,a}d^k(y,a)\bar f_{sa}^{\beta}(x,u;y,a),\qquad 1\le k\le K.
+\end{aligned}\tag{10}
+\end{equation}
+
+\paragraph{Stationary policy recovery.}
+For $z$ satisfying (14), (16), and (17), Section 5 defines $g(z)$ as any stationary policy with
+\[
+ p^{g(z)}_{a\mid y}=\frac{z(y,a)}{\sum_{b\in\mathbf A(y)}z(y,b)}
+ \qquad\text{whenever }\sum_{b\in\mathbf A(y)}z(y,b)>0.
+\]
+At a zero-mass state, Section 5 leaves the distribution in $M(\mathbf A(y))$ arbitrary. In the particular construction on page 12, for $u\in U$ the paper sets $p^g_{a\mid y}=\alpha_y^a$, where
+\[
+ \alpha_y^a:=\frac{\bar f_{sa}^{\beta}(x,u;y,a)}{\bar f_s^{\beta}(x,u;y)}
+ \quad\text{if }\bar f_s^{\beta}(x,u;y)>0.
+\]
+When $\bar f_s^{\beta}(x,u;y)=0$, that construction chooses arbitrary $\alpha_y^a>0$ for $a\in\mathbf A(y)$ with $\sum_{a\in\mathbf A(y)}\alpha_y^a=1$.
+
+\emph{Printed indices.} Page 12 writes $P^g_{vy}=\sum_a P_{vay}\alpha_y^a$ and uses $P_{vay}\bar f_s^\beta(x,u;v)\alpha_y^a$ in the penultimate line of (11). In the stationary-policy argument on page 13 the series is printed as $\bar f_s^\beta(x,u)=(1-\beta)\sum_{r=0}^\infty\beta^r[P^u]^r$, with no initial-state row on the right.
+
+\paragraph{Source-derived identity}
+For $0<\beta<1$, fix $x,u$ and take the page 12 policy $g$. At each departure state $v$, multiplying the defining ratio by its denominator gives $\bar f_{sa}^\beta(x,u;v,a)=\bar f_s^\beta(x,u;v)\alpha_v^a$. This equality also holds at zero mass because the nonnegative action occupations sum to zero there. Substituting $p^g_{a\mid v}=\alpha_v^a$ into the Section 2.1 transition definition therefore gives, as a consequence,
+\[
+ P^g_{vy}=\sum_{a\in\mathbf A(v)}\mathcal P_{vay}\alpha_v^a,\qquad v,y\in\mathbf X.
+\]
+Separating time zero in (9) and conditioning each subsequent transition on its departure pair gives the operative balance in (11):
+\begin{equation}
+\begin{aligned}
+ \bar f_s^\beta(x,u;y)
+  &=(1-\beta)\delta_x(y)+\beta(1-\beta)\sum_{r=1}^\infty\beta^{r-1}P_x^u(X_r=y)\\
+  &=(1-\beta)\delta_x(y)+\beta\sum_{v,a}\mathcal P_{vay}\bar f_{sa}^{\beta}(x,u;v,a)\\
+  &=(1-\beta)\delta_x(y)+\beta\sum_{v,a}\mathcal P_{vay}\bar f_s^{\beta}(x,u;v)\alpha_v^a\\
+  &=(1-\beta)\delta_x(y)+\beta\sum_{v\in\mathbf X}\bar f_s^{\beta}(x,u;v)P^g_{vy},\qquad y\in\mathbf X.
+\end{aligned}\tag{11}
+\end{equation}
+In row-vector form this is $\bar f_s^\beta(x,u)[I-\beta P^g]=(1-\beta)\delta_x$. Hence
+\begin{equation}
+ \bar f_s^\beta(x,u)=(1-\beta)\delta_x[I-\beta P^g]^{-1}=\bar f_s^\beta(x,g). \tag{12}
+\end{equation}
+Appendix Lemma 10.1, (53), gives $(I-\beta P)^{-1}=\sum_{r=0}^\infty\beta^rP^r$, with $P^0=I$, for the stochastic matrix used here at $0<\beta<1$. Substituting this series into (12) for a stationary $u$ yields the initial-state row implicit on page 13,
+\[
+ \bar f_s^\beta(x,u)=(1-\beta)\delta_x\sum_{r=0}^\infty\beta^r(P^u)^r,\qquad u\in U(S).
+\]
+
+\paragraph{Equivalence (Theorem 5.1).}
+For every $u\in U$, $\zeta:=\bar f_{sa}^\beta(x,u)$ satisfies (14), (16), and (17), and
+\[
+ \mathcal C(\zeta)=C_\beta(x,u),\qquad \mathcal D^k(\zeta)=D_\beta^k(x,u),\quad 1\le k\le K.
+\]
+Thus a feasible policy gives a $\zeta$ satisfying (15) as well. Conversely, for any $\zeta$ satisfying (14), (16), and (17), define $\zeta_s(y):=\sum_{a\in\mathbf A(y)}\zeta(y,a)$. The balance equation gives
+\begin{equation}
+ \zeta_s=(1-\beta)\delta_x[I-\beta P^{g(\zeta)}]^{-1}. \tag{18}
+\end{equation}
+By (12) this is the state marginal of $g(\zeta)$ from $x$. The recovery rule then gives the joint occupation and both cost identities,
+\[
+ \bar f_{sa}^\beta(x,g(\zeta))=\zeta,\qquad
+ \mathcal C(\zeta)=C_\beta(x,g(\zeta)),\qquad
+ \mathcal D^k(\zeta)=D_\beta^k(x,g(\zeta)),\quad 1\le k\le K.
+\]
+If $\zeta$ also satisfies (15), $g(\zeta)$ is feasible. Theorem 5.1 states that $\mathrm{COP}_\beta$ is feasible exactly when $\mathrm{LP}_\beta$ is feasible. In the feasible case it states that some $z^*$ attains the LP infimum, that $\mathcal C(z^*)$ is the optimal control value, and that $g(z^*)$ is an optimal stationary policy. Conversely, for an optimal policy $g^*$, $z^*:=\bar f_{sa}^{\beta}(x,g^*)$ is an optimal LP solution.
+
+\emph{Scope of the printed attainment claim.} Theorem 5.1 states ``bounded from below or from above'' for $c$ and $d^k$. Its proof of part (3) invokes Theorem 4.1, whose existence statement assumes that the immediate costs are bounded below. That cited statement covers the lower-bounded branch of the attainment claim.
+\end{document}

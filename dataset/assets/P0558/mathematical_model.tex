@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs}
+\begin{document}
+
+\section*{Pure subgame-perfect $\varepsilon$-equilibrium with bounded lower-semicontinuous payoffs}
+
+\noindent Flesch et al. (2010), \textit{Perfect-Information Games with Lower-Semicontinuous Payoffs}, \S 2, pp.~743--744.
+
+\paragraph{Equilibrium condition (Definition 2.4 and Theorem 2.3).}
+For each fixed $\varepsilon>0$, the problem is to find a pure strategy profile satisfying the following conditions. There is no scalar objective.
+\[
+\begin{aligned}
+\text{Find}\quad &\sigma_*=(\sigma_*^j)_{j\in I}\in\Sigma\\
+\text{subject to}\quad
+&u^j(\sigma_*\mid h)\geq
+u^j\bigl((\sigma_*^{-j},\sigma^j)\mid h\bigr)-\varepsilon,\\
+&\qquad \forall h\in\mathscr{H},\quad \forall j\in I,\quad
+\forall \sigma^j\in\Sigma^j.
+\end{aligned}
+\]
+The same profile must satisfy the inequality after every finite history, including histories outside the play induced by $\sigma_*$. Definitions 2.3 and 2.4 allow $\varepsilon\geq 0$. Theorem 2.3 guarantees existence for every $\varepsilon>0$ under the payoff assumptions below.
+
+\paragraph{Game data (Definition 2.1 and Remark 2.1).}
+The fixed $n$-player perfect-information game is the quadruple
+\[
+\bigl(I,A,i,(u^j)_{j\in I}\bigr),
+\]
+where
+\[
+\begin{aligned}
+&I=\{1,2,\ldots,n\},\qquad n\in\mathbb{N},\qquad
+\mathbb{N}=\{1,2,\ldots\},\\
+&A\neq\varnothing,\qquad h_1=\varnothing,\qquad A^0=\{\varnothing\},\\
+&i\colon\bigcup_{t\in\mathbb{N}}A^{t-1}\longrightarrow I,\\
+&u^j\colon A^{\mathbb{N}}\longrightarrow\mathbb{R},
+\qquad \forall j\in I.
+\end{aligned}
+\]
+The action set $A$ may be finite or infinite. The formulation uses the same action set for all players and stages, as in the paper's common-action-set notation. The game has no chance moves and its description is common knowledge. At each stage $t\in\mathbb{N}$, the active player $i(h_t)$ knows the past history $h_t=(a_1,\ldots,a_{t-1})$ and chooses $a_t\in A$.
+
+\paragraph{Finite histories.}
+The histories at which player $j$ is active and the set of all finite histories are
+\[
+\begin{aligned}
+\mathscr{H}^j&:=i^{-1}(j)
+=\left\{h\in\bigcup_{t\in\mathbb{N}}A^{t-1}:i(h)=j\right\},
+&&j\in I,\\
+\mathscr{H}&:=\bigcup_{j\in I}\mathscr{H}^j.
+\end{aligned}
+\]
+
+\paragraph{Pure strategies and profiles (Definition 2.2).}
+For every $j\in I$, a pure strategy is a function assigning an action to every history at which $j$ is active. The strategy spaces and profiles are
+\[
+\begin{aligned}
+\Sigma^j&:=\{\sigma^j\mid \sigma^j\colon\mathscr{H}^j\to A\},
+&&j\in I,\\
+\Sigma&:=\prod_{j\in I}\Sigma^j,\\
+\sigma&=(\sigma^j)_{j\in I}\in\Sigma.
+\end{aligned}
+\]
+There is no measurability restriction on strategies. For each $j\in I$ and $\sigma\in\Sigma$, write
+\[
+-j=I\setminus\{j\},\qquad
+\sigma^{-j}=(\sigma^k)_{k\in I\setminus\{j\}}.
+\]
+The profile $(\sigma_*^{-j},\sigma^j)$ retains the strategies of all players other than $j$ and assigns strategy $\sigma^j$ to player $j$.
+
+\paragraph{Induced play and payoffs.}
+A play is an infinite sequence of actions $p\in A^{\mathbb{N}}$. Every $\sigma\in\Sigma$ determines a unique play
+\[
+p(\sigma)=(a_t)_{t\in\mathbb{N}}\in A^{\mathbb{N}},
+\]
+with recursion
+\[
+a_t:=\sigma^{i(h_t)}(h_t),\qquad
+h_t:=(a_1,a_2,\ldots,a_{t-1}),\qquad
+\forall t\in\mathbb{N}.
+\]
+The payoff of each player is
+\[
+u^j(\sigma)=u^j(p(\sigma)),\qquad \forall j\in I.
+\]
+
+\paragraph{Conditional play and payoffs.}
+For every finite history $h=(a_1,a_2,\ldots,a_l)\in\mathscr{H}$ and every profile $\sigma\in\Sigma$, the play given that $h$ occurred is
+\[
+p(\sigma\mid h)=(b_t)_{t\in\mathbb{N}}\in A^{\mathbb{N}},
+\]
+where
+\[
+\begin{aligned}
+b_t&:=a_t, &&1\leq t\leq l,\\
+b_t&:=\sigma^{i(h_t)}(h_t),\qquad
+h_t:=(b_1,b_2,\ldots,b_{t-1}), &&l<t.
+\end{aligned}
+\]
+The conditional payoff evaluates the original payoff function on the full play, including its prescribed prefix,
+\[
+u^j(\sigma\mid h)=u^j(p(\sigma\mid h)),
+\qquad \forall j\in I.
+\]
+The subgame after $h$ has payoff function $u^j(\cdot\mid h)$ for player $j$. At the empty history, the all-history equilibrium condition specializes to the $\varepsilon$-equilibrium inequality of Definition 2.3,
+\[
+u^j(\sigma_*)\geq u^j(\sigma_*^{-j},\sigma^j)-\varepsilon,
+\qquad \forall j\in I,\quad \forall\sigma^j\in\Sigma^j.
+\]
+
+\paragraph{Prefixes and convergence.}
+Endow $A$ with the discrete topology and $A^{\mathbb{N}}$ with the product topology. For a finite history $h=(a_t)_{t=1}^{l}$ and a play $p=(b_t)_{t\in\mathbb{N}}\in A^{\mathbb{N}}$, the prefix relation is
+\[
+h\prec p\quad\Longleftrightarrow\quad
+a_t=b_t\quad \forall t\in\{1,2,\ldots,l\}.
+\]
+For finite histories $h=(a_t)_{t=1}^{l}$ and $h'=(b_t)_{t=1}^{m}$, it is
+\[
+h\preceq h'\quad\Longleftrightarrow\quad
+l\leq m\ \text{ and }\ a_t=b_t\quad
+\forall t\in\{1,2,\ldots,l\}.
+\]
+For every sequence of plays $(p^k)_{k\in\mathbb{N}}$ and every $p\in A^{\mathbb{N}}$, convergence is characterized by
+\[
+\begin{aligned}
+p^k\longrightarrow p\quad\Longleftrightarrow\quad
+&\forall h\in\mathscr{H}\text{ with }h\prec p,\\
+&\exists K\in\mathbb{N}\quad\forall k\in\mathbb{N},\quad
+k\geq K\ \Longrightarrow\ h\prec p^k.
+\end{aligned}
+\]
+
+\paragraph{Payoff assumptions (Definition 2.5 and Theorem 2.3).}
+For every player $j\in I$, the given payoff function $u^j$ is bounded on the entire play space,
+\[
+\sup_{p\in A^{\mathbb{N}}}|u^j(p)|<\infty,
+\qquad \forall j\in I.
+\]
+For every $j\in I$ and every sequence $(p^k)_{k\in\mathbb{N}}$ of plays in $A^{\mathbb{N}}$ converging to $p\in A^{\mathbb{N}}$, lower semicontinuity requires
+\begin{equation}
+\liminf_{k\to\infty}u^j(p^k)\geq u^j(p).
+\tag{1}
+\end{equation}
+
+\end{document}

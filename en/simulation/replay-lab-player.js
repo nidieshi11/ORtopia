@@ -41,7 +41,7 @@ function mount(host,p,pack,step){
  const caption=q('.lab-caption');
  const breadcrumb=q('.replay-breadcrumb');
  breadcrumb.append(link('index.html#scene/'+p.sceneId,p.sceneName));
- if(pack.sample==='paper-demo'||p.id==='P0524')breadcrumb.append(' / ',link('../dataset/index.html#/case/'+p.id,'Paper and model'));
+ if(pack.sample==='paper-demo'||p.id==='P0524'||pack.lab?.tracks)breadcrumb.append(' / ',link('../dataset/index.html#/case/'+p.id,'Paper and model'));
  if(lab.batch!==null)breadcrumb.append(' / ',link('replay.html#'+(lab.batch||'lab20'),collectionTitle(lab.batch)));
  q('article').dataset.problem=p.id;q('.lab-meta').textContent=p.id+' · '+pack.sample;q('h1').textContent=p.title;q('h2').textContent=lab.title;
  q('.lab-decisions p').textContent=lab.action;map.setAttribute('aria-label',lab.title);
@@ -53,6 +53,7 @@ function mount(host,p,pack,step){
  }else{
  q('.atlas-proof code').textContent='Instance '+pack.instance+' · Solution '+pack.solution+' · '+pack.variables.toLocaleString()+' decision variables · '+(pack.lower?'at least ':'')+pack.constraints.toLocaleString()+' constraints';
  }
+ if(pack.lab?.tracks)map.dataset.trace=pack.lab.key;
  const baseline=[{at:0,choice:0}];
  let history=baseline.slice(),mode=0,f=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,last=0,raf=0;
  // Multi-camera scenes register their follow view first and their panorama second.
@@ -74,6 +75,7 @@ function mount(host,p,pack,step){
   }
   heading.insertBefore(cameras,q('.lab-expand'));
  }
+ if(lab.evidence)q('.atlas-proof p').append(' ',lab.evidence(data));
  if(lab.chapters){
   chapterSelect=el('select','lab-chapters');chapterSelect.setAttribute('aria-label','Jump to a simulation event');
   q('.lab-speed').after(chapterSelect);
@@ -137,7 +139,7 @@ function mount(host,p,pack,step){
  on(dialog,'close',()=>{anchor.after(stage);expand.textContent='Expand view';expand.focus();});
  function resize(){const r=map.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);map.width=Math.max(1,Math.round(r.width*d));map.height=Math.max(1,Math.round(r.height*d));paint();}
  const ro=new ResizeObserver(resize);ro.observe(map);on(document,'visibilitychange',start);
- if(step>1 && pack.events.length>1)f=Math.min(1,(step-1)/(pack.events.length-1));
+ if(step>1 && pack.events.length>1)f=Math.min(1,(step-1)/(pack.lab?.tracks?Math.max(...pack.lab.tracks.map(track=>track.length)):pack.events.length-1));
  resize();start();document.title=p.title+' · ORtopia';scrollTo(0,0);
  return ()=>{ctl.abort();ro.disconnect();cancelAnimationFrame(raf);};
 }

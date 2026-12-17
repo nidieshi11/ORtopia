@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+\section*{Constrained average-cost MDP occupation-measure primal}
+\begin{equation}
+\begin{aligned}
+(\mathrm P)\qquad \underset{\gamma,\alpha}{\operatorname{minimize}}\quad
+   & \langle\gamma,c_0\rangle=\int_\Gamma c_0(x,a)\,\gamma(d(x,a))\\
+\text{subject to}\quad
+   & L(\gamma,\alpha)=(1,0,\kappa),\\
+   & \gamma\in\mathbb M_w^+(\Gamma),\qquad \alpha\ge 0.
+\end{aligned}
+\tag{4.3}
+\end{equation}
+The decision variables are the occupation measure $\gamma$ and the slack vector $\alpha=(\alpha_1,\ldots,\alpha_d)\in\mathbb R_+^d$. The prescribed cost limits are $\kappa=(\kappa_1,\ldots,\kappa_d)\in\mathbb R_+^d$, where $\mathbb R_+=[0,\infty)$. The middle component of $(1,0,\kappa)$ is the zero measure on the state space $\mathbb X$, with $0(B)=0$ for every $B\in\mathcal B(\mathbb X)$.
+
+\paragraph{Constraint operators.}
+The linear map $L=(L_0,L_1,L_2)$ acts from $\mathbb M_w(\Gamma)\times\mathbb R^d$ to $\mathbb R\times\mathbb M(\mathbb X)\times\mathbb R^d$. On this domain its components are
+\begin{align}
+ L_0(\gamma,\alpha)&:=\gamma(\Gamma), \tag{4.4}\\
+ L_1(\gamma,\alpha)(B)&:=\hat\gamma(B)-\int_\Gamma q(B\mid x,a)\,\gamma(d(x,a)),
+       \qquad B\in\mathcal B(\mathbb X), \tag{4.5}\\
+ L_2(\gamma,\alpha)&:=\bigl(\langle\gamma,c_1\rangle,\ldots,\langle\gamma,c_d\rangle\bigr)+\alpha. \tag{4.6}
+\end{align}
+Here $\mathcal B(E)$ denotes the Borel $\sigma$-algebra of $E$. The state marginal is $\hat\gamma(B)=\gamma\bigl((B\times\mathbb A)\cap\Gamma\bigr)$, where $\mathbb A$ is the action space. Thus the equality in (4.3) imposes
+\[
+\begin{aligned}
+ \gamma(\Gamma)&=1,\\
+ \hat\gamma(B)&=\int_\Gamma q(B\mid x,a)\,\gamma(d(x,a))
+       &&\forall B\in\mathcal B(\mathbb X),\\
+ \langle\gamma,c_i\rangle+\alpha_i&=\kappa_i
+       &&i=1,\ldots,d.
+\end{aligned}
+\]
+
+\paragraph{MDP data.}
+The state space $\mathbb X$ is a separable metrizable space homeomorphic to a Borel subset of a Polish space. The action space $\mathbb A$ is countable with the discrete topology. The admissible-action map $A:\mathbb X\to 2^{\mathbb A}$ satisfies
+\[
+ \varnothing\ne A(x)\subseteq\mathbb A\quad( x\in\mathbb X),\qquad
+ \Gamma:=\{(x,a)\mid x\in\mathbb X,\ a\in A(x)\}\in\mathcal B(\mathbb X\times\mathbb A).
+\]
+The state transition $q(dy\mid x,a)$ is a Borel measurable stochastic kernel on $\mathbb X$ given $\mathbb X\times\mathbb A$. For each $i=0,\ldots,d$, the one-stage cost $c_i:\mathbb X\times\mathbb A\to[0,+\infty]$ is Borel measurable and satisfies
+\[
+ 0\le c_i(x,a)<\infty\quad ((x,a)\in\Gamma),\qquad
+ c_i(x,a)=+\infty\quad ((x,a)\in(\mathbb X\times\mathbb A)\setminus\Gamma).
+\]
+The same symbol $c_i$ denotes its restriction to $\Gamma$ in the primal.
+
+\paragraph{Weight, cone and pairing.}
+The constrained weight is
+\[
+ w(x,a)=1+\sup_{0\le i\le d}c_i(x,a),\qquad (x,a)\in\Gamma.
+\]
+Write $\mathbb M(E)$ for the finite signed Borel measures on $E$ and $\mathbb F(E)$ for its real-valued Borel measurable functions. With $|\gamma|$ denoting the total variation measure,
+\[
+\begin{aligned}
+ \mathbb M_w(\Gamma)&:=\left\{\gamma\in\mathbb M(\Gamma)\ \middle|\ \int_\Gamma w\,d|\gamma|<\infty\right\},\\
+ \mathbb M_w^+(\Gamma)&:=\{\gamma\in\mathbb M_w(\Gamma)\mid \gamma(C)\ge 0\ \ \forall C\in\mathcal B(\Gamma)\},\\
+ \mathbb F_w(\Gamma)&:=\{\phi\in\mathbb F(\Gamma)\mid \exists\ell>0,\ |\phi(x,a)|\le\ell w(x,a)\ \ \forall(x,a)\in\Gamma\}.
+\end{aligned}
+\]
+For $\gamma\in\mathbb M_w(\Gamma)$, $\phi\in\mathbb F_w(\Gamma)$ and $\alpha,\alpha'\in\mathbb R^d$, the product-space pairing is
+\begin{equation}
+ \langle(\gamma,\alpha),(\phi,\alpha')\rangle
+ :=\langle\gamma,\phi\rangle+\langle\alpha,\alpha'\rangle
+ =\int_\Gamma\phi\,d\gamma+\sum_{i=1}^d\alpha_i\alpha'_i.
+ \tag{4.2}
+\end{equation}
+In the primal template (2.2), the cone is $\Lambda=\mathbb M_w^+(\Gamma)\times\mathbb R_+^d$, the right-hand side is $b=(1,0,\kappa)$, and the objective coefficient is $(c_0,0_{\mathbb R^d})$.
+
+\paragraph{Policies, initial laws and average costs.}
+Let $\mathcal P(E)$ denote the probability measures on $\mathcal B(E)$. A policy $\pi=(\mu_0,\mu_1,\ldots)\in\Pi$ consists of Borel measurable stochastic kernels on $\mathbb A$. At each stage $n\ge 0$, the kernel is given the history $h_n=(x_0,a_0,\ldots,a_{n-1},x_n)$, with $h_0=x_0$, and obeys
+\[
+ \mu_n(A(x_n)\mid h_n)=1,\qquad \forall h_n\in(\mathbb X\times\mathbb A)^n\times\mathbb X.
+\]
+For a stationary policy in $\Pi_s\subseteq\Pi$, the same Borel kernel $\mu(da\mid x_n)$ is used at every stage, with $\mu(A(x)\mid x)=1$ for all $x\in\mathbb X$. The initial law $\zeta\in\mathcal P(\mathbb X)$ is chosen together with $\pi$ (Remark 4.1). Write $\mathbb E^\pi_\zeta$ for expectation under the process induced by $\zeta$, $\pi$ and $q$. Its long-run expected average costs are
+\[
+ J_i(\pi,\zeta):=\limsup_{n\to\infty}\frac{1}{n}\,\mathbb E^\pi_\zeta
+ \left[\sum_{k=0}^{n-1}c_i(x_k,a_k)\right],\qquad i=0,\ldots,d.
+\]
+The feasible pairs and the constrained value are given by
+\begin{equation}
+ \mathcal S:=\left\{(\pi,\zeta)\in\Pi\times\mathcal P(\mathbb X)\ \middle|\ J_0(\pi,\zeta)<\infty,\quad J_i(\pi,\zeta)\le\kappa_i\ \ (i=1,\ldots,d)\right\},
+ \tag{4.1}
+\end{equation}
+\[
+ \rho_c^*:=\inf_{(\pi,\zeta)\in\mathcal S}J_0(\pi,\zeta).
+\]
+
+\paragraph{Stationary-pair correspondence.}
+A pair $(\mu,p)\in\Pi_s\times\mathcal P(\mathbb X)$ belongs to $\Delta_s$ when $p$ is invariant for the chain induced by $\mu$, that is,
+\begin{equation}
+ p(B)=\int_{\mathbb X}\int_{\mathbb A}q(B\mid x,a)\,\mu(da\mid x)\,p(dx),\qquad \forall B\in\mathcal B(\mathbb X). \tag{3.4}
+\end{equation}
+Its occupation measure, extended from $\Gamma$ to $\mathbb X\times\mathbb A$ by zero off $\Gamma$, satisfies
+\begin{equation}
+ \gamma(d(x,a))=\mu(da\mid x)\,p(dx),\qquad \hat\gamma=p. \tag{3.2}
+\end{equation}
+Conversely, every probability measure on $\Gamma$ satisfying the balance equation (3.1), displayed above in the expansion of (4.5), admits this disintegration with an admissible stationary policy and invariant initial law $p=\hat\gamma$. Every such disintegration gives the same individual average costs by stationarity, as in (3.3):
+\[
+ J_i(\mu,p)=\int_\Gamma c_i\,d\gamma=\langle\gamma,c_i\rangle,\qquad i=0,\ldots,d.
+\]
+For a feasible stationary pair the associated slacks are $\alpha_i=\kappa_i-J_i(\mu,p)$ for $i=1,\ldots,d$. Section 4.2 refers to the beginning of Section 3.2 for this correspondence. Equations (3.1)--(3.4) appear in Section 3.1.
+
+\paragraph{Printed integrability estimate.}
+For the probability measure of a stationary pair $(\mu,p)\in\mathcal S$, the sentence preceding (4.3) on page 17 prints
+\[
+ \langle\gamma,w\rangle\le 1+\sum_{i=1}^d\langle\gamma,c_i\rangle<\infty.
+\]
+The sum omits $c_0$, although the supremum defining $w$ includes $c_0$. The stated assumptions do not ensure the printed first inequality.
+
+\paragraph{Source-derived identity}
+For $(\mu,p)\in\Delta_s\cap\mathcal S$ and its measure $\gamma$ from (3.2), integration of the defined weight and $\gamma(\Gamma)=1$ give the first equality below. Nonnegativity bounds the pointwise supremum by the full sum. Stationarity and (4.1) then give finiteness:
+\[
+\begin{aligned}
+ \langle\gamma,w\rangle
+ &=1+\int_\Gamma\sup_{0\le i\le d}c_i(x,a)\,\gamma(d(x,a))\\
+ &\le 1+\sum_{i=0}^d\langle\gamma,c_i\rangle
+ =1+\sum_{i=0}^d J_i(\mu,p)\\
+ &\le 1+J_0(\mu,p)+\sum_{i=1}^d\kappa_i<\infty.
+\end{aligned}
+\]
+Thus $\gamma\in\mathbb M_w^+(\Gamma)$.
+
+\paragraph{Assumption 4.1.}
+\emph{(G)} The input satisfies $\mathcal S\ne\varnothing$.
+
+\noindent\emph{(SU)} There is a nondecreasing sequence of compact sets $\Gamma_j\uparrow\Gamma$ such that, for some $i\in\{0,\ldots,d\}$,
+\[
+ \lim_{j\to\infty}\inf_{(x,a)\in\Gamma_j^c}c_i(x,a)=+\infty,
+\]
+where the superscript $c$ denotes set complement.
+
+\noindent\emph{(M)} For every $K\in\{\operatorname{proj}_{\mathbb X}(\Gamma_j):j\ge 1\}$, there exist an open set $O\supset K$, a closed set $D\subset\mathbb X$ (possibly empty), and a finite measure $\nu$ on $\mathcal B(\mathbb X)$, all of which may depend on $K$, such that
+\[
+ q\bigl((O\setminus D)\cap B\mid x,a\bigr)\le\nu(B),
+ \qquad \forall B\in\mathcal B(\mathbb X),\quad\forall(x,a)\in\Gamma.
+\]
+On $D\times\mathbb A$, the kernel $q$ is continuous as a map into $\mathcal P(\mathbb X)$ with its weak topology, and every $c_i$, $0\le i\le d$, is lower semicontinuous.
+
+\paragraph{Attainment and value.}
+Under Assumption 4.1, Theorem 4.1(i) gives, for each $(\pi,\zeta)\in\mathcal S$, a pair $(\bar\mu,\bar p)\in\Delta_s\cap\mathcal S$ with
+\[
+ J_i(\bar\mu,\bar p)\le J_i(\pi,\zeta),\qquad i=0,\ldots,d.
+\]
+Theorem 4.1(ii) gives a stationary optimal pair $(\mu^*,p^*)\in\Delta_s\cap\mathcal S$ with $J_0(\mu^*,p^*)=\rho_c^*$. Its occupation measure and associated slacks attain (4.3). Theorem 4.2 gives the value identity with the paper's constrained dual $(\mathrm P^*)$:
+\[
+ \inf(\mathrm P)=\sup(\mathrm P^*)=\rho_c^*.
+\]
+\end{document}

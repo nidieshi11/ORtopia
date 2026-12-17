@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Finite-horizon partially observed Markov decision process with terminal salvage}
+\author{Model of William S. Lovejoy, Research Paper No. 1024, Sections 1--2}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Objective and admissible strategies}
+For a finite horizon of $T$ decision stages and each given initial distribution $\pi$, the optimal value is
+\begin{equation}
+ V_T^*(\pi)=\max_{(\delta_T,\ldots,\delta_1)}
+ \mathbb E_{\pi}^{(\delta_T,\ldots,\delta_1)}\!\left[
+ \sum_{j=0}^{T-1}\beta^j g\!\left(s_{T-j},\delta_{T-j}(\Psi_{T-j})\right)
+ +\beta^T g_s(s_0)\right]. \tag{2}
+\end{equation}
+The maximum ranges over sequences of decision rules subject to the information restriction
+\[
+ a_t=\delta_t(\Psi_t)\in A,\qquad t=T,T-1,\ldots,1,
+\]
+where each rule maps the history of actions and messages available at time $t$ into the finite action set $A$. The state $s_t$ is hidden. The expectation is over the states, messages and actions induced by the initial distribution and the chosen rules. A strategy is optimal if it attains $V_T^*(\pi)$ for every initial $\pi$.
+
+\paragraph{Data and controlled process}
+The state and message sets, the belief simplex, and the finite-horizon discount domain are
+\[
+ S=\{1,\ldots,n\},\qquad O=\{1,\ldots,m\},\qquad
+ \Pi(S)=\left\{\pi\in\mathbb R^n:\ \pi_i\geq0\ (i\in S),\quad
+ \sum_{i=1}^n\pi_i=1\right\},\qquad \beta\geq0.
+\]
+Initially $\Pr(s_T=i)=\pi_i$ for $i\in S$. At each stage $t=T,\ldots,1$, action $a$ in state $i$ earns the real reward $g(i,a)$. The system then moves to $s_{t-1}$ and emits a message, denoted here by $K_{t-1}$. The known probabilities are
+\begin{align*}
+ p^a_{ij}&=\Pr(s_{t-1}=j\mid s_t=i,a_t=a), &&i,j\in S,\ a\in A,\\
+ r^a_{jk}&=\Pr(K_{t-1}=k\mid s_{t-1}=j,a_t=a), &&j\in S,\ k\in O,\ a\in A.
+\end{align*}
+Thus for every $a\in A$ these data satisfy
+\[
+ p^a_{ij}\geq0,\quad \sum_{j=1}^n p^a_{ij}=1\quad(i\in S),\qquad
+ r^a_{jk}\geq0,\quad \sum_{k=1}^m r^a_{jk}=1\quad(j\in S).
+\]
+At the beginning of time $0$, state $i$ earns the additional salvage value $g_s(i)$. Write $g^a=(g(i,a))_{i\in S}$ and $g_s=(g_s(i))_{i\in S}$ as column vectors.
+
+\paragraph{Belief state and observation law}
+The conditional distribution $\pi_t$ of $s_t$ given the available history is a sufficient state, with $\pi_T=\pi$. Beliefs are row vectors. For $a\in A$ and $k\in O$, put
+\[
+ P^a=(p^a_{ij})_{i,j\in S},\qquad
+ R^a(k)=\operatorname{diag}(r^a_{1k},\ldots,r^a_{nk}),\qquad
+ e=(1,\ldots,1)^{\mathsf T}\in\mathbb R^n.
+\]
+At any prior $\pi\in\Pi(S)$, the $j$th component of $\pi P^aR^a(k)$ is the joint probability of next state $j$ and message $k$. Write $\sigma(k;\pi,a)$ for the message probability. Then
+\begin{align*}
+ (\pi P^aR^a(k))_j&=\sum_{i=1}^n\pi_i p^a_{ij}r^a_{jk}, &&j\in S,\\
+ \sigma(k;\pi,a)&=\pi P^aR^a(k)e, &&k\in O,\\
+ T(\pi,a,k)&=\frac{\pi P^aR^a(k)}{\sigma(k;\pi,a)}, &&\sigma(k;\pi,a)>0.
+\end{align*}
+On receipt of message $k$ after action $a_t$, the next belief is $\pi_{t-1}=T(\pi_t,a_t,k)$.
+
+\paragraph{Function classes and decision operators}
+For a state space $X$, let $B(X)$ be the bounded real-valued functions on $X$. Here $X=\Pi(S)$ and $B(\Pi)=B(\Pi(S))$. The class $BP(\Pi)$ consists of the piecewise-linear convex functions on $\Pi(S)$. Its defining representation is
+\[
+ V\in BP(\Pi)\quad\Longleftrightarrow\quad
+ V(\pi)=\max_{\gamma\in F}\pi\gamma\quad\text{for every }\pi\in\Pi(S)
+ \quad\text{for some finite }F\subset\mathbb R^n.
+\]
+A vector $\gamma\in F$ attaining the maximum at $\pi$ is a subgradient there, called a gradient vector in the paper. Let $D$ be the set of Markov rules $\delta:X\to A$. For $h:X\times A\times B(X)\to\mathbb R$, the operators $H_\delta,H:B(X)\to B(X)$ are defined by
+\begin{equation}
+ \begin{aligned}
+ (H_\delta V)(x)&=h(x,\delta(x),V), &&x\in X,\ \delta\in D,\ V\in B(X),\\
+ (HV)(x)&=\sup_{a\in A}h(x,a,V), &&x\in X,\ V\in B(X).
+ \end{aligned} \tag{1}
+\end{equation}
+Consequently $HV=\sup_{\delta\in D}H_\delta V$ pointwise.
+
+\paragraph{Source-derived identity}
+On physical page 9 the supplied text of (3) retains $h(\pi,a,V)={}$ and the domain $\pi\in\Pi(S)$, $a\in A$, $V\in B(\Pi)$. Its literal right-hand side and the printed glyph for the message probability are unverified. The following equality follows from (2) and the transition and observation laws. The conditional mean of the immediate reward is $\sum_i\pi_i g(i,a)=\pi g^a$. Each message of positive probability gives continuation value $V(T(\pi,a,k))$ with weight $\sigma(k;\pi,a)$, discounted by one stage. Conditioning on that message gives
+\begin{equation}
+ h(\pi,a,V)=\pi g^a+\beta
+ \sum_{\substack{k\in O\\\sigma(k;\pi,a)>0}}
+ \sigma(k;\pi,a)\,V\!\left(T(\pi,a,k)\right),
+ \qquad (\pi,a,V)\in\Pi(S)\times A\times B(\Pi). \tag{3}
+\end{equation}
+A zero-probability message contributes zero to this expectation. The posterior quotient is used only on the positive-probability branch.
+
+\paragraph{Policy evaluation and optimal recursion}
+The maximum in (2) can be attained using Markov strategies on the belief simplex. Their set is $D^T=\{(\delta_T,\ldots,\delta_1):\delta_t\in D,\ 1\leq t\leq T\}$. For these data $H_\delta$ and $H$ are isotone on $B(\Pi)$. For a strategy $\omega=(\delta_T,\ldots,\delta_1)\in D^T$, its value and the optimal value satisfy
+\begin{align*}
+ V_{\omega,0}(\pi)&=\pi g_s, & V_0^*(\pi)&=\pi g_s, &&\pi\in\Pi(S),\\
+ V_{\omega,t}&=H_{\delta_t}V_{\omega,t-1}, &V_t^*&=HV_{t-1}^*, &&t=1,\ldots,T.
+\end{align*}
+Any $(\delta_T^*,\ldots,\delta_1^*)\in D^T$ satisfying
+\[
+ H_{\delta_t^*}V_{t-1}^*=HV_{t-1}^*\quad\text{on }\Pi(S),\qquad t=1,\ldots,T,
+\]
+is optimal for every prior.
+
+\paragraph{Finite supporting-vector recursion}
+For each $t=0,\ldots,T$ there is a finite set $F_t\subset\mathbb R^n$ such that
+\[
+ V_t^*(\pi)=\max_{\gamma\in F_t}\pi\gamma,\qquad \pi\in\Pi(S).
+\]
+The terminal value is represented by $F_0=\{g_s\}$. For $0\leq t<T$, index the vectors in $F_t$ as $\gamma^1,\ldots,\gamma^{\#F_t}$. For every $\pi\in\Pi(S)$, $a\in A$ and $k\in O$, take
+\[
+ j(\pi,a,k)\in\underset{1\leq\ell\leq\#F_t}{\arg\max}\;\pi P^aR^a(k)\gamma^\ell.
+\]
+For $\sigma(k;\pi,a)>0$, multiplying the maximizing posterior value by the message probability gives $\sigma(k;\pi,a)V_t^*(T(\pi,a,k))=\pi P^aR^a(k)\gamma^{j(\pi,a,k)}$. For $\sigma(k;\pi,a)=0$, the nonnegative row $\pi P^aR^a(k)$ sums to zero, so every index has zero score at that prior. With the supporting-vector index identified by the sentence following (4) on physical page 10, the recursion is
+\begin{equation}
+ V_{t+1}^*(\pi)=(HV_t^*)(\pi)=
+ \max_{a\in A}\;\pi\left[g^a+\beta\sum_{k=1}^{m}
+ P^aR^a(k)\gamma^{j(\pi,a,k)}\right],\qquad \pi\in\Pi(S). \tag{4}
+\end{equation}
+At a maximizing action $a^*$, the bracket gives a gradient vector for $V_{t+1}^*$ at $\pi$. Taking such a vector at each prior yields the next supporting set,
+\[
+ \gamma(\pi)=g^{a^*}+\beta\sum_{k=1}^m P^{a^*}R^{a^*}(k)\gamma^{j(\pi,a^*,k)},\qquad
+ F_{t+1}=\{\gamma(\pi):\pi\in\Pi(S)\}.
+\]
+\end{document}

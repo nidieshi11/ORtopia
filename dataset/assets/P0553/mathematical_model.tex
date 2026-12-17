@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Unrestricted two-sided Markov chain game and its limit value}
+
+For each positive integer horizon $T$ and each pair of initial laws $(p,q)\in\Delta(K)\times\Delta(L)$, the value of the $T$-stage game is
+\[
+v_T(p,q)
+ = \max_{\sigma\in\Sigma}\min_{\tau\in\mathcal T}\gamma_T^{p,q}(\sigma,\tau)
+ = \min_{\tau\in\mathcal T}\max_{\sigma\in\Sigma}\gamma_T^{p,q}(\sigma,\tau),
+\qquad
+\gamma_T^{p,q}(\sigma,\tau)
+ = \mathbb E_{p,q,\sigma,\tau}\!\left[\frac{1}{T}\sum_{t=1}^{T}g(k_t,l_t,i_t,j_t)\right].
+\]
+
+\paragraph{Game data.} The action sets $I,J$ of Players 1 and 2 and their respective state sets $K,L$ are pairwise disjoint, finite, and nonempty. For a finite set $S$, write
+\[
+\Delta(S)=\left\{(r^s)_{s\in S}\in\mathbb R^{S}: r^s\geq 0\ \text{for all }s\in S,\quad \sum_{s\in S}r^s=1\right\}.
+\]
+The stage payoff function is $g:K\times L\times I\times J\longrightarrow[-1,1]$. The given transition matrices $M=(M_{k,k'})_{k,k'\in K}$ and $N=(N_{l,l'})_{l,l'\in L}$ satisfy
+\[
+\begin{aligned}
+ M_{k,k'}&\geq 0 &&(k,k'\in K), & \sum_{k'\in K}M_{k,k'}&=1 &&(k\in K),\\
+ N_{l,l'}&\geq 0 &&(l,l'\in L), & \sum_{l'\in L}N_{l,l'}&=1 &&(l\in L).
+\end{aligned}
+\]
+The state processes $(k_t)_{t\geq1}$ and $(l_t)_{t\geq1}$ are independent Markov chains with initial laws $p$ and $q$ and transition matrices $M$ and $N$, respectively. State laws are row vectors. If the marginal state laws at stage $t$ are $p'$ and $q'$, their laws at stage $t+1$ are $p'M$ and $q'N$.
+
+\paragraph{Observations and admissible strategies.} At the beginning of each stage $t\geq1$, only Player 1 observes $k_t$ and only Player 2 observes $l_t$. The players then choose $(i_t,j_t)\in I\times J$ simultaneously. Player 1 receives the stage payoff $g(k_t,l_t,i_t,j_t)$ and Player 2 receives its negative. Both players observe the action pair before stage $t+1$. The stage payoff is not directly observed and may remain undetermined from a player's observations.
+
+The public action histories are
+\[
+H_0=\{\varnothing\},\qquad H_t=(I\times J)^t,\qquad h_t=((i_1,j_1),\ldots,(i_t,j_t))\in H_t\quad(t\geq1).
+\]
+The unrestricted behavior strategy sets are
+\[
+\begin{aligned}
+\Sigma &= \bigl\{(\sigma_t)_{t\geq1}:\ \sigma_t:H_{t-1}\times K^t\longrightarrow\Delta(I)\quad\text{for every }t\geq1\bigr\},\\
+\mathcal T &= \bigl\{(\tau_t)_{t\geq1}:\ \tau_t:H_{t-1}\times L^t\longrightarrow\Delta(J)\quad\text{for every }t\geq1\bigr\}.
+\end{aligned}
+\]
+At stage $t$, the players draw their actions according to $\sigma_t(h_{t-1},(k_1,\ldots,k_t))$ and $\tau_t(h_{t-1},(l_1,\ldots,l_t))$, respectively. For each positive integer $T$, the finite-horizon strategy sets are
+\[
+\Sigma_T=\{(\sigma_1,\ldots,\sigma_T):\sigma\in\Sigma\},\qquad
+\mathcal T_T=\{(\tau_1,\ldots,\tau_T):\tau\in\mathcal T\}.
+\]
+For the given chains, $(p,q,\sigma,\tau)$ induces the play law $\mathbb P_{p,q,\sigma,\tau}$ on $\Omega=(K\times L\times I\times J)^\infty$. The expectation in $\gamma_T^{p,q}$ is taken under this law.
+
+\paragraph{Limit value.} By the first assertion of Theorem~2.2, the limit along positive integer horizons exists for every pair of initial laws and defines
+\[
+v(p,q)=\lim_{T\to\infty}v_T(p,q),\qquad (p,q)\in\Delta(K)\times\Delta(L).
+\]
+\end{document}

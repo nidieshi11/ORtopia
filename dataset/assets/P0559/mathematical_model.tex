@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\section*{Finite-range Borel characterization of subgame-perfect equilibrium plays}
+
+\noindent J. Flesch and A. Predtetchinski, \emph{A Characterization of Subgame-Perfect Equilibrium Plays in Borel Games of Perfect Information}, Theorem 4.1, Sections 2, 3.2, 4 and 5.
+
+\paragraph{Characterization target.}
+For every history $h\in H$, determine the set of plays induced at $h$ by pure subgame-perfect equilibria of the perfect information game $\Omega$,
+\begin{equation}
+P^*(h)=\{\pi(\sigma,h):\sigma\text{ is an SPE in }\Omega\}.
+\tag{1}
+\end{equation}
+The equilibrium requirement is the following family of inequalities, with $\epsilon=0$ in the selected characterization,
+\[
+u_i(\pi(\sigma,h))\geq u_i(\pi(\sigma/\sigma'_i,h))-\epsilon
+\qquad
+\begin{array}{l}
+\text{for every }h\in H,\ i\in I,\\
+\text{and every strategy }\sigma'_i\text{ of player }i.
+\end{array}
+\]
+For $\epsilon\geq0$ these inequalities define an $\epsilon$-SPE. An SPE is a $0$-SPE. The deviations range over entire unilateral strategies.
+
+\paragraph{Game data and histories.}
+Let $\mathbb N=\{0,1,2,\ldots\}$. The action set $A$ and the player set $I$ are arbitrary nonempty sets. Write $A^{<\mathbb N}$ for the set of finite sequences of actions, including the empty sequence $\varnothing$, and $A^{\mathbb N}$ for the set of infinite sequences. A sequence of length $t+1$ is $(a_0,\ldots,a_t)$, $t\in\mathbb N$. An action $a$ also denotes the sequence $(a)$. Parentheses $(h,a)$, $(h,e)$ and $(h,p)$ denote concatenation for finite histories $h,e$, an action $a$, and an infinite sequence $p$.
+
+For finite sequences, $g\preceq h$ means that $g$ is a prefix of $h$, and $g\prec h$ means that $g\preceq h$ and $g\ne h$. For an infinite sequence $p$, $h\prec p$ means that $h$ is a finite prefix of $p$. The empty sequence is a prefix of every sequence and its own only prefix.
+
+The history tree $H\subseteq A^{<\mathbb N}$ satisfies
+\begin{align*}
+&\varnothing\in H,\\
+&h\in H,\quad g\preceq h \quad\Longrightarrow\quad g\in H,\\
+&\forall h\in H\quad\exists a\in A\quad (h,a)\in H.
+\end{align*}
+The plays and their cylinder sets are
+\begin{align*}
+P&=\{p\in A^{\mathbb N}:\ \forall h\in A^{<\mathbb N},\ h\prec p\Rightarrow h\in H\},\\
+P(h)&=\{p\in P:h\prec p\},\qquad h\in H.
+\end{align*}
+The game $\Omega$ is specified by $I,A,H$, the active-player function $\iota:H\to I$, and the payoff functions
+\[
+u_i:P\longrightarrow\mathbb R,\qquad i\in I.
+\]
+Endow $A$ with the discrete topology, $A^{\mathbb N}$ with the product topology, and $P$ with the subspace topology $\mathcal T$, whose basis consists of the sets $P(h)$, $h\in H$. For every $i\in I$, the function $u_i$ is Borel measurable with respect to $\mathcal T$ and has finite range,
+\[
+\lvert u_i(P)\rvert<\infty\qquad(i\in I).
+\]
+In particular, each payoff function is bounded. Starting at $h_0=\varnothing$, at every $t\in\mathbb N$ player $\iota(h_t)$ chooses $a_t\in A$ with $h_{t+1}=(h_t,a_t)\in H$. The resulting play is $p=(a_0,a_1,\ldots)$ and each player $i$ receives $u_i(p)$.
+
+\paragraph{Pure strategies and induced plays.}
+For each $i\in I$, a strategy is a function satisfying
+\[
+\sigma_i:\{h\in H:\iota(h)=i\}\longrightarrow A,
+\qquad (h,\sigma_i(h))\in H
+\quad\text{whenever }\iota(h)=i.
+\]
+A profile is $\sigma=(\sigma_i)_{i\in I}$. For any strategy $\eta_i$ of player $i$, replacement of that player's strategy means
+\[
+(\sigma/\eta_i)_j=
+\begin{cases}
+\eta_i,&j=i,\\
+\sigma_j,&j\ne i,
+\end{cases}
+\qquad j\in I.
+\]
+The induced play $\pi(\sigma,h)$ is the unique $p\in P(h)$ that follows the profile from $h$ onward, so that
+\[
+(g,\sigma_{\iota(g)}(g))\prec p
+\qquad\text{for every }g\in H\text{ with }h\preceq g\prec p.
+\]
+Thus $P^*(h)\subseteq P(h)$, and $P^*(\varnothing)$ is the set of SPE plays at the root.
+
+\section*{Transfinite elimination of plays}
+
+\paragraph{Initialization.}
+For every $h\in H$ define
+\begin{align*}
+P_0(h)&=P(h),\\
+\alpha_0(h)&=\beta_0(h)=\min_{p\in P_0(h)}u_{\iota(h)}(p).
+\end{align*}
+The statement $\Phi(0)$ that $P_0(h)\ne\varnothing$ for every $h\in H$ is true.
+
+\paragraph{Ordinal recursion.}
+For each ordinal $\xi>0$ reached by the recursion, including limit ordinals, and every $h\in H$, define
+\begin{align}
+\beta_\xi(h)&=\max_{\lambda<\xi}\alpha_\lambda(h),\tag{2}\\
+P_\xi(h)&=\left\{p\in P(h):
+\begin{array}{l}
+\text{for each }g\in H\text{ with }h\preceq g\prec p,\\
+u_{\iota(g)}(p)\geq\beta_\xi(g)
+\end{array}\right\}.
+\tag{3}
+\end{align}
+Here $\lambda$ ranges over ordinals. In particular, $\beta_1(h)=\alpha_0(h)$ and $P_1(h)=P_0(h)$. Define the statement
+\begin{equation}
+\Phi(\xi)\quad\Longleftrightarrow\quad
+P_\lambda(h)\ne\varnothing\quad\text{for every }\lambda\leq\xi\text{ and }h\in H.
+\tag{4}
+\end{equation}
+If $\Phi(\xi)$ is false, the algorithm terminates. The convention for all subsequent ordinals is
+\[
+P_\lambda(h)=\varnothing
+\qquad\text{for every }\lambda>\xi\text{ and every }h\in H.
+\]
+
+\paragraph{Full auxiliary zero-sum game and security level.}
+For $\xi>0$ with $\Phi(\xi)$ true, consider $G_\xi(h)$ for each $h\in H$. Player I represents the original player $\iota(h)$ and Player II is the strategy builder. They move alternately, starting with Player I, whose initial move satisfies
+\[
+h_0=h,\qquad a_0\in A,\qquad (h_0,a_0)\in H.
+\]
+After each move $(h_k,a_k)\in H$ by Player I, at a reached period $k\in\mathbb N$, Player II proposes
+\[
+p_k\in P_\xi(h_k,a_k),
+\]
+where $P_\xi(h_k,a_k)$ denotes $P_\xi((h_k,a_k))$. At period $k+1$, Player I may accept $p_k$ or choose a deviation $(h_{k+1},a_{k+1})$ satisfying all of
+\begin{align*}
+&(h_{k+1},a_{k+1})\in H,\\
+&(h_k,a_k)\preceq h_{k+1}\prec p_k,\\
+&\iota(h_{k+1})=\iota(h),\\
+&(h_{k+1},a_{k+1})\nprec p_k.
+\end{align*}
+Acceptance is compulsory if no such move exists. The number of deviations may be finite or infinite.
+
+Write $a^*$ for acceptance. After acceptance, Player I remains active with $a^*$ as the only available action. The set $Z$ of auxiliary plays consists of the sequences obeying the preceding move rules of either form
+\begin{equation}
+((h_0,a_0),p_0,(h_1,a_1),p_1,\ldots)
+\tag{5}
+\end{equation}
+or
+\begin{equation}
+((h_0,a_0),p_0,\ldots,(h_k,a_k),p_k,a^*,a^*,\ldots),
+\qquad k\in\mathbb N.
+\tag{6}
+\end{equation}
+The outcome map $f:Z\to P$ is given by
+\[
+f(z)=
+\begin{cases}
+\text{the unique play extending }h=h_0\prec h_1\prec\cdots,
+ &\text{in (5)},\\
+p_k,&\text{in (6)}.
+\end{cases}
+\]
+Player I receives the payoff $v(z)$ paid by Player II, where
+\[
+q=f(z),\qquad v(z)=u_{\iota(h)}(f(z))\qquad(z\in Z).
+\]
+The security level is
+\[
+\boxed{\alpha_\xi(h)=\operatorname{val}(G_\xi(h)).}
+\]
+With the cylinder topology on $Z$, the map $f$ is continuous. The payoff $v$ is Borel measurable and has finite range. By Lemmas 2.1 and 3.1, the game has a value and each auxiliary player has a strategy optimal in every subgame.
+
+\paragraph{Monotonicity and stabilization.}
+By Lemma 3.2, whenever $\Phi(\xi)$ is true, for every $h\in H$ and every ordinal $\lambda\leq\xi$,
+\begin{align*}
+P_\lambda(h)&\supseteq P_\xi(h),\\
+\alpha_\lambda(h)&\leq\alpha_\xi(h),\\
+\beta_\lambda(h)&\leq\beta_\xi(h),\\
+\beta_\xi(h)&\leq\alpha_\xi(h)=\beta_{\xi+1}(h).
+\end{align*}
+Let $\xi_*$ be the least ordinal satisfying
+\begin{equation}
+P_{\xi_*}(h)=P_\lambda(h)
+\qquad\text{for all }h\in H\text{ and all }\lambda>\xi_*.
+\tag{7}
+\end{equation}
+This includes the termination convention following (4). The equality $P_1(h)=P_0(h)$ alone does not establish (7). In its discussion of sufficiently large ordinals, Section 3.1 also states that, when $\Omega$ has an SPE, the eventual levels satisfy
+\[
+\alpha_\xi(h)=\beta_\xi(h)=\min_{p\in P^*(h)}u_{\iota(h)}(p)
+\qquad(h\in H,\ \xi\text{ sufficiently large}).
+\]
+
+\section*{Characterization and support}
+
+\paragraph{Theorem 4.1.}
+Under the stated finite-range and Borel measurability assumptions,
+\[
+\boxed{P^*(h)=P_{\xi_*}(h)\qquad\text{for every }h\in H.}
+\]
+In particular, for every $p\in P$,
+\[
+\bigl[\exists\,\sigma\text{ an SPE in }\Omega\text{ with }p=\pi(\sigma,\varnothing)\bigr]
+\quad\Longleftrightarrow\quad p\in P_{\xi_*}(\varnothing).
+\]
+Corollary 4.2 gives the existence criterion
+\begin{align*}
+\Omega\text{ has an SPE}
+&\Longleftrightarrow P_{\xi_*}(\varnothing)\ne\varnothing\\
+&\Longleftrightarrow P_\xi(h)\ne\varnothing
+\quad\text{for every }h\in H\text{ and every ordinal }\xi.
+\end{align*}
+
+\paragraph{Forward inclusion.}
+For an SPE $\sigma$, Section 5 establishes by transfinite induction the statement
+\[
+\Lambda(\xi)\quad\Longleftrightarrow\quad
+\pi(\sigma,h)\in P_\xi(h)\quad\text{for every }h\in H.
+\]
+The initial statement follows from $P_0(h)=P(h)$. For $\xi>0$, assume $\Lambda(\lambda)$ for all $\lambda<\xi$. For each $h\in H$ and every $g\in H$ with $h\preceq g\prec\pi(\sigma,h)$, one has $\pi(\sigma,h)=\pi(\sigma,g)$ and the required bounds are
+\begin{equation}
+u_{\iota(g)}(\pi(\sigma,g))\geq\alpha_\lambda(g)
+\qquad\text{for every ordinal }\lambda<\xi.
+\tag{8}
+\end{equation}
+For $0<\lambda<\xi$, Player II's strategy $\Delta_{\mathrm{II}}$ in $G_\lambda(g)$ proposes, after each move $(h_k,a_k)$,
+\[
+p_k=\pi(\sigma,(h_k,a_k))\in P_\lambda(h_k,a_k).
+\]
+Player I's strategy $\Delta_{\mathrm I}$ starts with $h_0=g$, $a_0=\sigma_{\iota(g)}(g)$ and accepts the first proposal. This yields $\pi(\sigma,g)$. The SPE inequalities make this a best response to $\Delta_{\mathrm{II}}$. Taking the maximum in (2) gives
+\[
+u_{\iota(g)}(\pi(\sigma,h))\geq\beta_\xi(g),
+\qquad \pi(\sigma,h)\in P_\xi(h).
+\]
+
+\paragraph{Stage-zero scope in the source.}
+Section 5 invokes $G_\lambda(g)$ for every $\lambda<\xi$ in the proof of (8), including $\lambda=0$. Section 3.2 separately prints
+$\alpha_0(g)=\beta_0(g)=\min_{p\in P_0(g)}u_{\iota(g)}(p)$
+before its positive-ordinal recursion $\alpha_\xi(g)=\operatorname{val}(G_\xi(g))$. The zero case of (8) follows directly from the printed minimum.
+
+\paragraph{Source-derived identity}
+For each $h\in H$, reading the reference to $G_0(h)$ with the printed proposal rule gives $\operatorname{val}(G_0(h))=\operatorname{val}(G_1(h))=\alpha_1(h)$, since $P_0(s)=P_1(s)$ at every history $s$ and the other move and payoff rules coincide. On the branch $\xi_*=0$, (7) gives $P_2(h)=P_0(h)$. Applying (3) at $g=h$ to every $p\in P_0(h)$ and using Lemma 3.2 yields
+\[
+\alpha_0(h)=\min_{p\in P_0(h)}u_{\iota(h)}(p)
+\geq\beta_2(h)=\alpha_1(h)\geq\alpha_0(h).
+\]
+Consequently, on this branch $\operatorname{val}(G_0(h))=\alpha_0(h)$. This is a consequence of the initialization and stabilization equations, not an additional definition of the initial security level.
+
+\paragraph{Converse support construction.}
+By (7) and the termination convention, $P_{\xi_*}(h)$ is nonempty for some history if and only if it is nonempty for every history. On this nonempty branch, fix for every $g\in H$ a strategy $\Sigma_{\mathrm{II}}^g$ of Player II optimal in every subgame of $G_{\xi_*}(g)$.
+
+Take $p\in P_{\xi_*}(\varnothing)$. Prescribe following $p$ until a first deviation $(h_0,a_0)\in H$ with $h_0\prec p$ and $(h_0,a_0)\nprec p$. Then prescribe following
+\[
+p_0=\Sigma_{\mathrm{II}}^{h_0}(h_0,a_0)\in P_{\xi_*}(h_0,a_0)
+\]
+from $(h_0,a_0)$. Given successive deviations and prescribed plays
+$((h_0,a_0),p_0,\ldots,(h_k,a_k),p_k)$, the next deviation satisfies
+\[
+(h_{k+1},a_{k+1})\in H,\qquad
+(h_k,a_k)\preceq h_{k+1}\prec p_k,\qquad
+(h_{k+1},a_{k+1})\nprec p_k.
+\]
+For each such $k\in\mathbb N$, let
+\[
+\ell=\min\{j\in\{0,\ldots,k+1\}:\iota(h_j)=\cdots=\iota(h_{k+1})\}.
+\]
+The continuation from $(h_{k+1},a_{k+1})$ is
+\begin{align*}
+p_{k+1}&=\Sigma_{\mathrm{II}}^{h_\ell}
+\bigl((h_\ell,a_\ell),p_\ell,\ldots,(h_k,a_k),p_k,(h_{k+1},a_{k+1})\bigr)\\
+&\in P_{\xi_*}(h_{k+1},a_{k+1}).
+\end{align*}
+When $\ell=k+1$, the argument of the strategy consists only of $(h_{k+1},a_{k+1})$. Thus a change of deviating player starts a new auxiliary game, while consecutive deviations by the same player retain their auxiliary history.
+
+The resulting profile $\sigma$ satisfies $\pi(\sigma,\varnothing)=p$ and, for every $g\in H$,
+\[
+\pi(\sigma,g)=
+\begin{cases}
+p,&g\prec p,\\
+p_k,&(h_k,a_k)\preceq g\prec p_k\text{ after the last deviation }k,
+\end{cases}
+\qquad \pi(\sigma,g)\in P_{\xi_*}(g).
+\]
+Since $P_{\xi_*}(g)=P_{\xi_*+1}(g)$, the supporting payoff bounds are
+\begin{align*}
+u_{\iota(g)}(\pi(\sigma,g))
+&\geq\beta_{\xi_*+1}(g)=\alpha_{\xi_*}(g),\\
+u_{\iota(g)}(\pi(\sigma/\sigma'_{\iota(g)},g))
+&\leq\alpha_{\xi_*}(g)
+\quad\text{if }\sigma'_{\iota(g)}(g)\ne\sigma_{\iota(g)}(g).
+\end{align*}
+The second bound uses Player II's subgame-optimal strategy and allows all subsequent deviations by the same player.
+
+Finally, for any history $h$ of length $t\in\mathbb N$ and any $p\in P_{\xi_*}(h)$, the construction in the subgame at $h$ gives an SPE $\sigma^h$ inducing $p$. Choose an SPE $\sigma^{h'}$ in every other subgame starting at a history $h'$ of length $t$. Backward induction from period $t$ gives an SPE $\sigma$ of $\Omega$ agreeing with each $\sigma^{h'}$ in its corresponding subgame, including $\sigma^h$ at $h$. In particular,
+\[
+\pi(\sigma,h)=p,\qquad P^*(h)\supseteq P_{\xi_*}(h)\quad(h\in H).
+\]
+
+\end{document}

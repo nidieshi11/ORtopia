@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,mathrsfs}
+\begin{document}
+
+\section*{Discrete optimization via simulation}
+
+\begin{equation}
+\begin{aligned}
+\text{Minimize}\quad & g(\mathbf{x})=\mathrm{E}[G(\mathbf{x})] \\
+\text{subject to}\quad & \mathbf{x}\in\Theta=\Phi\cap\mathscr{Z}^{D}.
+\end{aligned}
+\tag{1}
+\end{equation}
+
+\paragraph{Decision variable and feasible set.}
+The decision variable $\mathbf{x}$ is an integer-valued $D$-dimensional vector, with coordinates $x^{(d)}\in\mathbb{Z}$ for $1\le d\le D$. The given region $\Phi\subseteq\mathbb{R}^{D}$ is convex and compact, and $\mathscr{Z}^{D}$ denotes the $D$-dimensional integer lattice. Consequently, the feasible set satisfies $|\Theta|<\infty$.
+
+\paragraph{Simulation performance.}
+For each $\mathbf{x}\in\Theta$, $G(\mathbf{x})$ is the random performance of the system observed by running a stochastic simulation at $\mathbf{x}$. Its expected value is $g(\mathbf{x})=\mathrm{E}[G(\mathbf{x})]$.
+
+\paragraph{Local minimum.}
+For every $\mathbf{x}\in\Theta$, the local neighborhood is
+\[
+\mathscr{N}(\mathbf{x})
+=\left\{\mathbf{y}\in\Theta\mid
+\lVert\mathbf{x}-\mathbf{y}\rVert=1\right\},
+\]
+where $\lVert\mathbf{x}-\mathbf{y}\rVert$ denotes Euclidean distance. The set of local minimizers of $g$ in $\Theta$ is
+\[
+\mathscr{M}=\left\{\mathbf{x}\in\Theta\ \middle|\
+\begin{aligned}
+&\mathscr{N}(\mathbf{x})=\varnothing\\
+&\text{or }\ g(\mathbf{x})\le g(\mathbf{y})
+\quad\forall\,\mathbf{y}\in\mathscr{N}(\mathbf{x})
+\end{aligned}
+\right\}.
+\]
+
+\paragraph{Assumption 1 (strong consistency).}
+Let $G_i(\mathbf{x})$ denote the $i$th observation of $G(\mathbf{x})$. For every $\mathbf{x}\in\Theta$,
+\[
+\lim_{r\to\infty}\frac{1}{r}\sum_{i=1}^{r}G_i(\mathbf{x})
+=g(\mathbf{x})\qquad\text{with probability }1.
+\]
+
+\end{document}

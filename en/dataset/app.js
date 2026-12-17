@@ -66,7 +66,7 @@ const sceneRotationMs=15000;
 let featuredIndex=0, rotationChoice=null, closeCarousel=null;
 function setNav(n){for(const k of ['domains','library'])E('nav-'+k).classList.toggle('active',k===n)}
 function crumb(items){return '<div class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a>'+items.map(([t,u])=>'<i>/</i>'+(u?'<a href="'+param(u)+'">'+esc(t)+'</a>':'<strong>'+esc(t)+'</strong>')).join('')+'</div>'}
-function has(q,p){const hay=[p.id,p.title,p.paperTitle,p.domain,p.topic,p.journal,p.year,p.journalShort,...groupOf(p)].map(s).join(' ').toLowerCase(); return q.toLowerCase().trim().split(/\s+/).every(v=>hay.includes(v))}
+function has(q,p){const hay=[p.id,p.benchId,p.title,p.paperTitle,p.domain,p.topic,p.journal,p.year,p.journalShort,...groupOf(p)].map(s).join(' ').toLowerCase(); return q.toLowerCase().trim().split(/\s+/).every(v=>hay.includes(v))}
 function listItem(p){return '<a class="result" href="'+param(detail(p))+'"><span class="serial">'+esc(p.id)+'</span><span class="result-body"><strong>'+esc(p.title)+'</strong><span class="catalog-topic">'+esc(p.topic)+'</span><small>'+esc(p.paperTitle)+'</small><small>'+esc([p.domain,p.journalShort||p.journal,p.year].filter(Boolean).join(' · '))+'</small></span><span class="chev"></span></a>'}
 function paperReference(p){
  if(!p.citation)return '';
@@ -328,7 +328,9 @@ async function loadModelImage(img) {
 }
 function mathList(p){return (Array.isArray(p.mathPages)?p.mathPages:[]).map(v=>typeof v==='string'?v:v.url||v.src).filter(Boolean)}
 function picBox(kind,url,desc){return url?'<button class="image-frame panel-'+kind+'" data-view="'+kind+'" aria-label="Enlarge '+desc+'"><img src="'+param(url)+'" alt="'+esc(desc)+'" decoding="async"></button>':'<div class="empty">Unavailable: '+desc+'.</div>'}
+const paperAliases={"P0525":"S3001","P0526":"S3002","P0527":"S3003","P0528":"S3004","P0529":"S3005","P0530":"S3006","P0531":"S3007","P0532":"S3008","P0533":"S3009","P0534":"S3010","P0535":"S4001","P0536":"S4002","P0537":"S4003","P0538":"S4005","P0539":"S4006","P0540":"S4007","P0541":"S4008","P0542":"S4009","P0543":"S4010"};
 function detailPage(id){
+ id=paperAliases[id]||id;
  const p=byId.get(id);if(!p)return miss();currentProblem=p;document.title=p.title+' · ORtopia';const mp=mathList(p);
  const switcher='<div class="desc-switch" role="group" aria-label="Description format"><button data-description="symbolic" aria-pressed="true">With notation</button><button data-description="plain" aria-pressed="false">Plain language</button></div>';
  const math=mp.length?mp.map((u,i)=>pdfFile(u)?'<object aria-label="Mathematical model PDF" type="application/pdf" data="'+param(u)+'"><a class="route-link" href="'+param(u)+'" target="_blank" rel="noopener">Open model PDF</a></object>':'<button class="math-img" data-view="math" data-page="'+i+'" aria-label="Enlarge model page '+(i+1)+'"><img '+modelImageSource(u)+' loading="lazy" alt="Model, page '+(i+1)+'"></button>').join(''):'<div class="empty">No model illustration available.'+(p.tex?'<a class="route-link" href="'+param(p.tex)+'" download>Download LaTeX source</a>':'')+'</div>';
@@ -336,14 +338,14 @@ function detailPage(id){
  const headings=crumb([...trail,[p.id]]);
  const replay=replayIds.has(p.id)
    ? '<a class="primary replay-entry" href="../simulation/replay.html#'+param(p.id)+'">Open simulation <span aria-hidden="true">→</span></a>' : '';
- const paper=p.pdf
+ const paper=p.paperSource?'<a class="tool" href="'+param(p.paperSource)+'" target="_blank" rel="noopener">Paper source</a>':p.pdf
    ? '<a class="tool" href="'+param(p.pdf.startsWith('https://')?p.pdf:'../../dataset/'+p.pdf)+'" target="_blank" rel="noopener">'+ico('pdf')+'View PDF</a>' : '';
  const publisher=p.doiUrl?'<a class="tool" href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">Publisher</a>':'';
  const source=p.sourceUrl?'<a class="tool" href="'+param(p.sourceUrl)+'" target="_blank" rel="noopener" title="Private repository requiring GitHub access">Problem on GitHub</a>':'';
  const metadata='<strong>'+esc(p.journal||p.journalShort)+'</strong><span>'+esc(p.year)+'</span>'+
    groupOf(p).map(k=>'<span class="badge">'+esc(seriesNames[k]||k)+'</span>').join('');
  main.innerHTML='<div class="wrap page">'+headings+
-   '<header class="case-head"><div class="tagline"><span class="serial">'+esc(p.id)+'</span><span class="pill">'+esc(p.domain)+'</span></div>'+
+   '<header class="case-head"><div class="tagline"><span class="serial">'+esc(p.benchId?p.id+' · '+p.benchId:p.id)+'</span><span class="pill">'+esc(p.domain)+'</span></div>'+
    '<h1>'+esc(p.title)+'</h1><a class="catalog-topic" href="'+param(topicLink(p.domainId,p.topic))+'">'+esc(p.topic)+'</a><p class="eng-title">'+esc(p.paperTitle)+'</p>'+
    '<div class="bar"><div class="pmeta">'+metadata+'</div><div class="doc-actions">'+replay+paper+publisher+source+'</div></div></header>'+
    '<div class="case-grid">'+
@@ -353,6 +355,12 @@ function detailPage(id){
    '<div class="case-nav"><a href="'+param(route('domain',p.domainId))+'">Back to '+esc(p.domain)+'</a></div>'+paperReference(p)+'</div>';
  main.querySelectorAll('img[data-model-src]').forEach(loadModelImage);
  descriptionMode('symbolic');
+ if(location.hash.endsWith('/lean')){
+  const evidence=document.createElement('section');
+  evidence.className='lean-audit';
+  main.querySelector('.case-grid').after(evidence);
+  window.ORTOPIA_LEAN.mount(id,evidence);
+ }
 }
 function miss(){currentProblem=null;main.innerHTML='<div class="wrap page"><h1>Entry not found</h1><a class="route-link" href="#/">Back to Dataset</a></div>'}
 function render(scroll=true){

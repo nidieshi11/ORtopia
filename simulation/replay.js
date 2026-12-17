@@ -180,7 +180,7 @@ function directory(key,encodedTopic){
      <i class="scene-chevron" aria-hidden="true"></i>
     </a>`;
   }).join('');
-  directoryHeading.innerHTML=`<h1>实例仿真</h1><p>${groups.length} 类业务场景 · ${ids.length} 个仿真实例</p>`;
+  directoryHeading.innerHTML=`<h1>实例仿真</h1><p>${groups.length} 类业务场景 · ${ids.length} 个仿真实例 · <a href="replay.html#stochastic20">新增 20 题</a></p>`;
   host.innerHTML=`<div class="replay-page sim-directory scene-index">
     <nav class="scene-groups" aria-label="按场景选择实例">${links}</nav>
    </div>`;
@@ -206,8 +206,8 @@ async function openPage(){
  directoryHeading.replaceChildren();
  const token=++renderToken;window.ORTOPIA_FIELD_PLAYER.close();stop();leaveTheater();data=null;elapsed=0;finished=false;svgRoots=[];cssTracks=[];
  let route=location.hash.slice(1);
- if(route==='papers20'){
-  const batchIds=['S3001', 'S3002', 'S3003', 'S3004', 'S3005', 'S3006', 'S3007', 'S3008', 'S3009', 'S3010', 'S4001', 'S4002', 'S4003', 'P0524', 'S4005', 'S4006', 'S4007', 'S4008', 'S4009', 'S4010'];
+ if(route==='papers20'||route==='stochastic20'){
+  const batchIds=route==='stochastic20'?Array.from({length:20},(_,i)=>'P'+String(544+i).padStart(4,'0')):['S3001', 'S3002', 'S3003', 'S3004', 'S3005', 'S3006', 'S3007', 'S3008', 'S3009', 'S3010', 'S4001', 'S4002', 'S4003', 'P0524', 'S4005', 'S4006', 'S4007', 'S4008', 'S4009', 'S4010'];
   const batch=batchIds.map(id=>cases.get(id)).filter(Boolean);
   document.title='本批 20 个仿真 · ORtopia';
   host.innerHTML='<div class="wrap replay-page sim-directory topic-directory"><div class="replay-breadcrumb"><a href="index.html">实例仿真</a></div><header class="replay-heading"><h1>本批 20 个仿真</h1></header>'+simulationList(batch)+'</div>';
@@ -224,7 +224,7 @@ async function openPage(){
  if(!route){directory();return;}
  // An optional one-based step lets a shared scene open directly at its action.
  const match=/^([PS]\d{4})(?:\/([1-9]\d*))?$/.exec(route);
- const id=match?.[1];
+ const id={"P0525":"S3001","P0526":"S3002","P0527":"S3003","P0528":"S3004","P0529":"S3005","P0530":"S3006","P0531":"S3007","P0532":"S3008","P0533":"S3009","P0534":"S3010","P0535":"S4001","P0536":"S4002","P0537":"S4003","P0538":"S4005","P0539":"S4006","P0540":"S4007","P0541":"S4008","P0542":"S4009","P0543":"S4010"}[match?.[1]]||match?.[1];
  if(!id||!ids.includes(id)){host.innerHTML='<div class="wrap load">此题暂未提供实例仿真。 '+rootLink+'</div>';return;}
  host.innerHTML='<div class="wrap load">正在读取 '+id+' 的实例解…</div>';
  const problem=cases.get(id);

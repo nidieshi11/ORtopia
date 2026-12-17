@@ -7,6 +7,7 @@
   if (!localizedPage.test(path)) return;
   const current = page.startsWith('en/') ? 'en' : 'zh';
   const topics = {
+    "随机博弈与均衡": "Stochastic Games and Equilibria",
     "车辆路径与取送调度": "Vehicle Routing and Pickup and Delivery",
     "多方协作与分段配送": "Collaborative and Multistage Delivery",
     "货运网络与运力配置": "Freight Networks and Capacity",

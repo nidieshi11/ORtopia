@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\vol}{vol}
+\begin{document}
+
+\section*{Two-action myopic bounds maximizing belief-space overlap}
+
+\subsection*{Objective and feasible decisions}
+
+Choose two fixed vectors $g,f\in\mathbb R^X$ over the entire belief simplex. The subscripts on $\bar\mu_g$ and $\underline\mu_f$ indicate their dependence on the respective vectors in (8) and (9).
+\begin{equation}
+\begin{aligned}
+\underset{g,f\in\mathbb R^X}{\operatorname{maximize}}\quad
+ &\vol(\Pi_O)\\
+\text{subject to}\quad &g\in S_g,\qquad f\in S_f,\\
+\text{where}\quad &\Pi_O\equiv\{\pi\in\Pi:\bar\mu_g(\pi)=\underline\mu_f(\pi)=\mu^*(\pi)\}.
+\end{aligned}
+\tag{10}
+\end{equation}
+The state and action spaces and the belief simplex are
+\[
+\mathbb X=\{1,2,\ldots,X\},\qquad
+\mathcal A=\{1,2,\ldots,A\}=\{1,2\},\qquad A=2,
+\]
+\[
+\Pi=\left\{\pi\in\mathbb R^X:\pi(i)\in[0,1]\ \forall i\in\mathbb X,\quad
+\sum_{i=1}^X\pi(i)=1\right\}.
+\]
+A prime denotes transpose, $I$ is the $X$-dimensional identity matrix, and $e_i$ is the $X$-dimensional unit vector with a one in position $i$. For $a\in\mathcal A$ and $\pi\in\Pi$, the transformed costs and myopic policies are
+\begin{equation}
+\bar\mu_g(\pi)\equiv\argmin_{a\in\mathcal A}\bar C_a'\pi,
+\qquad \bar C_a=c_a+(I-\rho P_a)g,
+\tag{8}
+\end{equation}
+\begin{equation}
+\underline\mu_f(\pi)\equiv\argmin_{a\in\mathcal A}\underline C_a'\pi,
+\qquad \underline C_a=c_a+(I-\rho P_a)f.
+\tag{9}
+\end{equation}
+The feasible sets referenced in the objective are
+\begin{equation}
+S_g=\left\{g\in\mathbb R^X:\bar C_a'e_i\leq\bar C_a'e_{i+1}
+\quad\forall a\in\mathcal A,\ i\in\mathbb X\right\},
+\tag{5}
+\end{equation}
+\begin{equation}
+S_f=\left\{f\in\mathbb R^X:\underline C_a'e_i\geq\underline C_a'e_{i+1}
+\quad\forall a\in\mathcal A,\ i\in\mathbb X\right\}.
+\tag{6}
+\end{equation}
+\paragraph{Printed index range}
+Both (5) and (6) print $i\in\mathbb X$. The adjacent unit vectors are defined for $i=1,\ldots,X-1$, while the printed endpoint $i=X$ calls for an undefined $e_{X+1}$. The paper supplies no terminal convention.
+
+\subsection*{Fixed POMDP data and optimal policy}
+
+The underlying problem is a discrete-time, infinite-horizon discounted-cost POMDP with fixed data $(\mathbb X,\mathcal A,\mathbb Y,P_a,B_a,c,\rho)$. The discount factor and cost vectors satisfy
+\[
+\rho\in[0,1),\qquad
+c_a=[c(1,a),\ldots,c(X,a)]',\qquad a\in\mathcal A.
+\]
+The observation space is $\mathbb Y=\{1,2,\ldots,Y\}$ for discrete observations and $\mathbb Y\subset\mathbb R$ for continuous observations. For $i,j,x\in\mathbb X$ and $a\in\mathcal A$,
+\[
+P_a=[p^a_{ij}]_{X\times X},\qquad
+p^a_{ij}=\mathbb P(x_{k+1}=j\mid x_k=i,a_k=a),
+\]
+\[
+p^a_{ij}\geq0,\qquad \sum_{j\in\mathbb X}p^a_{ij}=1.
+\]
+For finite $\mathbb Y$, the observation matrix has entries
+\[
+B_a=[b^a_{x,y}]_{X\times Y},\qquad
+b^a_{x,y}=\mathbb P(y_{k+1}=y\mid x_{k+1}=x,a_k=a),
+\]
+\[
+b^a_{x,y}\geq0,\qquad \sum_{y\in\mathbb Y}b^a_{x,y}=1.
+\]
+For continuous observations, $b^a_{x,y}$ is the corresponding conditional probability density.
+
+For a stationary policy $\mu:\Pi\to\mathcal A$ and initial belief $\pi_0\in\Pi$, the expected discounted cost is
+\begin{equation}
+J_\mu(\pi_0)=\mathbb E\left\{\sum_{k=0}^{\infty}\rho^k c_{\mu(\pi_k)}'\pi_k\right\}.
+\tag{1}
+\end{equation}
+The belief recursion is printed as $\pi_k=T(\pi_{k-1},y_k,a_k)$, where $\mathbf 1_X$ is the $X$-dimensional vector of ones and
+\begin{equation}
+\begin{aligned}
+T(\pi,y,a)&=\frac{B_y^aP_a'\pi}{\sigma(\pi,y,a)},
+&\sigma(\pi,y,a)&=\mathbf 1_X'B_y^aP_a'\pi,\\
+B_y^a&=\operatorname{diag}\{b^a_{1,y},\ldots,b^a_{X,y}\}.
+\end{aligned}
+\tag{2}
+\end{equation}
+The recursion pairs $a_k$ with $y_k$, whereas the conditional probability definitions pair $a_k$ with $x_{k+1}$ and $y_{k+1}$. These are the printed time indices.
+
+The optimal stationary policy $\mu^*:\Pi\to\mathcal A$ appearing in (10) is characterized by
+\[
+J_{\mu^*}(\pi_0)=V(\pi_0)\leq J_\mu(\pi_0)
+\quad\forall\pi_0\in\Pi,\quad\forall\text{ stationary }\mu:\Pi\to\mathcal A,
+\]
+\[
+\mu^*(\pi)=\argmin_{a\in\mathcal A}Q(\pi,a),\qquad \pi\in\Pi,
+\]
+\begin{equation}
+\begin{aligned}
+V(\pi)&=\min_{a\in\mathcal A}Q(\pi,a),\\
+Q(\pi,a)&=c_a'\pi+\rho\sum_{y\in Y}V(T(\pi,y,a))\sigma(\pi,y,a).
+\end{aligned}
+\tag{3}
+\end{equation}
+The summation index in (3) is printed $y\in Y$. Section 2 defines the finite observation set as $\mathbb Y=\{1,\ldots,Y\}$, which is also the summation domain in the appendix, (17). Equations (3) and (A5) give the discrete summation forms. Section 4 states that the overlap construction also applies to continuous observation spaces.
+
+The transformed costs in (8) and (9) preserve the optimal strategy. Their corresponding value functions are
+\[
+\bar V(\pi)\equiv V(\pi)+g'\pi,\qquad
+\underline V(\pi)\equiv V(\pi)+f'\pi.
+\]
+
+\subsection*{Assumptions supporting the policy bounds}
+
+Theorem 1 assumes (A1)--(A5). The first two are existence conditions on the POMDP data, with the transformations defined in (8) and (9).
+\begin{equation}
+\exists g\in\mathbb R^X:\quad
+\bar C_a'e_i<\bar C_a'e_j
+\quad\forall a\in\mathcal A,\quad i,j\in\mathbb X,\ i<j.
+\tag{A1}
+\end{equation}
+\begin{equation}
+\exists f\in\mathbb R^X:\quad
+\underline C_a'e_i>\underline C_a'e_j
+\quad\forall a\in\mathcal A,\quad i,j\in\mathbb X,\ i<j.
+\tag{A2}
+\end{equation}
+The strict monotonicity in these existential assumptions is retained separately from the weak inequalities defining $S_g$ and $S_f$ in (5)--(6).
+
+For each $a\in\mathcal A$, $P_a$ and $B_a$ are totally positive of order two (TP2). All second-order minors are nonnegative. In particular, for every $i,j\in\mathbb X$ with $i<j$,
+\begin{equation}
+\begin{aligned}
+p^a_{i,r}p^a_{j,s}-p^a_{i,s}p^a_{j,r}&\geq0
+&&\forall r,s\in\mathbb X,\ r<s,\\
+b^a_{i,y}b^a_{j,z}-b^a_{i,z}b^a_{j,y}&\geq0
+&&\forall y,z\in\mathbb Y,\ y<z.
+\end{aligned}
+\tag{A3}
+\end{equation}
+The cross-action conditions are
+\begin{equation}
+\begin{aligned}
+&\gamma_{mn}^{j,a,y}+\gamma_{nm}^{j,a,y}\geq0
+\qquad\forall m,n,j,a,y,\\
+&\gamma_{mn}^{j,a,y}
+=b^a_{j,y}b^{a+1}_{j+1,y}p^a_{m,j}p^{a+1}_{n,j+1}
+-b^a_{j+1,y}b^{a+1}_{j,y}p^a_{m,j+1}p^{a+1}_{n,j}.
+\end{aligned}
+\tag{A4}
+\end{equation}
+\begin{equation}
+\sum_{y\leq\bar y}\sum_{j\in\mathbb X}
+\left[p^a_{i,j}b^a_{j,y}-p^{a+1}_{i,j}b^{a+1}_{j,y}\right]\leq0
+\qquad\forall i\in\mathbb X,\quad\forall\bar y\in\mathbb Y.
+\tag{A5}
+\end{equation}
+In (A4), $m,n\in\mathbb X$, $y\in\mathbb Y$, and the entries involving $j,j+1$ exist for $j=1,\ldots,X-1$. The only adjacent action pair in (A4)--(A5) is $a=1$, $a+1=2$. The printed (A5) explicitly quantifies $i$ and $\bar y$ and leaves $a$ unquantified.
+
+\paragraph{Printed ordering discrepancy}
+For finite observations, multiplying (A5) by $\pi(i)$ and summing over $i$ gives, by (2),
+\[
+\sum_{y\leq\bar y}\sigma(\pi,y,1)
+\leq\sum_{y\leq\bar y}\sigma(\pi,y,2).
+\]
+The appendix defines first-order dominance by greater or equal upper-tail probabilities, yet Lemma 3 asserts $\sigma(\pi,2)\geq_s\sigma(\pi,1)$, where $\sigma(\pi,a)=[\sigma(\pi,1,a),\ldots,\sigma(\pi,Y,a)]$. Normalization gives the opposite upper-tail direction from the printed (A5). The sign in (A5) is retained without imposing an additional equality or reversing the inequality.
+
+\subsection*{Two-action overlap regions}
+
+Under (A1)--(A5), Theorem 1 states
+\[
+\underline\mu_f(\pi)\leq\mu^*(\pi)\leq\bar\mu_g(\pi)
+\qquad\forall\pi\in\Pi.
+\]
+For two actions this gives
+\[
+\bar\mu_g(\pi)=1\ \Longrightarrow\ \mu^*(\pi)=1,
+\qquad
+\underline\mu_f(\pi)=2\ \Longrightarrow\ \mu^*(\pi)=2.
+\]
+The two belief polytopes of Section 4.1 are
+\begin{equation}
+\begin{aligned}
+\Pi_1^g
+&=\{\pi\in\Pi:\bar C_1'\pi\leq\bar C_2'\pi\}\\
+&=\{\pi\in\Pi:(c_1-c_2-\rho(P_1-P_2)g)'\pi\leq0\},\\[2pt]
+\Pi_2^f
+&=\{\pi\in\Pi:\underline C_2'\pi\leq\underline C_1'\pi\}\\
+&=\{\pi\in\Pi:(c_1-c_2-\rho(P_1-P_2)f)'\pi\geq0\}.
+\end{aligned}
+\tag{11}
+\end{equation}
+The paper identifies the overlap in (10) as
+\[
+\Pi_O=\Pi_1^g\cup\Pi_2^f.
+\]
+Both inequalities in the cost comparisons include ties as printed. Section 4.1 supplies no further general tie-breaking rule. The volume in (10) is independent of the observation probabilities $B_a$ through (8), (9), and (11), while the hypotheses of Theorem 1 still involve $B_a$.
+
+\subsection*{Conditional maximizing construction for two actions}
+
+Theorem 2 gives a sufficient condition for attaining the maximum in (10). Suppose there exist fixed $g^*\in S_g$ and $f^*\in S_f$ such that
+\begin{equation}
+\begin{aligned}
+(P_2-P_1)g^*&\preceq(P_2-P_1)g
+&&\forall g\in S_g,\\
+(P_1-P_2)f^*&\preceq(P_1-P_2)f
+&&\forall f\in S_f.
+\end{aligned}
+\tag{12}
+\end{equation}
+Here $u\preceq v$ is componentwise order, $u_i\leq v_i$ for $i=1,\ldots,X$. The appendix proof gives
+\[
+\Pi_1^{g^*}\supseteq\Pi_1^g\quad\forall g\in S_g,
+\qquad
+\Pi_2^{f^*}\supseteq\Pi_2^f\quad\forall f\in S_f.
+\]
+Consequently the policies constructed using $g^*,f^*$ maximize $\vol(\Pi_O)$. Condition (12) is conditional on existence and is separate from the feasibility requirements of (10).
+
+The sentence following (19) in the appendix prints $\vol(\Pi_2^{f^*})\geq\vol(\Pi_2^f)\ \forall g\in S_g$. The second row of (12) and the opening inclusion in its proof both use $\forall f\in S_f$ for this branch.
+
+\paragraph{Algorithm 1}
+For each $i=1,\ldots,X$, the upper construction first computes
+\[
+\alpha_i\leftarrow\min_{g\in S_g}e_i'(P_2-P_1)g.
+\]
+Step 4 literally prints
+\[
+g^*\in S_{g^*},\qquad
+S_{g^*}\equiv\{g^*:g^*\in S_g,\ e_i'(P_2-P^{1})g^*=\alpha_i,
+\ i=1,\ldots,X\}.
+\]
+The superscript $1$ in $P^{1}$ has no separate transition-matrix definition.
+
+\paragraph{Source-derived identity}
+For a feasible $g^*\in S_g$ satisfying the first row of (12), the operative equality follows from that row and the component minima in Algorithm 1, step 2. For each $i=1,\ldots,X$, feasibility gives the first inequality below and the componentwise order in (12) gives the second,
+\[
+\alpha_i\leq e_i'(P_2-P_1)g^*
+\leq\min_{g\in S_g}e_i'(P_2-P_1)g=\alpha_i.
+\]
+Thus the simultaneous-minimizer condition implied by the source is
+\[
+\boxed{e_i'(P_2-P_1)g^*=\alpha_i\qquad i=1,\ldots,X},
+\qquad
+S_{g^*}=\{g\in S_g:e_i'(P_2-P_1)g=\alpha_i\ \forall i\in\mathbb X\}.
+\]
+This equality is a consequence of the stated premises. It introduces no independent matrix $P^{1}$.
+
+For $g^*\in S_{g^*}$, steps 5--6 give
+\[
+\bar C_a^*=c_a+(I-\rho P_a)g^*,\qquad
+\bar\mu_{g^*}(\pi)=\argmin_{a\in\{1,2\}}\pi'\bar C_a^*
+\quad\forall\pi\in\Pi,
+\]
+\[
+\bar\mu_{g^*}(\pi)=\mu^*(\pi)=1
+\qquad\forall\pi\in\Pi_1^{g^*}.
+\]
+The paper describes the lower construction as similar. Applying the same componentwise argument to the second row of (12) gives
+\[
+f^*\in S_f,\qquad
+e_i'(P_1-P_2)f^*=\min_{f\in S_f}e_i'(P_1-P_2)f
+\qquad i=1,\ldots,X,
+\]
+\[
+\underline C_a^*=c_a+(I-\rho P_a)f^*,\qquad
+\underline\mu_{f^*}(\pi)=\argmin_{a\in\{1,2\}}\pi'\underline C_a^*
+\quad\forall\pi\in\Pi,
+\]
+\[
+\underline\mu_{f^*}(\pi)=\mu^*(\pi)=2
+\qquad\forall\pi\in\Pi_2^{f^*}.
+\]
+Algorithm 1 terminates without a solution if no $g^*\in S_g$ satisfying (12) exists. This termination statement concerns the sufficient construction alone.
+
+\paragraph{Source}
+V. Krishnamurthy and U. Pareek (2015), \emph{Myopic Bounds for Optimal Policy of POMDPs: An Extension of Lovejoy's Structural Results}, Operations Research 63(2), 428--434, Sections 2--4.1 and the appendix on p.~432. The separately cited electronic companion was unavailable and remains unverified.
+
+\end{document}

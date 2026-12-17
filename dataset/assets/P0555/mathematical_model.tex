@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs}
+\begin{document}
+
+\section*{Infinite-horizon discounted primal MDP}
+
+\subsection*{Objective and feasibility}
+For a known initial state $x_0$, the decision is a nonrandomized policy $\alpha:=\{\alpha_t\}_{t\geq 0}$. The primal dynamic program is
+\[
+\begin{aligned}
+v^\star(x_0)
+&=\min_{\alpha\in\mathscr{A}_{\mathbb{F}}}
+\mathbb{E}\!\left[\sum_{t=0}^{\infty}\delta^t c(x_t,\alpha_t)\right]\\
+\text{subject to}\quad
+&x_0\in\mathbb{X}\quad\text{given},\\
+&a_t=\alpha_t\bigl((w_s)_{s\geq 1}\bigr)\in A(x_t),
+&&t=0,1,\ldots,\\
+&\alpha_t\text{ is }\mathscr{F}_t\text{-measurable},
+&&t=0,1,\ldots,\\
+&x_{t+1}=f(x_t,a_t,w_{t+1})\in\mathbb{X},
+&&t=0,1,\ldots.
+\end{aligned}
+\]
+Here $x_t$ and $a_t$ denote the state and action at discrete time $t$. In the cost expression, $\alpha_t$ denotes the action selected by the policy at time $t$.
+
+\subsection*{State, action and cost data}
+The state space $\mathbb{X}$ is countable. The action space is $\mathbb{A}$, and the feasible action sets satisfy
+\[
+A(x)\subseteq\mathbb{A},\qquad |A(x)|<\infty
+\qquad\text{for every }x\in\mathbb{X}.
+\]
+The state-action costs $c(x,a)$ are uniformly bounded, and the discount factor $\delta$ is known, with
+\[
+\sup_{\substack{x\in\mathbb{X}\\a\in A(x)}}|c(x,a)|<\infty,
+\qquad \delta\in(0,1).
+\]
+For every $x_t\in\mathbb{X}$ and $a_t\in A(x_t)$, $p(\cdot\mid x_t,a_t)$ is the probability distribution of the next state on $\mathbb{X}$.
+
+\subsection*{Exogenous process and information}
+The probability space $(\Omega,\mathscr{F},\mathbb{P})$ is the full product space for a sequence $\{w_t\}_{t\geq 1}$ of independent and identically distributed random variables, each supported on $\mathbb{W}\subseteq\mathbb{R}$. A realization of this sequence is a sample path. Expectation $\mathbb{E}$ is with respect to $\mathbb{P}$.
+
+At time $t$ the observations $w_1,\ldots,w_t$ are known. The corresponding natural filtration is
+\[
+\begin{aligned}
+\mathbb{F}&=\{\mathscr{F}_t\}_{t\geq 0},\\
+\mathscr{F}_0&=\{\varnothing,\Omega\},\\
+\mathscr{F}_t&=\sigma(w_1,\ldots,w_t),&&t\geq 1,\\
+\mathscr{F}_t&\subseteq\mathscr{F}_{t+1}\subseteq\mathscr{F},&&t\geq 0.
+\end{aligned}
+\]
+
+\subsection*{Transition function and kernel}
+The given state transition function is printed in Section~2.1 as
+\[
+f:\mathbb{X}\times\mathbb{A}\times\mathbb{W}\mapsto\mathbb{R}.
+\]
+For every $t\geq0$, $x_t\in\mathbb{X}$, $a_t\in A(x_t)$ and $x_{t+1}\in\mathbb{X}$, the required transition probabilities satisfy
+\[
+\mathbb{P}\!\left(
+\left\{w_{t+1}\in\mathbb{W}:
+ f(x_t,a_t,w_{t+1})=x_{t+1}\right\}
+\,\middle|\,\mathscr{F}_t\right)
+=p(x_{t+1}\mid x_t,a_t).
+\]
+For any $v:\mathbb{X}\mapsto\mathbb{R}$ and any fixed $x_t\in\mathbb{X}$ and $a_t\in A(x_t)$, Section~2.1 gives
+\[
+\mathbb{E}\!\left[v\bigl(f(x_t,a_t,w_{t+1})\bigr)\right]
+=\sum_{x_{t+1}\in\mathbb{X}}
+p(x_{t+1}\mid x_t,a_t)v(x_{t+1}).
+\]
+
+\paragraph{Source notation}
+The printed codomain of $f$ is $\mathbb{R}$, while the state evolution explicitly takes $x_{t+1}\in\mathbb{X}$. Footnote~1 illustrates a possible representation by treating states as natural numbers, taking the innovations uniformly distributed on $\mathbb{W}=[0,1]$, and using the generalized inverse distribution function of $p(\cdot\mid x,a)$ for $f(x,a,\cdot)$ for all $x\in\mathbb{X}$ and $a\in A(x)$. This construction is optional. The prose introducing the kernel and expectation uses $a\in A(x_t)$ for the current action written $a_t$ in the formulas. The expectation identity is stated for any real-valued $v$ without an explicit integrability qualification.
+
+\subsection*{Policy classes and nonanticipativity}
+Let $\mathscr{A}$ denote the set of policies, each consisting of functions mapping the sample path $\{w_t\}_{t\geq1}$ to feasible actions. The primal feasible class is
+\[
+\mathscr{A}_{\mathbb{F}}
+=\left\{\alpha\in\mathscr{A}:
+\alpha_t\text{ is }\mathscr{F}_t\text{-measurable for every }t\geq0
+\right\}.
+\]
+Thus a primal policy is $\mathbb{F}$-adapted and cannot depend on future realizations of uncertainty.
+
+The stationary class $\mathscr{A}_{\mathrm{S}}$ consists of policies using the same state-dependent action rule at every time,
+\[
+\alpha_t=\alpha(x_t)\quad(t\geq0),
+\qquad \alpha(x)\in A(x)\quad(x\in\mathbb{X}).
+\]
+For another filtration $\mathbb{G}=\{\mathscr{G}_t\}_{t\geq0}$, let $\mathscr{A}_{\mathbb{G}}$ denote the policies adapted to $\mathbb{G}$. The policy classes satisfy
+\[
+\mathscr{F}_t\subseteq\mathscr{G}_t\quad\text{for every }t\geq0
+\quad\Longrightarrow\quad
+\mathscr{A}_{\mathrm{S}}\subseteq\mathscr{A}_{\mathbb{F}}
+\subseteq\mathscr{A}_{\mathbb{G}}.
+\]
+The optimization domain of the primal problem is $\mathscr{A}_{\mathbb{F}}$.
+
+\subsection*{Policy values and Bellman optimality}
+The expected discounted cost of a feasible policy starting in state $x_0$ is
+\[
+v_\alpha(x_0):=
+\mathbb{E}\!\left[\sum_{t=0}^{\infty}\delta^t c(x_t,\alpha_t)\right],
+\qquad \alpha\in\mathscr{A}_{\mathbb{F}}.
+\]
+The optimal expected cost from state $x$ among all $\mathbb{F}$-adapted policies is
+\[
+v^\star(x)=\min_{\alpha\in\mathscr{A}_{\mathbb{F}}}v_\alpha(x),
+\qquad x\in\mathbb{X}.
+\]
+In the following expectations, $w$ has the common distribution of the innovations. For every $\alpha\in\mathscr{A}_{\mathrm{S}}$, the associated value function satisfies
+\[
+v_\alpha(x)=c(x,\alpha(x))
++\delta\mathbb{E}\!\left[v_\alpha\bigl(f(x,\alpha(x),w)\bigr)\right],
+\qquad x\in\mathbb{X}.
+\]
+An optimal stationary policy exists, so restriction to stationary policies entails no loss of optimality. The optimal value function $v^\star$ is bounded and satisfies, for every $x\in\mathbb{X}$,
+\begin{equation}
+v^\star(x)=\min_{a\in A(x)}
+\left\{c(x,a)+\delta\mathbb{E}\!\left[v^\star\bigl(f(x,a,w)\bigr)\right]\right\}.
+\tag{1}
+\end{equation}
+
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs}
+\DeclareMathOperator{\MEU}{MEU}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\section*{Population optimal treatment policy under model ambiguity}
+
+Fix a finite horizon $T$, a discount factor $\beta\in[0,1)$, and a pessimism level $\alpha\in\mathscr I\triangleq[0,1]$. Take $Y(\boldsymbol\lambda)\triangleq\Gamma_T(\boldsymbol\lambda)$. The decision is one evaluation policy $\boldsymbol\lambda$, common to all candidate causal models. The population problem is
+\[
+\begin{aligned}
+\underset{\boldsymbol\lambda}{\operatorname{maximize}}\quad &
+ \alpha\inf_{m\in\mathscr M}\mathbb E^m[\Gamma_T(\boldsymbol\lambda)]
+ +(1-\alpha)\sup_{m\in\mathscr M}\mathbb E^m[\Gamma_T(\boldsymbol\lambda)]\\
+\text{subject to}\quad &\boldsymbol\lambda\in\Lambda.
+\end{aligned}
+\]
+Definition~1 states the optimality condition for $\boldsymbol\lambda^*\in\Lambda$ as
+\begin{equation}
+ \MEU_\alpha[Y(\boldsymbol\lambda^*)]\geq\MEU_\alpha[Y(\boldsymbol\lambda)]
+ \qquad \forall\,\boldsymbol\lambda\in\Lambda. \tag{3}
+\end{equation}
+For evaluation policies, the admissible set is
+\[
+\Lambda=\left\{\boldsymbol\lambda=(\lambda_t)_{t\in\mathscr T}\;\middle|\;
+\begin{aligned}
+ &\lambda_t:\mathscr H_t^o\longrightarrow\Delta_{\mathscr A}
+       &&\forall\,t\in\mathscr T,\\
+ &\bigl|\MEU_\alpha[Y(\boldsymbol\lambda)]\bigr|<\infty,\\
+ &\MEU_\alpha[Y(\boldsymbol\lambda)]\text{ is identifiable given }\mathscr M
+\end{aligned}\right\}.
+\]
+The last two conditions define $\alpha$-MEU identifiability of the policy effect.
+
+\paragraph{Decision times and information.}
+Let $\mathscr T\triangleq\{1,\ldots,T\}$ and $\mathscr T_{\leq t}\triangleq\mathscr T\setminus\{t+1,\ldots,T\}$. Vectors are columns. Treatment times are fixed, with spacing and schedules allowed to vary across trajectories. The observed data comprise $n\in\mathbb N$ independent, identically distributed realizations of $(O_t,A_t)_{t\in\mathscr T}$ under the behavior policy. At epoch $t$, $O_t\in\mathscr O$ is the observation, $A_t\in\mathscr A$ is the assigned action, and $S_t$ summarizes the unobserved variables, with support $\mathscr S$. The histories available before assigning $A_t$ and their supports are
+\[
+\begin{aligned}
+ \mathbf H_t^o&\triangleq\bigl((O_j,A_j)_{1\leq j<t},O_t\bigr),
+ &\mathscr H_t^o&\triangleq\supp(\mathbf H_t^o),\\
+ \mathbf H_t^u&\triangleq\bigl((S_j,O_j,A_j)_{1\leq j<t},S_t,O_t\bigr),
+ &\mathscr H_t^u&\triangleq\supp(\mathbf H_t^u),
+ \qquad t\in\mathscr T.
+\end{aligned}
+\]
+Both $S_t$ and $O_t$ can depend on the previous treatments $(a_j)_{j\in\mathscr T_{\leq t-1}}=(a_1,\ldots,a_{t-1})$.
+
+For a finite set $\Xi\subset\mathbb R$, the probability simplex is
+\[
+ \Delta_\Xi=\left\{(p_\xi)_{\xi\in\Xi}\in\mathbb R^{|\Xi|}\;\middle|\;
+ p_\xi\geq0\ \ \forall\xi\in\Xi,\quad \sum_{\xi\in\Xi}p_\xi=1\right\}.
+\]
+In the paper's policy notation the decision is $\boldsymbol\lambda=\boldsymbol\lambda^e$. The evaluation and behavior policies have the respective information domains
+\[
+\begin{aligned}
+ \boldsymbol\lambda^e&\triangleq(\lambda_t^e)_{t\in\mathscr T}, &
+ \lambda_t^e&:\mathscr H_t^o\longrightarrow\Delta_{\mathscr A},\\
+ \boldsymbol\lambda^b&\triangleq(\lambda_t^b)_{t\in\mathscr T}, &
+ \lambda_t^b&:\mathscr H_t^u\longrightarrow\Delta_{\mathscr A},
+ \qquad t\in\mathscr T.
+\end{aligned}
+\]
+For each $h_t^o\in\mathscr H_t^o$, $\lambda_t^e(a\mid h_t^o)$ is the probability of assigning $a\in\mathscr A$. The evaluation policy uses observed history and may use exogenous randomization. The behavior policy can also depend on the unobserved variables.
+
+\paragraph{Potential gain.}
+The known function $g:\mathscr S\times\mathscr A\to\mathbb R$ gives the immediate gain. Given the current action, the gain depends on history only through $S_t$. The scalar gain and the action-indexed gain vectors are
+\[
+ G_t\triangleq g(S_t,A_t)\in\mathbb R\quad(t\in\mathscr T),\qquad
+ \mathbf g^a\triangleq(g(s,a))_{s\in\mathscr S},\qquad
+ \mathscr G\triangleq\{\mathbf g^a\in\mathbb R^{|\mathscr S|}:a\in\mathscr A\}.
+\]
+The population outcome under intervention by the policy is
+\begin{equation}
+ \Gamma_T(\boldsymbol\lambda)\triangleq
+ \sum_{t\in\mathscr T}\beta^{t-1}G_t^{\boldsymbol\lambda},
+ \qquad \beta\in\mathscr I\setminus\{1\}. \tag{1}
+\end{equation}
+Here $G_t^{\boldsymbol\lambda}$ and $\Gamma_T(\boldsymbol\lambda)$ have the interventional meanings $G_t\mid\operatorname{do}(\boldsymbol\lambda)$ and $\Gamma_T\mid\operatorname{do}(\boldsymbol\lambda)$, respectively. Causal consistency links the factual variables to their potential values along the treatment history actually received. Treatment of one subject affecting another subject's variables can violate consistency. The paper separately defines the long-run extension $\Gamma_\infty(\boldsymbol\lambda)\triangleq\lim_{T\to\infty}\Gamma_T(\boldsymbol\lambda)$; equation~(3) uses $\Gamma_T$.
+
+\paragraph{Candidate laws and ambiguity weights.}
+The given set $\mathscr M$ comprises plausible causal models that agree with the observed part of the data and can imply different laws for $\Gamma_T(\boldsymbol\lambda)$. Its construction is left general. For a given $\boldsymbol\lambda$, each $m\in\mathscr M$ specifies a probability law over the full history $\mathbf H_T^u$. This history ends at $(S_T,O_T)$, and the policy assigns the final action using $\lambda_T(\cdot\mid\mathbf H_T^o)$. The paper denotes the resulting outcome distribution by $f_m$ and defines
+\[
+ \mathscr F\triangleq\{f_m:m\in\mathscr M\}.
+\]
+Both the law and this family are understood for the policy being evaluated. Equation~(2) prints the model index as a superscript in both extrema and expectations:
+\begin{equation}
+ \MEU_\alpha[Y(\boldsymbol\lambda)]\triangleq
+ \alpha\inf_{f^m\in\mathscr F}\mathbb E^{f^m}[Y(\boldsymbol\lambda)]
+ +(1-\alpha)\sup_{f^m\in\mathscr F}\mathbb E^{f^m}[Y(\boldsymbol\lambda)],
+ \qquad \alpha\in\mathscr I. \tag{2}
+\end{equation}
+At $\alpha=1$ the criterion is the worst-case expected gain. At $\alpha=0$ it is the best-case expected gain. When $|\mathscr M|=1$, it is the expectation under the sole model for every $\alpha\in\mathscr I$.
+
+\paragraph{Source-derived identity}
+Fix a finite-horizon evaluation policy $\boldsymbol\lambda$ and a model $m\in\mathscr M$. The definition preceding (2) assigns the outcome law $f_m$ to this pair. Equation~(2) calls the distribution for the same outcome and model $f^m$. Since $Y(\boldsymbol\lambda)=\Gamma_T(\boldsymbol\lambda)$, these premises give
+\[
+ f^m=f_m=\Law_m\bigl(\Gamma_T(\boldsymbol\lambda)\bigr),\qquad
+ \mathbb E^{f^m}[Y(\boldsymbol\lambda)]
+ =\int_{\mathbb R} y\,f_m(dy)
+ =\mathbb E^m[\Gamma_T(\boldsymbol\lambda)].
+\]
+Indexing the infimum and supremum in (2) by the models that induce these laws gives the displayed population objective.
+
+\smallskip\noindent\textit{Source.} S. Saghafian, ``Ambiguous Dynamic Treatment Regimes: A Reinforcement Learning Approach,'' \textit{Management Science} 70 (2024), Section~2, pp.~5670--5672, and endnotes~10--14, p.~5687.
+\end{document}

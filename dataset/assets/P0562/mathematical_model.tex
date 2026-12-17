@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Dual occupancy-measure CILP (D)}
+
+\begin{align}
+\text{(D)}\quad \max_{x}\quad & f(x)=\sum_{s=1}^{\infty}\sum_{a=1}^{A}r(s,a)x(s,a) \tag{12}\\
+\text{s.t.}\quad & \sum_{a=1}^{A}x(s,a)-\alpha\sum_{t=1}^{\infty}\sum_{a=1}^{A}p(s\mid t,a)x(t,a)=\beta(s)
+\quad \text{for }s\in\mathcal S, \tag{13}\\
+& x\geq 0,\qquad x\in l_1. \notag
+\end{align}
+The decision variables are the state-action occupancies $x(s,a)$, indexed by $(s,a)\in\mathcal S\times\mathcal A$. The nonnegativity and absolute-summability conditions mean
+\[
+x(s,a)\geq 0\quad\forall (s,a)\in\mathcal S\times\mathcal A,
+\qquad
+x\in l_1\ \Longleftrightarrow\ \sum_{s=1}^{\infty}\sum_{a=1}^{A}|x(s,a)|<\infty.
+\]
+Let $\mathcal F$ denote the set of feasible solutions of (D).
+
+\section*{Problem data and assumptions}
+
+\paragraph{States, actions, transitions and rewards.}
+The original discounted process has countably infinitely many states, finitely many actions and an infinite discrete-time horizon. Its indexing and discount factor are
+\[
+\mathcal S=\{1,2,\ldots\},\qquad
+\mathcal A=\{1,2,\ldots,A\},\qquad
+A=|\mathcal A|<\infty,\qquad
+n=0,1,\ldots,\qquad 0<\alpha<1.
+\]
+For $s,t\in\mathcal S$ and $a\in\mathcal A$, $p(t\mid s,a)$ is the probability of moving to $t$ after choosing $a$ in $s$, and $r(s,a,t)$ is the immediate reward on that transition. For every $s\in\mathcal S$ and $a\in\mathcal A$,
+\[
+p(t\mid s,a)\geq 0\quad(t\in\mathcal S),\qquad
+\sum_{t\in\mathcal S}p(t\mid s,a)=1,
+\qquad
+r(s,a)=\sum_{t\in\mathcal S}p(t\mid s,a)r(s,a,t).
+\]
+The coefficient $r(s,a)$ in (12) is the expected immediate reward. Rewards may be unbounded across states.
+
+\paragraph{Balance coefficients.}
+The block-matrix notation for the same balance equations (13) is
+\begin{equation}
+[ M^1\mid M^2\mid\cdots\mid M^s\mid\cdots ]x=\beta. \tag{14}
+\end{equation}
+For $s\in\mathcal S$, the $\infty\times A$ block $M^s$ satisfies
+\[
+M^s=E^s-\alpha P^s,\qquad
+E^s_{ta}=\mathbf{1}\{t=s\},\qquad
+P^s_{ta}=p(t\mid s,a),\qquad t\in\mathcal S,\ a\in\mathcal A.
+\]
+Every column of $E^s$ is the unit vector $e^s$. The rows of $P^s$ are indexed by next states and its columns by actions.
+
+\paragraph{Policies and transition probabilities.}
+A policy $\pi$ specifies probability distributions $\pi_n(\cdot\mid h_n)$ on $\mathcal A$ given the observed history $h_n$ at the beginning of period $n$. A Markov policy satisfies
+\[
+\pi_n(\cdot\mid h_n)=\pi_n(\cdot\mid s_n).
+\]
+A Markov policy is stationary when
+\[
+\pi_n(\cdot\mid s)=\pi_m(\cdot\mid s)
+\quad\text{for all }s\in\mathcal S\text{ and time periods }m,n.
+\]
+A deterministic policy concentrates each action distribution on one action. For a stationary deterministic policy $\sigma$, $\sigma(s)$ is the chosen action in state $s$. The classes $\Pi$, $\Pi_M$, $\Pi_{MD}$, $\Pi_S$ and $\Pi_{SD}$ consist of all policies, Markov policies, Markov deterministic policies, stationary policies and stationary deterministic policies, respectively.
+
+\emph{Printed indexing.} Section 2.1 on page 5 prints
+\[
+\pi=\{\pi_1,\pi_2,\ldots\},\qquad
+h_n=(s_0,a_0,s_1,a_2,\ldots,a_{n-1},s_n).
+\]
+The $a_2$ following $s_1$ is inconsistent with the stated history of observed pairs $(s_i,a_i)$ through period $n-1$. The policy listing starts at index $1$, whereas the state-action process and (4) start at $0$. The occupancy and reward sums below retain their printed starting index $0$.
+
+For an initial state distribution $\beta$, policy $\pi$ induces the law $P_\pi^\beta$ and expectation $E_\pi^\beta$ of the process $\{(S_n,A_n)\}_{n=0}^{\infty}$. For $s,t\in\mathcal S$, $P_\pi^n(t\mid s)$ denotes the probability of reaching $t$ after $n$ transitions starting from $s$ under $\pi$. The corresponding matrices have current states as rows and destination states as columns, with
+\[
+P_\pi^0(t\mid s)=\mathbf{1}\{t=s\},\qquad P_\pi^0=I,
+\qquad P_\pi^1(t\mid s)=P_\pi(t\mid s),\qquad P_\pi^1=P_\pi.
+\]
+
+\paragraph{Assumptions A1--A3.}
+There exists a positive real-valued function $w:\mathcal S\to(0,\infty)$ satisfying the following conditions. There exist constants $0\leq\kappa<\infty$, $0\leq\lambda<1$ and a positive integer $J$ such that
+\begin{align}
+|r(s,a)|&\leq w(s)
+&&\forall s\in\mathcal S,\ a\in\mathcal A, \tag{A1}\\
+\sum_{t=1}^{\infty}p(t\mid s,a)w(t)&\leq\kappa w(s)
+&&\forall s\in\mathcal S,\ a\in\mathcal A, \tag{A2}\\
+\alpha^J\sum_{t=1}^{\infty}P_\pi^J(t\mid s)w(t)&\leq\lambda w(s)
+&&\forall s\in\mathcal S,\ \pi\in\Pi_{MD}. \tag{A3}
+\end{align}
+The statewise scope in A3 follows from the componentwise statement $\alpha^JP_\pi^Jw\leq\lambda w$ for all $\pi\in\Pi_{MD}$ in Section 2.1.
+
+\paragraph{Choice of initial distribution.}
+Section 3 chooses an initial probability distribution $\beta$ and fixes it for (D). It is chosen for the formulation rather than supplied as an original MDP parameter. It satisfies
+\begin{align}
+\sum_{s=1}^{\infty}\beta(s)&=1, \notag\\
+\beta(s)&>0\qquad\forall s\in\mathcal S, \tag{6}\\
+\beta^{T}w&=\sum_{s=1}^{\infty}\beta(s)w(s)<\infty. \tag{7}
+\end{align}
+The distribution $\beta$ and the quantities in A1--A3 are fixed independently of the decision variables $x$.
+
+\section*{Discounted reward criterion}
+
+The value of policy $\pi$ for initial distribution $\beta$ is
+\begin{equation}
+V_\pi(\beta)\triangleq E_\pi^\beta\left[\sum_{n=0}^{\infty}\alpha^n r(S_n,A_n)\right]. \tag{4}
+\end{equation}
+The notation $V_\pi(s)$ denotes the value when the initial distribution is concentrated at $s$. Define
+\[
+V^\star(\beta)=\sup_{\pi\in\Pi}V_\pi(\beta),\qquad
+V^\star(s)=\sup_{\pi\in\Pi}V_\pi(s)\quad(s\in\mathcal S).
+\]
+Lemma 3.1 uses
+\[
+V_\pi(\beta)=\sum_{s=1}^{\infty}\beta(s)V_\pi(s)
+\]
+and the strict positivity in (6) to give
+\[
+V_\pi(\beta)=V^\star(\beta)
+\quad\Longleftrightarrow\quad
+V_\pi(s)=V^\star(s)\quad\forall s\in\mathcal S.
+\]
+For an optimal policy $\pi^\star$,
+\begin{equation}
+V^\star(\beta)=V_{\pi^\star}(\beta)
+=\sum_{s=1}^{\infty}\beta(s)V_{\pi^\star}(s)
+=\sum_{s=1}^{\infty}\beta(s)V^\star(s). \tag{11}
+\end{equation}
+
+\section*{Occupancy measures and stationary policy recovery}
+
+\paragraph{Absorbing process used in Appendix A.}
+To define the occupancies in (D), Appendix A extends the state space to
+\[
+\widetilde{\mathcal S}=\mathcal S\cup\{0\}=\{0,1,2,\ldots\},\qquad \beta(0)=0,
+\]
+and extends each policy by choosing an arbitrary action at state $0$. For $s,t\in\widetilde{\mathcal S}$ and $a\in\mathcal A$, the printed transition and reward definitions on page 27 are
+\[
+\widetilde p(t\mid s,a)\triangleq
+\begin{cases}
+\alpha p(t\mid s,a),&s\ne0,\ t\ne0,\\
+1-\alpha,&s\ne0,\ t=0,\\
+1,&s=t=0,
+\end{cases}
+\qquad
+\widetilde r(s,a)\triangleq
+\begin{cases}
+r(s,a),&s\ne0,\\
+0,&s=0.
+\end{cases}
+\]
+The displayed transition definition leaves the branch $s=0,\ t\ne0$ implicit.
+
+\paragraph{Source-derived identity}
+For every $a\in\mathcal A$, the printed condition $\widetilde p(0\mid0,a)=1$ and normalization of the nonnegative transition probabilities imply
+\[
+\sum_{t\in\mathcal S}\widetilde p(t\mid0,a)
+=1-\widetilde p(0\mid0,a)=0.
+\]
+Consequently, the missing branch is uniquely determined by
+\[
+\widetilde p(t\mid0,a)=0\qquad\forall t\in\mathcal S,\ a\in\mathcal A.
+\]
+This equality is a consequence of the printed probabilities and supplies the absorbing boundary for the occupancy definition.
+
+\paragraph{Occupancy definition.}
+Write $\widetilde P_\pi^\beta$, $\widetilde E_\pi^\beta$, $\widetilde S_n$ and $\widetilde A_n$ for the law, expectation, states and actions of the absorbing process. Appendix A establishes, for $\pi\in\Pi$,
+\[
+\widetilde V_\pi(\beta)\triangleq
+\widetilde E_\pi^\beta\left[\sum_{n=0}^{\infty}\widetilde r(\widetilde S_n,\widetilde A_n)\right]
+=V_\pi(\beta),
+\qquad
+T=\min\{n\geq0:\widetilde S_n=0\},
+\qquad
+\widetilde E_\pi^\beta T=\frac{1}{1-\alpha}<\infty.
+\]
+For every $\pi\in\Pi$, $s\in\mathcal S$ and $a\in\mathcal A$, the occupancy measure is given by (29), with the tildes retained here to identify the absorbing law that the paper denotes by the same symbols as the original law.
+\begin{equation}
+\begin{aligned}
+Q_\pi^\beta(s,a)
+&\triangleq \widetilde E_\pi^\beta\left[\sum_{n=0}^{T-1}\mathbf{1}\{\widetilde S_n=s,\widetilde A_n=a\}\right]\\
+&=\widetilde E_\pi^\beta\left[\sum_{n=0}^{\infty}\mathbf{1}\{\widetilde S_n=s,\widetilde A_n=a\}\right]\\
+&=\sum_{n=0}^{\infty}\widetilde P_\pi^\beta\{\widetilde S_n=s,\widetilde A_n=a\}.
+\end{aligned} \tag{29}
+\end{equation}
+Equivalently, in the original discounted process this is the total expected discounted time spent in $(s,a)$,
+\[
+Q_\pi^\beta(s,a)=E_\pi^\beta\left[\sum_{n=0}^{\infty}\alpha^n\mathbf{1}\{S_n=s,A_n=a\}\right]
+=\sum_{n=0}^{\infty}\alpha^nP_\pi^\beta\{S_n=s,A_n=a\}.
+\]
+Only the original states $s\in\mathcal S$ index the variables and balance rows of (D).
+
+\paragraph{Feasible occupancies.}
+Let $\mathcal Q$, $\mathcal Q_M$ and $\mathcal Q_S$ denote the sets of occupancy measures of all policies, Markov policies and stationary policies, respectively. Appendix A gives
+\[
+\mathcal F=\mathcal Q_S=\mathcal Q_M=\mathcal Q,
+\qquad
+\mathcal Q_S=\{Q_\sigma^\beta:\sigma\in\Pi_S\},\quad
+\mathcal Q_M=\{Q_\pi^\beta:\pi\in\Pi_M\},\quad
+\mathcal Q=\{Q_\pi^\beta:\pi\in\Pi\}.
+\]
+Specifically, $\mathcal Q_S$ is the set of nonnegative summable solutions of the following rearrangement of (13), with $s\ne0$ referring to the original states in $\widetilde{\mathcal S}$,
+\begin{equation}
+\sum_{a=1}^{A}x(s,a)=\beta(s)+\alpha\sum_{t=1}^{\infty}\sum_{a=1}^{A}p(s\mid t,a)x(t,a)
+\qquad\text{for }s\ne0. \tag{31}
+\end{equation}
+Lemma 3.10 gives the resulting total occupancy for every feasible solution,
+\[
+x\in\mathcal F\quad\Longrightarrow\quad
+\sum_{s=1}^{\infty}\sum_{a=1}^{A}x(s,a)=\frac{1}{1-\alpha}.
+\]
+
+\paragraph{Stationary policy recovery.}
+For any $\pi\in\Pi$ with $x=Q_\pi^\beta$, there exists a stationary policy $\sigma\in\Pi_S$ with $Q_\sigma^\beta=Q_\pi^\beta$, given by
+\begin{equation}
+\sigma(a\mid s)=\frac{Q_\pi^\beta(s,a)}{\displaystyle\sum_{b\in\mathcal A}Q_\pi^\beta(s,b)}
+=\frac{x(s,a)}{\displaystyle\sum_{b\in\mathcal A}x(s,b)}
+\qquad(s\in\mathcal S,\ a\in\mathcal A). \tag{30}
+\end{equation}
+Here $\sigma(a\mid s)$ is the probability of choosing $a$ at $s$. By (31), nonnegativity and (6),
+\[
+\sum_{b\in\mathcal A}x(s,b)\geq\beta(s)>0\qquad\forall s\in\mathcal S.
+\]
+Thus (30) is defined at every original state.
+
+\paragraph{Reward identity and finiteness.}
+For every Markov policy $\pi\in\Pi_M$, Appendix A gives
+\begin{equation}
+V_\pi(\beta)=\sum_{s=1}^{\infty}\sum_{a=1}^{A}r(s,a)Q_\pi^\beta(s,a). \tag{32}
+\end{equation}
+The bound used in Appendix A is Proposition 2.2,
+\begin{equation}
+|V_\pi(s)|\leq Lw(s)\qquad\forall s\in\mathcal S,\ \pi\in\Pi_M, \tag{5}
+\end{equation}
+where
+\[
+L\triangleq
+\begin{cases}
+\displaystyle\frac{J}{1-\lambda},&\alpha\kappa=1,\\[6pt]
+\displaystyle\frac{1}{1-\lambda}\frac{1-(\alpha\kappa)^J}{1-\alpha\kappa},&\alpha\kappa\ne1.
+\end{cases}
+\]
+Consequently, (7) gives $|V_\pi(\beta)|\leq L\beta^Tw<\infty$ for every Markov policy. Every $x\in\mathcal F$ has a stationary representative $\sigma$ from (30), so (32) yields
+\[
+f(x)=V_\sigma(\beta)\quad\text{for }x=Q_\sigma^\beta\in\mathcal F,
+\qquad
+\max_{x\in\mathcal F}f(x)=V^\star(\beta).
+\]
+The objective is finite on $\mathcal F$, although absolute summability of $x$ alone need not guarantee convergence for unbounded rewards. Applying (30) to an optimal occupancy yields a stationary policy optimal for every initial state by Lemma 3.1.
+
+\end{document}

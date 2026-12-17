@@ -65,7 +65,7 @@ const sceneRotationMs=15000;
 let featuredIndex=0, rotationChoice=null, closeCarousel=null;
 function setNav(n){for(const k of ['domains','library'])E('nav-'+k).classList.toggle('active',k===n)}
 function crumb(items){return '<div class="crumb" aria-label="面包屑"><a href="../">首页</a>'+items.map(([t,u])=>'<i>/</i>'+(u?'<a href="'+param(u)+'">'+esc(t)+'</a>':'<strong>'+esc(t)+'</strong>')).join('')+'</div>'}
-function has(q,p){const hay=[p.id,p.title,p.paperTitle,p.domain,p.topic,p.journal,p.year,p.journalShort,...groupOf(p)].map(s).join(' ').toLowerCase(); return q.toLowerCase().trim().split(/\s+/).every(v=>hay.includes(v))}
+function has(q,p){const hay=[p.id,p.benchId,p.title,p.paperTitle,p.domain,p.topic,p.journal,p.year,p.journalShort,...groupOf(p)].map(s).join(' ').toLowerCase(); return q.toLowerCase().trim().split(/\s+/).every(v=>hay.includes(v))}
 function listItem(p){return '<a class="result" href="'+param(detail(p))+'"><span class="serial">'+esc(p.id)+'</span><span class="result-body"><strong>'+esc(p.title)+'</strong><span class="catalog-topic">'+esc(p.topic)+'</span><small>'+esc(p.paperTitle)+'</small><small>'+esc([p.domain,p.journalShort||p.journal,p.year].filter(Boolean).join(' · '))+'</small></span><span class="chev"></span></a>'}
 function paperReference(p){
  if(!p.citation)return '';
@@ -250,7 +250,9 @@ function zoomBtn(kind){return '<button class="panel-ctl" data-view="'+kind+'" ar
 function pdfFile(u){return /\.pdf(?:[?#]|$)/i.test(u)}
 function mathList(p){return (Array.isArray(p.mathPages)?p.mathPages:[]).map(v=>typeof v==='string'?v:v.url||v.src).filter(Boolean)}
 function picBox(kind,url,desc){return url?'<button class="image-frame panel-'+kind+'" data-view="'+kind+'" aria-label="放大查看'+desc+'"><img src="'+param(url)+'" alt="'+esc(desc)+'" decoding="async"></button>':'<div class="empty">暂未收录'+desc+'。</div>'}
+const paperAliases={"P0525":"S3001","P0526":"S3002","P0527":"S3003","P0528":"S3004","P0529":"S3005","P0530":"S3006","P0531":"S3007","P0532":"S3008","P0533":"S3009","P0534":"S3010","P0535":"S4001","P0536":"S4002","P0537":"S4003","P0538":"S4005","P0539":"S4006","P0540":"S4007","P0541":"S4008","P0542":"S4009","P0543":"S4010"};
 function detailPage(id){
+ id=paperAliases[id]||id;
  const p=byId.get(id);if(!p)return miss();currentProblem=p;document.title=p.title+' · ORtopia';const mp=mathList(p);
  const switcher='<div class="desc-switch" role="group" aria-label="问题描述版本"><button data-description="symbolic" aria-pressed="true">有符号</button><button data-description="plain" aria-pressed="false">纯文字</button></div>';
  const math=mp.length?mp.map((u,i)=>pdfFile(u)?'<object aria-label="数学模型 PDF" type="application/pdf" data="'+param(u)+'"><a class="route-link" href="'+param(u)+'" target="_blank" rel="noopener">打开数学模型 PDF</a></object>':'<button class="math-img" data-view="math" data-page="'+i+'" aria-label="放大数学模型第 '+(i+1)+' 页"><img src="'+param(u)+'" loading="lazy" alt="数学模型，第 '+(i+1)+' 页"></button>').join(''):'<div class="empty">暂未收录模型图片。'+(p.tex?'<a class="route-link" href="'+param(p.tex)+'" download>下载 LaTeX 源文件</a>':'')+'</div>';
@@ -258,14 +260,14 @@ function detailPage(id){
  const headings=crumb([...trail,[p.id]]);
  const replay=replayIds.has(p.id)
    ? '<a class="primary replay-entry" href="../simulation/replay.html#'+param(p.id)+'">进入实例仿真 <span aria-hidden="true">→</span></a>' : '';
- const paper=p.pdf
+ const paper=p.paperSource?'<a class="tool" href="'+param(p.paperSource)+'" target="_blank" rel="noopener">原文来源</a>':p.pdf
    ? '<a class="tool" href="'+param(p.pdf)+'" target="_blank" rel="noopener">'+ico('pdf')+'查看 PDF</a>' : '';
  const publisher=p.doiUrl?'<a class="tool" href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">期刊官网</a>':'';
  const source=p.sourceUrl?'<a class="tool" href="'+param(p.sourceUrl)+'" target="_blank" rel="noopener" title="私有仓库，需使用有访问权限的 GitHub 账号">GitHub 题目目录</a>':'';
  const metadata='<strong>'+esc(p.journal||p.journalShort)+'</strong><span>'+esc(p.year)+'</span>'+
    groupOf(p).map(k=>'<span class="badge">'+esc(seriesNames[k]||k)+'</span>').join('');
  main.innerHTML='<div class="wrap page">'+headings+
-   '<header class="case-head"><div class="tagline"><span class="serial">'+esc(p.id)+'</span><span class="pill">'+esc(p.domain)+'</span></div>'+
+   '<header class="case-head"><div class="tagline"><span class="serial">'+esc(p.benchId?p.id+' · '+p.benchId:p.id)+'</span><span class="pill">'+esc(p.domain)+'</span></div>'+
    '<h1>'+esc(p.title)+'</h1><a class="catalog-topic" href="'+param(topicLink(p.domainId,p.topic))+'">'+esc(p.topic)+'</a><p class="eng-title">'+esc(p.paperTitle)+'</p>'+
    '<div class="bar"><div class="pmeta">'+metadata+'</div><div class="doc-actions">'+replay+paper+publisher+source+'</div></div></header>'+
    '<div class="case-grid">'+
@@ -274,6 +276,12 @@ function detailPage(id){
    panel('问题描述','text',switcher,'<div class="descpanel" id="description-text"></div>')+'</div>'+
    '<div class="case-nav"><a href="'+param(route('domain',p.domainId))+'">返回'+esc(p.domain)+'目录</a></div>'+paperReference(p)+'</div>';
  descriptionMode('symbolic');
+ if(location.hash.endsWith('/lean')){
+  const evidence=document.createElement('section');
+  evidence.className='lean-audit';
+  main.querySelector('.case-grid').after(evidence);
+  window.ORTOPIA_LEAN.mount(id,evidence);
+ }
 }
 function miss(){currentProblem=null;main.innerHTML='<div class="wrap page"><h1>未找到此条目</h1><a class="route-link" href="#/">返回资料库</a></div>'}
 function render(scroll=true){
