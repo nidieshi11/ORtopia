@@ -341,7 +341,9 @@ function detailPage(id){
  const paper=p.paperSource?'<a class="tool" href="'+param(p.paperSource)+'" target="_blank" rel="noopener">Paper source</a>':p.pdf
    ? '<a class="tool" href="'+param(p.pdf.startsWith('https://')?p.pdf:'../../dataset/'+p.pdf)+'" target="_blank" rel="noopener">'+ico('pdf')+'View PDF</a>' : '';
  const publisher=p.doiUrl?'<a class="tool" href="'+param(p.doiUrl)+'" target="_blank" rel="noopener">Publisher</a>':'';
- const source=p.sourceUrl?'<a class="tool" href="'+param(p.sourceUrl)+'" target="_blank" rel="noopener" title="Private repository requiring GitHub access">Problem on GitHub</a>':'';
+ const sourceTitle=p.sourceUrl?.startsWith('https://github.com/ORTOPIA/ORtopia-bench/')
+   ? 'View this problem in ORtopia-bench' : 'Private repository requiring GitHub access';
+ const source=p.sourceUrl?'<a class="tool" href="'+param(p.sourceUrl)+'" target="_blank" rel="noopener" title="'+sourceTitle+'">Problem on GitHub</a>':'';
  const metadata='<strong>'+esc(p.journal||p.journalShort)+'</strong><span>'+esc(p.year)+'</span>'+
    groupOf(p).map(k=>'<span class="badge">'+esc(seriesNames[k]||k)+'</span>').join('');
  main.innerHTML='<div class="wrap page">'+headings+
